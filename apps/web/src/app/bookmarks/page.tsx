@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { deleteBookmarkAction, deleteNoteAction } from "@/app/actions/personal-data";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
@@ -9,6 +10,7 @@ import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Bookmarks and notes",
   description: "Review your private Quran bookmarks and notes.",
 };

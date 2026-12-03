@@ -13,6 +13,7 @@ export const siteConfig = {
   shortDescription: "Read, listen, understand and learn the Quran.",
   defaultUrl: "https://qiraathub.app",
   locale: "en",
+  ogImage: { path: "/og-image.png", width: 1200, height: 630 },
 } as const;
 
 /** Canonical site origin without a trailing slash. Falls back to the default for unset or invalid values. */

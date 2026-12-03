@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -7,9 +8,9 @@ export const metadata: Metadata = {
   description:
     "A Quran reader with source-attributed Arabic text, translation, transliteration, recitation, and study resources.",
   openGraph: {
+    ...defaultOpenGraph,
     title: siteConfig.name,
     description: siteConfig.shortDescription,
-    type: "website",
   },
 };
 

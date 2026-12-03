@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import {
   sendEmailOtpAction,
   sendMagicLinkAction,
@@ -13,6 +14,7 @@ import { featureFlags } from "@/lib/features";
 import { getEnabledSocialAuthProviders } from "./providers";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Sign in",
   description: "Sign in to manage your Qiraat Hub profile and personal reading data.",
 };
