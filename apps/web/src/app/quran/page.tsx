@@ -14,19 +14,7 @@ export default function QuranPage() {
   const surahs = getSurahIndex();
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-5 pb-16 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] py-5">
-        <Link className="font-semibold tracking-tight text-[var(--green)]" href="/">
-          Qiraat Hub
-        </Link>
-        <nav aria-label="Reader navigation" className="flex flex-wrap items-center gap-5 text-sm">
-          {featureFlags.search ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/search">Search</Link> : null}
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/juz">Browse by Juz</Link>
-          {featureFlags.readerPreferences ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/settings">Reading settings</Link> : null}
-          {featureFlags.bookmarks || featureFlags.notes ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/bookmarks">Saved items</Link> : null}
-          {featureFlags.accountProfile || featureFlags.bookmarks || featureFlags.notes || featureFlags.readingProgress ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/account">Account</Link> : null}
-        </nav>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
 
       <section className="py-12 sm:py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">

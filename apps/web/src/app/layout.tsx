@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -39,7 +41,15 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar />
+          <a
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--green)]"
+            href="#main-content"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
           {children}
+          <SiteFooter />
         </ReaderPreferencesProvider>
       </body>
     </html>

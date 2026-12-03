@@ -19,15 +19,7 @@ export default async function BookmarksPage() {
   const surahs = getSurahIndex();
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 pb-16 pt-6 sm:px-8">
-      <header className="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
-        <Link className="text-sm font-medium text-[var(--green)] hover:underline" href="/quran">
-          ← Quran reader
-        </Link>
-        <Link className="text-sm text-[var(--muted)] hover:text-[var(--green)]" href="/account">
-          Account
-        </Link>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
 
       <section className="mt-10">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Bookmarks and notes</h1>

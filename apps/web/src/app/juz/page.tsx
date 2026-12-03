@@ -15,20 +15,7 @@ export default function JuzPage() {
   const surahs = getSurahIndex();
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-5 pb-16 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] py-5">
-        <Link className="font-semibold tracking-tight text-[var(--green)]" href="/quran">
-          ← Quran index
-        </Link>
-        <nav aria-label="Reader navigation" className="flex flex-wrap items-center gap-5 text-sm">
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/quran">
-            Browse surahs
-          </Link>
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/search">
-            Search
-          </Link>
-        </nav>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
 
       <section className="py-12 sm:py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">

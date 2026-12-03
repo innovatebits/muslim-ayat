@@ -22,18 +22,7 @@ export default async function AccountPage() {
     : undefined;
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 pb-16 pt-6 sm:px-8">
-      <header className="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
-        <Link className="text-sm font-medium text-[var(--green)] hover:underline" href="/quran">
-          ← Quran reader
-        </Link>
-        <nav aria-label="Account navigation" className="flex gap-4 text-sm">
-          {featureFlags.bookmarks || featureFlags.notes ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/bookmarks">Saved items</Link> : null}
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/sign-in">
-            Sign in
-          </Link>
-        </nav>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
 
       <section className="mt-10">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Your account</h1>
