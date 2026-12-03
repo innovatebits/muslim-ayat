@@ -2,15 +2,17 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
+import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Qiraat Hub — Read, Listen, Understand",
-    template: "%s · Qiraat Hub",
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s · ${siteConfig.name}`,
   },
-  description: "A thoughtful, offline-ready space to read, listen to and learn the Quran.",
-  applicationName: "Qiraat Hub",
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Qiraat Hub",
+    title: siteConfig.name,
   },
 };
 
@@ -33,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang={siteConfig.locale}>
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar />

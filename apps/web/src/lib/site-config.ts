@@ -1,0 +1,63 @@
+import { featureFlags, type FeatureFlag } from "./features";
+
+/**
+ * Single source of truth for product identity and navigation.
+ * Product identity is distinct from package/repository names and from the legal entity name.
+ */
+export const siteConfig = {
+  name: "Qiraat Hub",
+  shortName: "Qiraat Hub",
+  tagline: "Read, Listen, Understand",
+  description: "A thoughtful, offline-ready space to read, listen to and learn the Quran.",
+  shortDescription: "Read, listen, understand and learn the Quran.",
+  defaultUrl: "https://qiraathub.app",
+  locale: "en",
+} as const;
+
+/** Canonical site origin without a trailing slash. Falls back to the default for unset or invalid values. */
+export function resolveSiteUrl(value: string | undefined): string {
+  if (!value) return siteConfig.defaultUrl;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return siteConfig.defaultUrl;
+    return url.origin;
+  } catch {
+    return siteConfig.defaultUrl;
+  }
+}
+
+export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_APP_URL);
+
+export type NavLink = {
+  label: string;
+  href: string;
+  /** Link is shown when ANY listed flag is enabled. Omit for always-on core routes. */
+  anyOf?: readonly FeatureFlag[];
+};
+
+export const primaryNav: readonly NavLink[] = [
+  { label: "Quran", href: "/quran" },
+  { label: "Juz", href: "/juz" },
+  { label: "Search", href: "/search", anyOf: ["search"] },
+  { label: "Bookmarks", href: "/bookmarks", anyOf: ["bookmarks", "notes"] },
+  { label: "Reading settings", href: "/settings", anyOf: ["readerPreferences"] },
+  { label: "Account", href: "/account", anyOf: ["accountProfile", "bookmarks", "notes", "readingProgress"] },
+];
+
+/** Informational pages. Each is hidden unless its page flag is on. Legal links are added by the legal-pages work. */
+export const footerNav: readonly NavLink[] = [
+  { label: "About", href: "/about", anyOf: ["pageAbout"] },
+  { label: "FAQ", href: "/faq", anyOf: ["pageFaq"] },
+  { label: "Contact", href: "/contact", anyOf: ["pageContact"] },
+  { label: "Support us", href: "/sponsor", anyOf: ["pageSponsor"] },
+  { label: "Careers", href: "/careers", anyOf: ["pageCareers"] },
+  { label: "Internships", href: "/internships", anyOf: ["pageInternships"] },
+  { label: "What's new", href: "/changelog", anyOf: ["pageChangelog"] },
+];
+
+export function visibleLinks(
+  links: readonly NavLink[],
+  flags: Record<FeatureFlag, boolean> = featureFlags,
+): NavLink[] {
+  return links.filter((link) => !link.anyOf || link.anyOf.some((flag) => flags[flag]));
+}
