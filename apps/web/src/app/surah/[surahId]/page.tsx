@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
@@ -35,26 +34,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   const nextSurah = surahs[surahNumber];
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 pb-16 pt-6 sm:px-8">
-      <header className="mb-10 flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
-        <Link className="text-sm font-medium text-[var(--green)] hover:underline" href="/quran">
-          ← All surahs
-        </Link>
-        <nav aria-label="Reader navigation" className="flex items-center gap-5 text-sm">
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/search">
-            Search
-          </Link>
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/settings">
-            Settings
-          </Link>
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/bookmarks">
-            Bookmarks
-          </Link>
-          <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/account">
-            Account
-          </Link>
-        </nav>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
 
       <SurahReader nextSurah={nextSurah} previousSurah={previousSurah} surah={surah} />
 

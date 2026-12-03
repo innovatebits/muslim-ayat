@@ -20,15 +20,7 @@ export default async function SearchPage({
   const results = query ? searchQuran(query) : [];
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 pb-16 pt-6 sm:px-8">
-      <header className="mb-10 flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
-        <Link className="text-sm font-medium text-[var(--green)] hover:underline" href="/quran">
-          ← Quran index
-        </Link>
-        <Link className="text-sm text-[var(--muted)] hover:text-[var(--green)]" href="/settings">
-          Reading settings
-        </Link>
-      </header>
+    <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
 
       <section>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#72907b]">
