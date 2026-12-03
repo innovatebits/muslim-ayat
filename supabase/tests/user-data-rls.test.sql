@@ -82,8 +82,8 @@ select is((select count(*)::integer from public.user_notes), 1, 'the second user
 
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
-select is((select count(*)::integer from public.profiles), 0, 'a signed-out visitor cannot see profiles');
-select is((select count(*)::integer from public.bookmarks), 0, 'a signed-out visitor cannot see bookmarks');
+select throws_ok($$select count(*) from public.profiles$$, '42501', 'permission denied for table profiles', 'a signed-out visitor cannot read profiles');
+select throws_ok($$select count(*) from public.bookmarks$$, '42501', 'permission denied for table bookmarks', 'a signed-out visitor cannot read bookmarks');
 
 select * from finish();
 rollback;
