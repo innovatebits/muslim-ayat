@@ -1,4 +1,5 @@
 import { featureFlags, type FeatureFlag } from "./features";
+import { legalNav } from "./legal-config";
 
 /**
  * Single source of truth for product identity and navigation.
@@ -44,8 +45,9 @@ export const primaryNav: readonly NavLink[] = [
   { label: "Account", href: "/account", anyOf: ["accountProfile", "bookmarks", "notes", "readingProgress"] },
 ];
 
-/** Informational pages. Each is hidden unless its page flag is on. Legal links are added by the legal-pages work. */
+/** Footer links. Legal pages are always shown; informational pages are hidden unless their page flag is on. */
 export const footerNav: readonly NavLink[] = [
+  ...legalNav,
   { label: "About", href: "/about", anyOf: ["pageAbout"] },
   { label: "FAQ", href: "/faq", anyOf: ["pageFaq"] },
   { label: "Contact", href: "/contact", anyOf: ["pageContact"] },

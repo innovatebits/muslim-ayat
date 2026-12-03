@@ -24,15 +24,16 @@ describe("SiteHeader", () => {
 });
 
 describe("SiteFooter", () => {
-  it("shows no navigation when no informational pages are enabled", () => {
+  it("always links to the legal pages", () => {
     const markup = renderToStaticMarkup(
       createElement(SiteFooter, { links: visibleLinks(footerNav, buildFeatureFlags({})), year: 2026 }),
     );
     expect(markup).toContain("© 2026 Qiraat Hub");
-    expect(markup).not.toContain('aria-label="Footer"');
+    for (const href of ["/privacy", "/terms", "/cookies", "/disclaimer"]) expect(markup).toContain(`href="${href}"`);
+    expect(markup).not.toContain('href="/about"');
   });
 
-  it("links only to enabled informational pages", () => {
+  it("adds only enabled informational pages", () => {
     const flags = buildFeatureFlags({ pageAbout: "true", pageContact: "true" });
     const markup = renderToStaticMarkup(createElement(SiteFooter, { links: visibleLinks(footerNav, flags), year: 2026 }));
     expect(markup).toContain('href="/about"');
