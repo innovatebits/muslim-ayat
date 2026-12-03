@@ -67,7 +67,7 @@ The versioned Quran package contains the user-selected QUL text with validated s
 Users can browse QUL surahs using source-attributed Arabic/transliterated names, navigate ayahs, search, and choose reading preferences, Saheeh International translation, and English transliteration. The interface clearly presents additional planned resources as forthcoming without implying they are already available.
 
 - Replace the placeholder in `apps/web/src/app/quran/page.tsx` with the surah index and add the dynamic surah route plus `/search` and `/settings` under `apps/web/src/app/`.
-- Add focused reader/navigation/search components under `apps/web/src/components/quran/`; load content through `@muslim-ayat/quran-data` and keep canonical text read-only.
+- Add focused reader/navigation/search components under `apps/web/src/components/quran/`; load content through `@qiraathub/quran-data` and keep canonical text read-only.
 - Implement continuous and Mushaf-style reading modes, ayah navigation, Arabic/translation/transliteration visibility controls, and persisted reading preferences; display source attribution and rights-status notices for companion content.
 - Import and validate QUL Surah names metadata resource 70, including expected numbering and ayah counts, and display its attribution and unknown rights status.
 - Add a restrained “planned for future releases” section for recitation/audio, tafsir, word-by-word study, and other roadmap resources, without promising a release date.

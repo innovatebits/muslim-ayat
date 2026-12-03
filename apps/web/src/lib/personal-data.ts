@@ -1,4 +1,4 @@
-import type { Database } from "@muslim-ayat/database";
+import type { Database } from "@qiraathub/database";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 

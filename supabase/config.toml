@@ -1,4 +1,4 @@
-project_id = "muslim-ayat"
+project_id = "qiraathub"
 
 [api]
 enabled = true

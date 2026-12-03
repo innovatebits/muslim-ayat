@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
-import { getSurah, getSurahIndex } from "@muslim-ayat/quran-data/reader";
+import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
 
 export const dynamic = "force-static";
 

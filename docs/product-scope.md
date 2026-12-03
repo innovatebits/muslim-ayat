@@ -2,7 +2,7 @@
 
 ## Product promise
 
-Muslim Ayat is a Quran-first reading experience. The Quran remains accessible without sign-in. Accounts unlock personalization and synchronization; they do not unlock the Quran.
+Qiraat Hub is a Quran-first reading experience. The Quran remains accessible without sign-in. Accounts unlock personalization and synchronization; they do not unlock the Quran.
 
 ## Core public experience
 

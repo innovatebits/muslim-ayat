@@ -8,7 +8,7 @@ import {
   preserveQuranSourceRights,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
   type QuranTextResourceMetadata,
-} from "@muslim-ayat/quran-data";
+} from "@qiraathub/quran-data";
 
 const [translationArchiveArgument, transliterationArchiveArgument] = process.argv.slice(2);
 const sourceDirectory = resolve("packages/quran-data/src/data/source");

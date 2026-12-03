@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { PersonalSyncOperation } from "@muslim-ayat/shared";
+import type { PersonalSyncOperation } from "@qiraathub/shared";
 import {
   getOwnerOfflineData,
   getOwnerOutbox,

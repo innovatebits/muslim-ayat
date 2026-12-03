@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { sourceChecksumMatches, validateQuranCorpus } from "@muslim-ayat/quran-data";
-import { getJuzIndex } from "@muslim-ayat/quran-data/juz";
+import { sourceChecksumMatches, validateQuranCorpus } from "@qiraathub/quran-data";
+import { getJuzIndex } from "@qiraathub/quran-data/juz";
 
 const [corpusArgument, sourceArgument] = process.argv.slice(2);
 const corpusPath = resolve(corpusArgument ?? "packages/quran-data/src/data/quran.json");

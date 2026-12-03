@@ -3,8 +3,8 @@ import { exchangeOAuthCode, getOAuthCallbackUrl } from "./auth-oauth";
 
 describe("OAuth callback URL", () => {
   it("uses the app origin and a fixed callback path", () => {
-    expect(getOAuthCallbackUrl("https://muslim-ayat.example/deep/path?ignored=1#fragment")).toBe(
-      "https://muslim-ayat.example/auth/callback",
+    expect(getOAuthCallbackUrl("https://qiraathub.app/deep/path?ignored=1#fragment")).toBe(
+      "https://qiraathub.app/auth/callback",
     );
   });
 

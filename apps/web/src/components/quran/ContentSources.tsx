@@ -1,4 +1,4 @@
-import { getContentSources } from "@muslim-ayat/quran-data/reader";
+import { getContentSources } from "@qiraathub/quran-data/reader";
 import { RightsReviewDetails } from "./RightsReviewDetails";
 
 export function ContentSources() {

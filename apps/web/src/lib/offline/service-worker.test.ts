@@ -23,7 +23,7 @@ describe("public reader service worker", () => {
         .mockRejectedValueOnce(new Error("Cache Storage unavailable")),
     };
     const fetchedResponses = [
-      new Response("fresh page", { headers: { "X-Muslim-Ayat-Cache": "public" } }),
+      new Response("fresh page", { headers: { "X-Qiraathub-Cache": "public" } }),
       new Response("fresh asset"),
       new Response("network after cache open failure"),
     ];

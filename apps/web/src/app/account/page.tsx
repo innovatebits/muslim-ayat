@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { signOutAction } from "@/app/actions/auth";
 import { updateProfileAction } from "@/app/actions/personal-data";
-import { getSurahIndex } from "@muslim-ayat/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { getAccountIdentityLabel } from "@/lib/account-identity";
 import { featureFlags } from "@/lib/features";

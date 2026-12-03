@@ -12,7 +12,7 @@ Muslim readers across familiarity levels, for a global audience. The product is 
 
 ## Product Purpose
 
-Muslim Ayat is a Quran platform intended to make reading, listening, understanding, and learning the Quran reliable and available offline. The guiding principle is to build a reliable, beautiful, offline-capable Quran platform first.
+Qiraat Hub is a Quran platform intended to make reading, listening, understanding, and learning the Quran reliable and available offline. The guiding principle is to build a reliable, beautiful, offline-capable Quran platform first.
 
 ## Positioning
 
@@ -36,7 +36,7 @@ The first platform is an installable PWA for desktop and mobile browsers, with o
 
 ## Brand Commitments
 
-The product name is Muslim Ayat. Its stated promise is “Read · Listen · Understand · Learn the Quran.” The intended audience is global. No additional binding voice, logo, or brand-asset requirements have been established.
+The product name is Qiraat Hub. Its stated promise is “Read · Listen · Understand · Learn the Quran.” The intended audience is global. No additional binding voice, logo, or brand-asset requirements have been established.
 
 ## Evidence on Hand
 

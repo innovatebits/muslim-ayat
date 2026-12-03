@@ -6,11 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Muslim Ayat — Read, Listen, Understand",
-    template: "%s · Muslim Ayat",
+    default: "Qiraat Hub — Read, Listen, Understand",
+    template: "%s · Qiraat Hub",
   },
   description: "A thoughtful, offline-ready space to read, listen to and learn the Quran.",
-  applicationName: "Muslim Ayat",
+  applicationName: "Qiraat Hub",
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Muslim Ayat",
+    title: "Qiraat Hub",
   },
 };
 

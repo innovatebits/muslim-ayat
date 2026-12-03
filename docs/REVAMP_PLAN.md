@@ -1,12 +1,12 @@
-# Muslim Ayat Revamp Plan
+# Qiraat Hub Revamp Plan
 
 **Status:** Draft for review  
-**Tracking issue:** [#15 — Plan the Muslim Ayat product and architecture revamp](https://github.com/innovatebits/muslim-ayat/issues/15)  
+**Tracking issue:** [#15 — Plan the Qiraat Hub product and architecture revamp](https://github.com/innovatebits/muslim-ayat/issues/15)  
 **Decision record:** [ADR-004 — Record material technical and product decisions as ADRs](decisions/README.md#adr-004-record-material-technical-and-product-decisions-as-adrs)
 
 ## 1. Purpose
 
-Improve Muslim Ayat as a Quran-first reading and personal-learning product through evidence-based, incremental changes. This is a planning document, not authorization for a wholesale rewrite.
+Improve Qiraat Hub as a Quran-first reading and personal-learning product through evidence-based, incremental changes. This is a planning document, not authorization for a wholesale rewrite.
 
 ## 2. Non-negotiable product and engineering principles
 

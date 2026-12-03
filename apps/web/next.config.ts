@@ -5,13 +5,13 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   distDir: process.env.PLAYWRIGHT_NEXT_DIST_DIR ?? ".next",
   transpilePackages: [
-    "@muslim-ayat/database",
-    "@muslim-ayat/quran-data",
-    "@muslim-ayat/shared",
-    "@muslim-ayat/ui",
+    "@qiraathub/database",
+    "@qiraathub/quran-data",
+    "@qiraathub/shared",
+    "@qiraathub/ui",
   ],
   async headers() {
-    const publicContent = [{ key: "X-Muslim-Ayat-Cache", value: "public" }];
+    const publicContent = [{ key: "X-Qiraathub-Cache", value: "public" }];
     return [
       { source: "/quran/:path*", headers: publicContent },
       { source: "/surah/:surahId/:path*", headers: publicContent },

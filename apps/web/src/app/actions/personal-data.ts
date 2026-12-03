@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import {
   PersonalRecordIdSchema,
   ProfilePreferencesSchema,
-} from "@muslim-ayat/shared";
+} from "@qiraathub/shared";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { isFeatureEnabled } from "@/lib/features";
 import { requireUser } from "@/lib/supabase/require-user";

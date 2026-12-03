@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("home page presents the Muslim Ayat foundation", async ({ page }) => {
+test("home page presents the Qiraat Hub foundation", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle(/Muslim Ayat/);
+  await expect(page).toHaveTitle(/Qiraat Hub/);
   await expect(page.getByRole("heading", { name: "Welcome to your Quran experience" })).toBeVisible();
   await expect(page.getByText("No account required. Start reading immediately.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read the Quran" })).toHaveAttribute("href", "/quran");
@@ -124,7 +124,7 @@ test("account routes keep signed-out personal data private", async ({ page }) =>
 test("shows the supplied QUL Surah header image in Mushaf mode", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
-      "muslim-ayat-reader-preferences-v1",
+      "qiraathub-reader-preferences-v1",
       JSON.stringify({
         readingMode: "mushaf",
         translationId: "saheeh-international",
@@ -237,7 +237,7 @@ test("guest reading works offline and personal saves ask for sign-in without blo
   expect(publicStudyResponse.ok()).toBe(true);
 
   await page.waitForFunction(async () => {
-    const cache = await caches.open("muslim-ayat-public-v3");
+    const cache = await caches.open("qiraathub-public-v3");
     const requests = await cache.keys();
     return requests.some((request) => new URL(request.url).pathname === "/surah/1");
   });
@@ -246,7 +246,7 @@ test("guest reading works offline and personal saves ask for sign-in without blo
   await page.goto("/surah/2");
   await expect(page.getByRole("heading", { name: "Al-Baqarah" })).toBeVisible();
   await page.waitForFunction(async () => {
-    const cache = await caches.open("muslim-ayat-public-v3");
+    const cache = await caches.open("qiraathub-public-v3");
     const requests = await cache.keys();
     return requests.some((request) => new URL(request.url).pathname === "/surah/2");
   });
@@ -261,12 +261,12 @@ test("guest reading works offline and personal saves ask for sign-in without blo
   await expect(page.getByRole("button", { name: "Remove bookmark" })).toHaveCount(0);
   const personalRecordCounts = await page.evaluate(async () => {
     const databases = await indexedDB.databases();
-    if (!databases.some((database) => database.name === "muslim-ayat-offline-v1")) {
+    if (!databases.some((database) => database.name === "qiraathub-offline-v1")) {
       return [0, 0, 0, 0];
     }
 
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("muslim-ayat-offline-v1");
+      const request = indexedDB.open("qiraathub-offline-v1");
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -289,7 +289,7 @@ test("guest reading works offline and personal saves ask for sign-in without blo
 test("registers the service worker and precaches the public offline shell", async ({ page }) => {
   await page.goto("/offline.html");
   await page.evaluate(async () => {
-    await caches.open("muslim-ayat-public-v1");
+    await caches.open("qiraathub-public-v1");
     await caches.open("unrelated-cache");
   });
   await page.goto("/");
@@ -303,7 +303,7 @@ test("registers the service worker and precaches the public offline shell", asyn
     );
     if (!appRegistration) return false;
 
-    const cache = await caches.open("muslim-ayat-public-v3");
+    const cache = await caches.open("qiraathub-public-v3");
     const requests = await cache.keys();
     return requests.some((request) => new URL(request.url).pathname === "/offline.html");
   });
@@ -315,12 +315,12 @@ test("registers the service worker and precaches the public offline shell", asyn
   await page.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith("/sw.js"));
   await page.waitForFunction(async () => {
     const cacheNames = await caches.keys();
-    return cacheNames.includes("unrelated-cache") && !cacheNames.includes("muslim-ayat-public-v1");
+    return cacheNames.includes("unrelated-cache") && !cacheNames.includes("qiraathub-public-v1");
   });
 
   await page.goto("/quran");
   const publicCachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("muslim-ayat-public-v3");
+    const cache = await caches.open("qiraathub-public-v3");
     return (await cache.keys()).map((request) => new URL(request.url).pathname.replace(/\/$/u, ""));
   });
   expect(publicCachedPaths).toContain("/quran");
@@ -329,7 +329,7 @@ test("registers the service worker and precaches the public offline shell", asyn
   expect(studyStatus).toBe(200);
   await page.goto("/account");
   const cachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("muslim-ayat-public-v3");
+    const cache = await caches.open("qiraathub-public-v3");
     return (await cache.keys()).map((request) => new URL(request.url).pathname.replace(/\/$/u, ""));
   });
   expect(cachedPaths).toContain("/quran");

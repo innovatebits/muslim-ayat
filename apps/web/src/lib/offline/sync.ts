@@ -1,8 +1,8 @@
-import type { Database } from "@muslim-ayat/database";
+import type { Database } from "@qiraathub/database";
 import {
   PersonalSyncOperationSchema,
   type PersonalSyncOperation,
-} from "@muslim-ayat/shared";
+} from "@qiraathub/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   acknowledgeOutboxOperation,

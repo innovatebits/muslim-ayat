@@ -8,7 +8,7 @@ import {
   QuranSurahMetadataSchema,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
   type QuranSource,
-} from "@muslim-ayat/quran-data";
+} from "@qiraathub/quran-data";
 
 const [archiveArgument] = process.argv.slice(2);
 const sourcePath = resolve("packages/quran-data/src/data/source/quran-metadata-surah-name.json");

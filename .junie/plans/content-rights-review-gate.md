@@ -9,7 +9,7 @@ Plan the first P0 implementation from the reuse audit: make Quran-content rights
 
 ### Scope
 - Cover the Arabic corpus, translation, transliteration, tafsir, word-by-word glosses, Surah metadata/header artwork, and recitation audio.
-- Record rights evidence and use-specific permissions in Muslim Ayat’s existing Quran-data boundaries; unknown remains unknown and is never inferred from availability, checksums, or a source listing.
+- Record rights evidence and use-specific permissions in Qiraat Hub’s existing Quran-data boundaries; unknown remains unknown and is never inferred from availability, checksums, or a source listing.
 - Generate a report from that metadata and require human release signoff. Legal/rightsholder and qualified scholarly review are external prerequisites; implementation must not claim to resolve rights itself.
 - Preserve guest access, authentication behavior, feature flags, database schema, existing stack, and public reading/search/listening/study routes. Do not copy reference-project code or datasets.
 - Do not add a CI rights-status blocker. A report and human signoff are the selected release-control approach.

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Muslim Ayat",
-    short_name: "Muslim Ayat",
+    name: "Qiraat Hub",
+    short_name: "Qiraat Hub",
     description: "Read, listen, understand and learn the Quran.",
     id: "/",
     start_url: "/",

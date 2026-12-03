@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
-import { searchQuran } from "@muslim-ayat/quran-data/reader";
+import { searchQuran } from "@qiraathub/quran-data/reader";
 
 export const metadata: Metadata = {
   title: "Search the Quran",

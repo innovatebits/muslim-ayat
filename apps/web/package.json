@@ -1,5 +1,5 @@
 {
-  "name": "@muslim-ayat/web",
+  "name": "@qiraathub/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,10 +15,10 @@
     "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
-    "@muslim-ayat/database": "workspace:*",
-    "@muslim-ayat/quran-data": "workspace:*",
-    "@muslim-ayat/shared": "workspace:*",
-    "@muslim-ayat/ui": "workspace:*",
+    "@qiraathub/database": "workspace:*",
+    "@qiraathub/quran-data": "workspace:*",
+    "@qiraathub/shared": "workspace:*",
+    "@qiraathub/ui": "workspace:*",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.49.4",
     "next": "^16.4.0",
