@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getJuzIndex } from "@muslim-ayat/quran-data/juz";
-import { getSurahIndex } from "@muslim-ayat/quran-data/reader";
+import { getJuzIndex } from "@qiraathub/quran-data/juz";
+import { getSurahIndex } from "@qiraathub/quran-data/reader";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Browse by Juz · Muslim Ayat",
+  title: "Browse by Juz · Qiraat Hub",
   description: "Browse the Quran by its 30 Juz reading divisions and open any Juz in the public reader.",
 };
 

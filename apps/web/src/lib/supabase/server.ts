@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import type { Database } from "@muslim-ayat/database";
+import type { Database } from "@qiraathub/database";
 import { cookies } from "next/headers";
 import { getPublicSupabaseEnv } from "./env";
 

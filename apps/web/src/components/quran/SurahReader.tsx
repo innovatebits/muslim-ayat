@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
-import type { QuranReaderSurah, QuranSurahSummary } from "@muslim-ayat/quran-data/reader";
+import type { QuranReaderSurah, QuranSurahSummary } from "@qiraathub/quran-data/reader";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
 import { useReaderPreferences } from "./ReaderPreferences";

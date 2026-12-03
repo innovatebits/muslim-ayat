@@ -1,4 +1,4 @@
-import type { QuranRightsReview } from "@muslim-ayat/quran-data";
+import type { QuranRightsReview } from "@qiraathub/quran-data";
 
 type RightsReviewDetailsProps = {
   label: string;

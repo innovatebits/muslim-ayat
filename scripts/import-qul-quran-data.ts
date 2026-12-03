@@ -7,7 +7,7 @@ import {
   QuranCorpusSchema,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
   type QuranSource,
-} from "@muslim-ayat/quran-data";
+} from "@qiraathub/quran-data";
 
 const sourcePath = resolve("packages/quran-data/src/data/source/uthmani-simple.json");
 const corpusPath = resolve("packages/quran-data/src/data/quran.json");

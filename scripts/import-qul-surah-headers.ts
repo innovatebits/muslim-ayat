@@ -6,7 +6,7 @@ import {
   preserveQuranSourceRights,
   QuranSourceSchema,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
-} from "@muslim-ayat/quran-data";
+} from "@qiraathub/quran-data";
 
 const [archiveArgument] = process.argv.slice(2);
 const sourcePath = resolve("packages/quran-data/src/data/source/surah-name-header-svg.zip");

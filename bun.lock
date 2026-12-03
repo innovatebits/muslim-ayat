@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "muslim-ayat",
+      "name": "qiraathub",
       "devDependencies": {
         "@playwright/test": "^1.58.0",
         "@types/node": "^22.15.0",
@@ -18,13 +18,13 @@
       },
     },
     "apps/web": {
-      "name": "@muslim-ayat/web",
+      "name": "@qiraathub/web",
       "version": "0.1.0",
       "dependencies": {
-        "@muslim-ayat/database": "workspace:*",
-        "@muslim-ayat/quran-data": "workspace:*",
-        "@muslim-ayat/shared": "workspace:*",
-        "@muslim-ayat/ui": "workspace:*",
+        "@qiraathub/database": "workspace:*",
+        "@qiraathub/quran-data": "workspace:*",
+        "@qiraathub/shared": "workspace:*",
+        "@qiraathub/ui": "workspace:*",
         "@supabase/ssr": "^0.7.0",
         "@supabase/supabase-js": "^2.49.4",
         "next": "^16.4.0",
@@ -44,32 +44,32 @@
       },
     },
     "packages/database": {
-      "name": "@muslim-ayat/database",
+      "name": "@qiraathub/database",
       "version": "0.1.0",
     },
     "packages/quran": {
-      "name": "@muslim-ayat/quran",
+      "name": "@qiraathub/quran",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "^5.9.3",
       },
     },
     "packages/quran-data": {
-      "name": "@muslim-ayat/quran-data",
+      "name": "@qiraathub/quran-data",
       "version": "0.1.0",
       "dependencies": {
         "zod": "^3.24.2",
       },
     },
     "packages/shared": {
-      "name": "@muslim-ayat/shared",
+      "name": "@qiraathub/shared",
       "version": "0.1.0",
       "dependencies": {
         "zod": "^3.24.2",
       },
     },
     "packages/ui": {
-      "name": "@muslim-ayat/ui",
+      "name": "@qiraathub/ui",
       "version": "0.1.0",
       "peerDependencies": {
         "react": ">=19.0.0",
@@ -397,17 +397,17 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
-    "@muslim-ayat/database": ["@muslim-ayat/database@workspace:packages/database"],
+    "@qiraathub/database": ["@qiraathub/database@workspace:packages/database"],
 
-    "@muslim-ayat/quran": ["@muslim-ayat/quran@workspace:packages/quran"],
+    "@qiraathub/quran": ["@qiraathub/quran@workspace:packages/quran"],
 
-    "@muslim-ayat/quran-data": ["@muslim-ayat/quran-data@workspace:packages/quran-data"],
+    "@qiraathub/quran-data": ["@qiraathub/quran-data@workspace:packages/quran-data"],
 
-    "@muslim-ayat/shared": ["@muslim-ayat/shared@workspace:packages/shared"],
+    "@qiraathub/shared": ["@qiraathub/shared@workspace:packages/shared"],
 
-    "@muslim-ayat/ui": ["@muslim-ayat/ui@workspace:packages/ui"],
+    "@qiraathub/ui": ["@qiraathub/ui@workspace:packages/ui"],
 
-    "@muslim-ayat/web": ["@muslim-ayat/web@workspace:apps/web"],
+    "@qiraathub/web": ["@qiraathub/web@workspace:apps/web"],
 
     "@next/env": ["@next/env@16.4.6", "", {}, "sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA=="],
 

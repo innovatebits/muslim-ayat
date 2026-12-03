@@ -82,7 +82,7 @@ Before public production distribution, review the source terms and obtain the re
 
 ### Public reader
 
-Public routes provide the Quran index, Surah reading, search and optional companion content. Public Quran content is loaded from `@muslim-ayat/quran-data`; it does not require a Supabase session.
+Public routes provide the Quran index, Surah reading, search and optional companion content. Public Quran content is loaded from `@qiraathub/quran-data`; it does not require a Supabase session.
 
 The reader supports Arabic text, selected translation, transliteration, recitation and optional study content. Optional surfaces are feature-flagged independently. Disabling an optional surface must not disable the underlying Quran text or prevent guest reading.
 

@@ -2,7 +2,7 @@
 
 ## Purpose and limits
 
-Muslim Ayat records evidence-backed rights decisions in `packages/quran-data` and exposes them through the source disclosures and a repeatable report. The report is an inventory of metadata, not legal advice, scholarly validation, permission, or release approval. Source availability, source listings, attribution text in a file, and checksum matches do not establish redistribution or other rights.
+Qiraat Hub records evidence-backed rights decisions in `packages/quran-data` and exposes them through the source disclosures and a repeatable report. The report is an inventory of metadata, not legal advice, scholarly validation, permission, or release approval. Source availability, source listings, attribution text in a file, and checksum matches do not establish redistribution or other rights.
 
 Legal/rightsholder review and qualified scholarly review are external prerequisites. No review or rights clearance is asserted by this implementation. All resource decisions remain `unknown` until appropriate evidence and reviews are recorded.
 

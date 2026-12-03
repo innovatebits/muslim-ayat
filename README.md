@@ -1,8 +1,8 @@
-# Muslim Ayat
+# Qiraat Hub
 
 **Read, listen, understand and learn the Quran.**
 
-Muslim Ayat is an offline-capable Quran web app built with Next.js. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
+Qiraat Hub is an offline-capable Quran web app built with Next.js. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
 
 ## Project status
 

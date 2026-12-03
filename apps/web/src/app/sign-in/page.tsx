@@ -15,7 +15,7 @@ import { getEnabledSocialAuthProviders } from "./providers";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to manage your Muslim Ayat profile and personal reading data.",
+  description: "Sign in to manage your Qiraat Hub profile and personal reading data.",
 };
 
 const errorMessages: Record<string, string> = {

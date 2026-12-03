@@ -11,11 +11,11 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { ReaderPreferencesSchema, type ReaderPreferences } from "@muslim-ayat/shared";
+import { ReaderPreferencesSchema, type ReaderPreferences } from "@qiraathub/shared";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-export type { ReaderPreferences } from "@muslim-ayat/shared";
+export type { ReaderPreferences } from "@qiraathub/shared";
 
 type PreferenceSyncStatus = "checking" | "device-only" | "syncing" | "synced" | "error";
 
@@ -32,8 +32,8 @@ type ReaderPreferencesContextValue = {
   dismissSignInPrompt: () => void;
 };
 
-const STORAGE_KEY = "muslim-ayat-reader-preferences-v1";
-const CHANGE_EVENT = "muslim-ayat-reader-preferences-change";
+const STORAGE_KEY = "qiraathub-reader-preferences-v1";
+const CHANGE_EVENT = "qiraathub-reader-preferences-change";
 const DEFAULT_PREFERENCES: ReaderPreferences = {
   readingMode: "continuous",
   translationId: "saheeh-international",

@@ -1,4 +1,4 @@
-# Muslim Ayat Design System
+# Qiraat Hub Design System
 
 **Status:** Initial design foundation and implementation guidance.
 **Scope:** Web/PWA experience in `apps/web`; this is not a new component library.
@@ -6,7 +6,7 @@
 
 ## Design intent
 
-Muslim Ayat should feel like a calm, trustworthy, focused Quran reading space. The interface should make the Quran and the reader's current task the visual priority—not dashboards, promotional cards, gamification, or account conversion.
+Qiraat Hub should feel like a calm, trustworthy, focused Quran reading space. The interface should make the Quran and the reader's current task the visual priority—not dashboards, promotional cards, gamification, or account conversion.
 
 Design for a global audience across desktop and mobile, different levels of Quran familiarity, long reading sessions, keyboard and assistive-technology use, and low-connectivity environments.
 

@@ -6,7 +6,7 @@ import {
   getAyahAudioUrl,
   QURAN_AUDIO_RECITERS,
   QURAN_AUDIO_SOURCE,
-} from "@muslim-ayat/quran-data/audio";
+} from "@qiraathub/quran-data/audio";
 import { RightsReviewDetails } from "@/components/quran/RightsReviewDetails";
 
 type AyahAudioPlayerProps = {

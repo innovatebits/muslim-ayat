@@ -72,7 +72,7 @@ This is a governance/release gate, not a reason to stop all work on reader usabi
 - The duplicate IndexedDB Quran cache was removed; Cache Storage owns public reader offline behavior, and the database migration preserves personal stores.
 - Add explicit offline behavior for public study responses only after those resources are cleared for offline caching.
 - Keep public content caches strictly separate from authenticated responses, private notes, bookmarks, profiles, and sync payloads.
-- Use cache version `v3`, delete stale Muslim Ayat caches on activation, and cap the public cache at 256 entries by evicting oldest entries.
+- Use cache version `v3`, delete stale Qiraat Hub caches on activation, and cap the public cache at 256 entries by evicting oldest entries.
 
 **Acceptance and tests**
 - A guest can open previously visited public reader content offline.
@@ -85,7 +85,7 @@ This is a governance/release gate, not a reason to stop all work on reader usabi
 
 **Priority:** P2 · **Estimate:** small to medium · **Dependency:** design review and accessibility validation.
 
-- Establish and apply the Muslim Ayat design tokens in `apps/web/src/app/globals.css`; keep Tailwind and the current component architecture.
+- Establish and apply the Qiraat Hub design tokens in `apps/web/src/app/globals.css`; keep Tailwind and the current component architecture.
 - Add a deliberate dark theme (and sepia only if it offers a clear reading benefit) using semantic tokens, not page-specific color overrides.
 - Improve typography hierarchy, line length, Arabic line-height, spacing, focus states, surfaces, and responsive navigation consistently across the homepage, Quran index, reader, search, and settings.
 - Keep controls keyboard accessible and preserve reduced-motion support.

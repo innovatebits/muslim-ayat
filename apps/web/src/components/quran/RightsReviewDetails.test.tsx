@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { QuranRightsReview } from "@muslim-ayat/quran-data";
+import type { QuranRightsReview } from "@qiraathub/quran-data";
 import { RightsReviewDetails } from "./RightsReviewDetails";
 
 const unknownRightsReview: QuranRightsReview = {

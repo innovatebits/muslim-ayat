@@ -1,5 +1,5 @@
 {
-  "name": "muslim-ayat",
+  "name": "qiraathub",
   "version": "0.1.0",
   "private": true,
   "packageManager": "bun@1.4.5",
@@ -11,12 +11,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev --filter=@muslim-ayat/web",
+    "dev": "turbo run dev --filter=@qiraathub/web",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:e2e": "turbo run test:e2e --filter=@muslim-ayat/web",
+    "test:e2e": "turbo run test:e2e --filter=@qiraathub/web",
     "import:quran-data": "bun run scripts/import-qul-quran-data.ts",
     "import:quran-companions": "bun run scripts/import-qul-companions.ts",
     "import:quran-metadata": "bun run scripts/import-qul-surah-metadata.ts",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { deleteBookmarkAction, deleteNoteAction } from "@/app/actions/personal-data";
-import { getSurahIndex } from "@muslim-ayat/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { featureFlags } from "@/lib/features";
 import { notFound } from "next/navigation";

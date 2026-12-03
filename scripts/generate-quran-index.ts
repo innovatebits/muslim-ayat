@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { mkdir } from "node:fs/promises";
-import { QuranSurahMetadataSchema, validateQuranCorpus } from "@muslim-ayat/quran-data";
+import { QuranSurahMetadataSchema, validateQuranCorpus } from "@qiraathub/quran-data";
 
 const corpusPath = resolve("packages/quran-data/src/data/quran.json");
 const metadataPath = resolve("packages/quran-data/src/data/surah-metadata.json");

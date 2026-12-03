@@ -3,7 +3,7 @@
 ## Requirements
 
 ### Overview & Goals
-Implement the next roadmap milestone: validated public Juz navigation using provenance-recorded boundaries, reusing Muslim Ayat's Quran-data and reader architecture.
+Implement the next roadmap milestone: validated public Juz navigation using provenance-recorded boundaries, reusing Qiraat Hub's Quran-data and reader architecture.
 
 ### Scope
 - Add the 30 Juz start/end references and typed lookup/validation helpers within existing Quran packages.

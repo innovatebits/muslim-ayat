@@ -7,7 +7,7 @@ import { featureFlags } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Reset password",
-  description: "Choose a new password for your Muslim Ayat account.",
+  description: "Choose a new password for your Qiraat Hub account.",
 };
 
 export default async function ResetPasswordPage({

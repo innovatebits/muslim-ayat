@@ -1,9 +1,9 @@
 import {
   PersonalSyncOperationSchema,
   type PersonalSyncOperation,
-} from "@muslim-ayat/shared";
+} from "@qiraathub/shared";
 
-export const OFFLINE_DATABASE_NAME = "muslim-ayat-offline-v1";
+export const OFFLINE_DATABASE_NAME = "qiraathub-offline-v1";
 const DATABASE_VERSION = 2;
 
 type StoreName = "bookmarks" | "notes" | "progress" | "outbox";

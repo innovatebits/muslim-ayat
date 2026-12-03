@@ -1,4 +1,4 @@
-const CACHE_NAME = "muslim-ayat-public-v3";
+const CACHE_NAME = "qiraathub-public-v3";
 const MAX_CACHE_ENTRIES = 256;
 const PRECACHE_URLS = [
   "/offline.html",
@@ -17,7 +17,7 @@ function canCachePublicReaderResponse(response) {
   const cacheControl = response.headers.get("Cache-Control") ?? "";
   return (
     response.ok &&
-    response.headers.get("X-Muslim-Ayat-Cache") === "public" &&
+    response.headers.get("X-Qiraathub-Cache") === "public" &&
     !/private|no-store/i.test(cacheControl) &&
     !response.headers.has("Set-Cookie")
   );
@@ -58,7 +58,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("muslim-ayat-") && key !== CACHE_NAME)
+            .filter((key) => (key.startsWith("qiraathub-") || key.startsWith("muslim-ayat-")) && key !== CACHE_NAME)
             .map((key) => caches.delete(key)),
         ),
       )

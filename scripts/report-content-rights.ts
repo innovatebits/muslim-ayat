@@ -1,5 +1,5 @@
-import { getContentSources } from "@muslim-ayat/quran-data/reader";
-import { buildContentRightsReport } from "@muslim-ayat/quran-data/rights-report";
+import { getContentSources } from "@qiraathub/quran-data/reader";
+import { buildContentRightsReport } from "@qiraathub/quran-data/rights-report";
 
 try {
   process.stdout.write(buildContentRightsReport(getContentSources()));

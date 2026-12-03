@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { FutureReleaseNote } from "@/components/quran/FutureReleaseNote";
-import { getSurahIndex } from "@muslim-ayat/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { featureFlags } from "@/lib/features";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function QuranPage() {
     <main className="mx-auto min-h-screen max-w-7xl px-5 pb-16 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] py-5">
         <Link className="font-semibold tracking-tight text-[var(--green)]" href="/">
-          Muslim Ayat
+          Qiraat Hub
         </Link>
         <nav aria-label="Reader navigation" className="flex flex-wrap items-center gap-5 text-sm">
           {featureFlags.search ? <Link className="text-[var(--muted)] hover:text-[var(--green)]" href="/search">Search</Link> : null}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { QuranStudyAyahSchema, type QuranStudyAyah } from "@muslim-ayat/quran-data";
+import { QuranStudyAyahSchema, type QuranStudyAyah } from "@qiraathub/quran-data";
 import { featureFlags } from "@/lib/features";
 import { RightsReviewDetails } from "./RightsReviewDetails";
 

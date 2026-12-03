@@ -9,11 +9,11 @@ import {
   QuranWordByWordMetadataSchema,
   preserveQuranSourceRights,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
-} from "@muslim-ayat/quran-data";
+} from "@qiraathub/quran-data";
 import {
   buildQulTafsirIndex,
   buildQulWordByWordValidation,
-} from "@muslim-ayat/quran-data/study-import";
+} from "@qiraathub/quran-data/study-import";
 
 const [tafsirArchiveArgument, englishArchiveArgument] = process.argv.slice(2);
 const sourceDirectory = resolve("packages/quran-data/src/data/source");
