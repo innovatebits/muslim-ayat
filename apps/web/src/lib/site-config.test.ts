@@ -36,11 +36,15 @@ describe("navigation visibility", () => {
     expect(visibleLinks(primaryNav, neither).map((l) => l.href)).not.toContain("/bookmarks");
   });
 
-  it("hides every informational page by default and shows only enabled ones", () => {
-    expect(visibleLinks(footerNav, buildFeatureFlags({}))).toEqual([]);
+  it("always shows legal pages and hides informational pages by default", () => {
+    const hrefs = visibleLinks(footerNav, buildFeatureFlags({})).map((l) => l.href);
+    expect(hrefs).toEqual(["/privacy", "/terms", "/cookies", "/disclaimer"]);
+  });
+
+  it("adds informational pages only when their flags are on", () => {
     const hrefs = visibleLinks(footerNav, buildFeatureFlags({ pageAbout: "true", pageContact: "1" })).map(
       (l) => l.href,
     );
-    expect(hrefs).toEqual(["/about", "/contact"]);
+    expect(hrefs).toEqual(["/privacy", "/terms", "/cookies", "/disclaimer", "/about", "/contact"]);
   });
 });
