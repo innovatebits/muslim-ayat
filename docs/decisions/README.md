@@ -30,3 +30,14 @@
 - Traceability: PRs that implement or change a decision link the relevant ADR; ADRs link the issue/PR that motivated or implemented them.
 - Rationale: Keep decisions reviewable, prevent undocumented architectural drift, and preserve why a choice was made.
 - Consequences: Update affected architecture, product-scope, and roadmap documents when an accepted decision changes the current system. Record small reversible implementation details in code/PR descriptions rather than creating noisy ADRs.
+
+## ADR-005: Build-time central configuration; runtime flag source deferred
+
+- Status: Proposed
+- Context: Flags were scattered across env reads with no shared site identity or navigation config, and the launch constraints (`docs/product-scope.md`) rule out paid flag or admin infrastructure. Issue #20 asks for centralised branding and feature controls; issue #29 implements the first step.
+- Decision: Keep identity, navigation and flags in version-controlled typed modules (`apps/web/src/lib/site-config.ts`, `apps/web/src/lib/features.ts`) driven by static `NEXT_PUBLIC_FEATURE_*` variables. Core reading, Arabic text and legal pages are protected capabilities, not flags. New public pages default off until they ship. Changing a flag requires a rebuild and redeploy.
+- Alternatives considered: (1) Supabase table read at runtime: adds a Supabase dependency to public reading, which ADR-001 forbids, and needs an admin authorization model. (2) Cloudflare KV: no rebuild needed, but needs an admin write path, audit history and safe defaults. (3) Paid flag SaaS: excluded by launch cost constraints.
+- Rationale: Simplest option that meets launch needs, keeps guest reading independent of Supabase and avoids new attack surface.
+- Consequences: No instant kill-switch; use a redeploy or rollback. Revisit a Cloudflare KV-backed read-only override only if redeploy latency becomes a real operational problem, behind authenticated admin access with audit history.
+- Related: #20, #29.
+

@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Qiraat Hub",
-    short_name: "Qiraat Hub",
-    description: "Read, listen, understand and learn the Quran.",
+    name: siteConfig.name,
+    short_name: siteConfig.shortName,
+    description: siteConfig.shortDescription,
     id: "/",
     start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#f7f6ef",
     theme_color: "#123d32",
-    lang: "en",
+    lang: siteConfig.locale,
     icons: [
       {
         src: "/icons/icon-192.png",

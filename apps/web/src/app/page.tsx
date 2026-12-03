@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Qiraat Hub",
+  title: siteConfig.name,
   description:
     "A Quran reader with source-attributed Arabic text, translation, transliteration, recitation, and study resources.",
   openGraph: {
-    title: "Qiraat Hub",
-    description: "Read, listen, understand and learn the Quran.",
+    title: siteConfig.name,
+    description: siteConfig.shortDescription,
     type: "website",
   },
 };
@@ -37,7 +38,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto min-h-screen max-w-7xl px-5 pb-16 sm:px-8">
       <header className="flex items-center justify-between border-b border-[var(--line)] py-5">
-        <Link aria-label="Qiraat Hub home" className="flex items-center gap-3" href="/">
+        <Link aria-label={`${siteConfig.name} home`} className="flex items-center gap-3" href="/">
           <span className="grid size-10 place-items-center rounded-2xl bg-[var(--green)] text-[#f7f6ef]">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none">
               <path d="M4 6.5c2.8-.9 5.5-.5 8 1.1v11c-2.5-1.6-5.2-2-8-1.1v-11Z" stroke="currentColor" strokeWidth="1.5" />
@@ -45,7 +46,7 @@ export default function HomePage() {
               <path d="M12 7.6v11" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">Qiraat Hub</span>
+          <span className="text-[15px] font-semibold tracking-tight">{siteConfig.name}</span>
         </Link>
         <nav aria-label="Main navigation" className="flex items-center gap-6 text-sm">
           <Link className="text-[var(--muted)] transition hover:text-[var(--green)]" href="/#approach">
@@ -152,7 +153,7 @@ export default function HomePage() {
       </section>
 
       <footer className="flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-        <span>Qiraat Hub · A Quran platform for everyone.</span>
+        <span>{siteConfig.name} · A Quran platform for everyone.</span>
         <span>Built with care. Rooted in reliable sources.</span>
       </footer>
     </main>
