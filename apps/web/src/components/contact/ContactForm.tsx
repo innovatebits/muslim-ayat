@@ -1,0 +1,107 @@
+"use client";
+
+import Script from "next/script";
+import { useActionState } from "react";
+import { submitContactAction } from "@/app/actions/contact";
+import { contactCategories, type ContactFormState } from "@/lib/contact";
+
+const initialState: ContactFormState = { status: "idle" };
+const fieldClass =
+  "mt-1 w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--green)]";
+
+export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: string }>) {
+  const [state, formAction, pending] = useActionState(submitContactAction, initialState);
+  const errors = state.fieldErrors ?? {};
+
+  if (state.status === "success") {
+    return (
+      <p className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 text-sm leading-6 text-[var(--green)]" role="status">
+        Thank you. Your message has been received. If you included an email address, we may use it to reply.
+      </p>
+    );
+  }
+
+  return (
+    <form action={formAction} className="space-y-5" noValidate>
+      {state.status === "error" && state.message ? (
+        <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
+          {state.message}
+        </p>
+      ) : null}
+
+      <div>
+        <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-category">
+          Topic
+        </label>
+        <select aria-describedby={errors.category ? "contact-category-error" : undefined} className={fieldClass} defaultValue="" id="contact-category" name="category" required>
+          <option disabled value="">
+            Choose a topic
+          </option>
+          {contactCategories.map((category) => (
+            <option key={category.value} value={category.value}>
+              {category.label}
+            </option>
+          ))}
+        </select>
+        {errors.category ? <p className="mt-1 text-xs text-red-700" id="contact-category-error">{errors.category}</p> : null}
+      </div>
+
+      <fieldset className="grid gap-4 sm:grid-cols-3">
+        <legend className="text-sm font-medium text-[var(--green)]">Where is it? (optional)</legend>
+        <div>
+          <label className="text-xs text-[var(--muted)]" htmlFor="contact-surah">Surah (1–114)</label>
+          <input className={fieldClass} id="contact-surah" inputMode="numeric" name="surah" />
+          {errors.surah ? <p className="mt-1 text-xs text-red-700">{errors.surah}</p> : null}
+        </div>
+        <div>
+          <label className="text-xs text-[var(--muted)]" htmlFor="contact-ayah">Ayah</label>
+          <input className={fieldClass} id="contact-ayah" inputMode="numeric" name="ayah" />
+          {errors.ayah ? <p className="mt-1 text-xs text-red-700">{errors.ayah}</p> : null}
+        </div>
+        <div>
+          <label className="text-xs text-[var(--muted)]" htmlFor="contact-edition">Edition or reciter</label>
+          <input className={fieldClass} id="contact-edition" maxLength={120} name="edition" />
+          {errors.edition ? <p className="mt-1 text-xs text-red-700">{errors.edition}</p> : null}
+        </div>
+      </fieldset>
+
+      <div>
+        <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-message">
+          Message
+        </label>
+        <textarea aria-describedby={errors.message ? "contact-message-error" : undefined} className={fieldClass} id="contact-message" maxLength={4000} name="message" required rows={6} />
+        {errors.message ? <p className="mt-1 text-xs text-red-700" id="contact-message-error">{errors.message}</p> : null}
+      </div>
+
+      <div>
+        <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-email">
+          Email for a reply (optional)
+        </label>
+        <input autoComplete="email" className={fieldClass} id="contact-email" maxLength={254} name="email" type="email" />
+        {errors.email ? <p className="mt-1 text-xs text-red-700">{errors.email}</p> : null}
+        <p className="mt-1 text-xs text-[var(--muted)]">Used only to reply to this message. See our Privacy Policy.</p>
+      </div>
+
+      {/* Honeypot: hidden from people and assistive technology. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-website">Leave this empty</label>
+        <input autoComplete="off" id="contact-website" name="website" tabIndex={-1} type="text" />
+      </div>
+
+      {turnstileSiteKey ? (
+        <>
+          <Script async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js" />
+          <div className="cf-turnstile" data-sitekey={turnstileSiteKey} />
+        </>
+      ) : null}
+
+      <button
+        className="rounded-full bg-[var(--green)] px-6 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+        disabled={pending}
+        type="submit"
+      >
+        {pending ? "Sending…" : "Send message"}
+      </button>
+    </form>
+  );
+}

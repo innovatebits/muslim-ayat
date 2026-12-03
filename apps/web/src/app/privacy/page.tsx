@@ -34,6 +34,15 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
+      <LegalSection title="If you contact us or report an error">
+        <p>
+          The contact form collects the topic, optional location (surah, ayah, edition), your message and, if you
+          choose to give one, an email address for a reply. To limit abuse we also store a salted one-way hash of
+          your network address, not the address itself, and we use Cloudflare Turnstile to check that a human is
+          sending the form. We use this information only to respond and to correct content.
+        </p>
+      </LegalSection>
+
       <LegalSection title="How we use it">
         <p>
           We use this information to sign you in, show your saved items and resume position, and sync preferences
@@ -44,7 +53,8 @@ export default function PrivacyPage() {
       <LegalSection title="Service providers and third parties">
         <ul className="list-disc space-y-1 pl-5">
           <li>Hosting and delivery: Cloudflare serves the site and processes technical request data such as IP addresses.</li>
-          <li>Accounts and database: Supabase provides authentication and stores account data.</li>
+          <li>Accounts and database: Supabase provides authentication and stores account data and contact messages.</li>
+          <li>Bot protection: Cloudflare Turnstile is loaded only on the contact form.</li>
           <li>Social sign-in: if you choose Google, Microsoft or Facebook, that provider handles your sign-in under its own policy.</li>
           <li>
             Recitation audio: when you play audio, your browser requests files from the audio provider
@@ -67,7 +77,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Retention, access and deletion">
         <p>
-          Account data is kept until you ask us to delete it or the account is removed. Self-service export and
+          Account data is kept until you ask us to delete it or the account is removed. Contact messages are kept while needed to handle them. [Retention period to be confirmed.] Self-service export and
           deletion tools are not available yet. To request a copy of your data or deletion of your account, contact{" "}
           {legalConfig.supportEmail}.
         </p>
