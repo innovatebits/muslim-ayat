@@ -3,17 +3,26 @@ import { notFound } from "next/navigation";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
 import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { defaultOpenGraph } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export async function generateMetadata({ params }: { params: Promise<{ surahId: string }> }): Promise<Metadata> {
   const { surahId } = await params;
   const surah = /^\d+$/u.test(surahId) ? getSurah(Number(surahId)) : undefined;
+  if (!surah) {
+    return {
+      title: "Surah reader",
+      description: "Read Quran ayahs with separately attributed translation and transliteration.",
+    };
+  }
+  const title = `${surah.nameTransliteration} (${surah.nameArabic}) · Surah ${surah.number}`;
+  const description = `Read Surah ${surah.nameTransliteration}, ${surah.ayahCount} ayahs, in Arabic with separately attributed translation and transliteration.`;
   return {
-    title: surah ? `${surah.nameTransliteration} · Surah ${surah.number}` : "Surah reader",
-    description: surah
-      ? `Read ${surah.nameTransliteration} in Arabic with separately attributed translation and transliteration.`
-      : "Read Quran ayahs with separately attributed translation and transliteration.",
+    title,
+    description,
+    alternates: { canonical: `/surah/${surah.number}` },
+    openGraph: { ...defaultOpenGraph, title, description, url: `/surah/${surah.number}` },
   };
 }
 

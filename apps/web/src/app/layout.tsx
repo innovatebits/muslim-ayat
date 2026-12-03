@@ -4,6 +4,7 @@ import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  alternates: { canonical: "./" },
+  openGraph: { ...defaultOpenGraph, title: siteConfig.name, description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.description, images: [siteConfig.ogImage.path] },
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

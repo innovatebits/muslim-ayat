@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { updatePasswordAction } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -6,6 +7,7 @@ import { redirect } from "next/navigation";
 import { featureFlags } from "@/lib/features";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Reset password",
   description: "Choose a new password for your Qiraat Hub account.",
 };

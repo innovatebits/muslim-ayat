@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
 import { searchQuran } from "@qiraathub/quran-data/reader";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Search the Quran",
   description: "Search Quran Arabic text, Saheeh International translation, and transliteration.",
 };

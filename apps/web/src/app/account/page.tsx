@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { signOutAction } from "@/app/actions/auth";
 import { updateProfileAction } from "@/app/actions/personal-data";
@@ -10,6 +11,7 @@ import { featureFlags } from "@/lib/features";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Account",
   description: "Manage your profile, bookmarks, notes, and Quran reading progress.",
 };

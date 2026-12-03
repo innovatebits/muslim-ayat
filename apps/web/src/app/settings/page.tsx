@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { ReaderSettings } from "@/components/quran/ReaderSettings";
 import { featureFlags } from "@/lib/features";
 
 export const metadata: Metadata = {
+  robots: noIndex,
   title: "Reading settings",
   description: "Choose your Quran reading layout, translation, and transliteration preferences.",
 };
