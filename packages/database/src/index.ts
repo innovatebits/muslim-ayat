@@ -105,6 +105,18 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      submit_contact_report: {
+        Args: {
+          p_category: string;
+          p_surah_number: number | null;
+          p_ayah_number: number | null;
+          p_edition: string | null;
+          p_message: string;
+          p_reply_email: string | null;
+          p_client_hash: string | null;
+        };
+        Returns: undefined;
+      };
       sync_bookmark: {
         Args: {
           p_owner_id: string;

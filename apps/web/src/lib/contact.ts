@@ -1,0 +1,109 @@
+import { z } from "zod";
+
+export const contactCategories = [
+  { value: "quran-text", label: "Error in the Quran text" },
+  { value: "translation", label: "Error in a translation, transliteration or tafsir" },
+  { value: "audio", label: "Problem with recitation audio" },
+  { value: "content-rights", label: "Content rights or attribution concern" },
+  { value: "bug", label: "Bug or technical problem" },
+  { value: "other", label: "Something else" },
+] as const;
+
+const categoryValues = contactCategories.map((category) => category.value) as [
+  (typeof contactCategories)[number]["value"],
+  ...(typeof contactCategories)[number]["value"][],
+];
+
+const optionalNumber = (max: number) =>
+  z
+    .string()
+    .trim()
+    .transform((value) => (value === "" ? null : Number(value)))
+    .refine((value) => value === null || (Number.isInteger(value) && value >= 1 && value <= max), {
+      message: "Enter a valid number.",
+    });
+
+export const contactSchema = z.object({
+  category: z.enum(categoryValues, { message: "Choose a topic." }),
+  surah: optionalNumber(114),
+  ayah: optionalNumber(286),
+  edition: z
+    .string()
+    .trim()
+    .max(120, "Keep this under 120 characters.")
+    .transform((value) => (value === "" ? null : value)),
+  message: z.string().trim().min(10, "Please write at least 10 characters.").max(4000, "Please keep this under 4000 characters."),
+  email: z
+    .string()
+    .trim()
+    .max(254, "That email address is too long.")
+    .refine((value) => value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value), "Enter a valid email address.")
+    .transform((value) => (value === "" ? null : value)),
+});
+
+export type ContactInput = z.infer<typeof contactSchema>;
+
+export type ContactFormState = {
+  status: "idle" | "success" | "error";
+  message?: string;
+  fieldErrors?: Partial<Record<keyof ContactInput, string>>;
+};
+
+export function parseContactForm(formData: FormData) {
+  const read = (name: string) => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value : "";
+  };
+  const result = contactSchema.safeParse({
+    category: read("category"),
+    surah: read("surah"),
+    ayah: read("ayah"),
+    edition: read("edition"),
+    message: read("message"),
+    email: read("email"),
+  });
+  if (result.success) return { success: true as const, data: result.data };
+
+  const fieldErrors: NonNullable<ContactFormState["fieldErrors"]> = {};
+  for (const issue of result.error.issues) {
+    const key = issue.path[0] as keyof ContactInput | undefined;
+    if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
+  }
+  return { success: false as const, fieldErrors };
+}
+
+/** Salted SHA-256 of the client address, used only for best-effort flood limiting. Never stores the raw IP. */
+export async function hashClient(address: string | null, salt: string): Promise<string | null> {
+  if (!address) return null;
+  const bytes = new TextEncoder().encode(`${salt}:${address}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export type TurnstileResult = "passed" | "failed" | "unavailable";
+
+/**
+ * Verifies a Turnstile token. Fails closed: a missing secret or network error is "unavailable", never "passed".
+ */
+export async function verifyTurnstile(
+  token: string,
+  secret: string | undefined,
+  remoteIp: string | null,
+  fetchImpl: typeof fetch = fetch,
+): Promise<TurnstileResult> {
+  if (!secret) return "unavailable";
+  if (!token) return "failed";
+  try {
+    const body = new URLSearchParams({ secret, response: token });
+    if (remoteIp) body.set("remoteip", remoteIp);
+    const response = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+    });
+    if (!response.ok) return "unavailable";
+    const result = (await response.json()) as { success?: boolean };
+    return result.success === true ? "passed" : "failed";
+  } catch {
+    return "unavailable";
+  }
+}
