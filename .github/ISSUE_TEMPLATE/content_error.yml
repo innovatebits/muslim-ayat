@@ -1,0 +1,43 @@
+name: Content error
+description: An error in the Quran text, a translation, tafsir, audio or an attribution
+labels: [bug, documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quran text is never edited by hand; corrections go through the import and validation pipeline.
+        Please give a source so the correction can be checked.
+  - type: input
+    id: location
+    attributes:
+      label: Surah and ayah
+      placeholder: "2:255"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of content
+      options:
+        - Arabic text
+        - Translation
+        - Tafsir or study resource
+        - Audio or recitation
+        - Attribution or rights information
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition, translator or reciter
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source for the correction
+      description: A reliable reference (book, edition, URL).
