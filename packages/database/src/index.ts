@@ -105,6 +105,10 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      delete_my_account: {
+        Args: Record<string, never>;
+        Returns: undefined;
+      };
       submit_contact_report: {
         Args: {
           p_category: string;

@@ -21,9 +21,10 @@ describe("legal pages", () => {
     expect(markup).toContain("Draft pending legal review");
   });
 
-  it("does not promise self-service deletion or analytics", () => {
+  it("describes self-service export and deletion, and does not promise analytics", () => {
     const privacy = renderToStaticMarkup(createElement(PrivacyPage));
-    expect(privacy).toContain("not available yet");
+    expect(privacy).toContain("download a copy");
+    expect(privacy).toContain("cannot be undone");
     expect(privacy).toContain("do not currently use analytics");
   });
 
