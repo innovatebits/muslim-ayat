@@ -43,6 +43,7 @@ describe("feature flags", () => {
       "pageCareers",
       "pageInternships",
       "pageChangelog",
+      "announcementBanner",
     ] as const) {
       expect(flags[key]).toBe(false);
     }

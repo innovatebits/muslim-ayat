@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";
 import { Analytics } from "@/components/analytics/Analytics";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { analyticsToken } from "@/lib/analytics-env";
+import { announcement, getActiveAnnouncement } from "@/lib/announcement-config";
+import { featureFlags } from "@/lib/features";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
@@ -42,6 +45,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const activeAnnouncement = featureFlags.announcementBanner ? getActiveAnnouncement(announcement) : null;
   return (
     <html lang={siteConfig.locale}>
       <body>
@@ -54,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           >
             Skip to content
           </a>
+          {activeAnnouncement ? <AnnouncementBanner announcement={activeAnnouncement} /> : null}
           <SiteHeader />
           {children}
           <SiteFooter />
