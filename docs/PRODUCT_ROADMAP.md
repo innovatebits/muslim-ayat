@@ -61,6 +61,7 @@ New issues:
 - #75 — backup, restore and disaster recovery.
 - #76 — content publishing, editorial review and correction workflow.
 - #77 — child safeguarding, learner privacy and age-appropriate requirements.
+- #92 — production edge security controls and rate limiting.
 
 **Exit gate:** all production-enabled resources have evidence-backed rights and attribution; canonical corpus checks pass; RLS/account lifecycle is verified; critical accessibility/privacy/security issues are addressed; monitoring, rollback and restore procedures are tested; launch blockers are transparent.
 
