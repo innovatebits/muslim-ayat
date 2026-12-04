@@ -5,13 +5,13 @@
 **Qira'at:** Future specialist exploration; not a launch pillar  
 **Roadmap owner:** Product owner
 
-This document is the product-level roadmap source of truth. GitHub issue #64 is the master index; phase epics #65–#72 contain the workstreams and child tickets. Product scope remains in product-scope.md; this roadmap describes sequencing and delivery gates.
+This document is the product-level roadmap source of truth. GitHub issue #64 is the master index; MVP scope is tracked by #93; phase epics #65–#72 contain the longer-term workstreams and child tickets. Product scope remains in product-scope.md; this roadmap describes sequencing and delivery gates.
 
 ## 1. Product direction
 
 QiraatHub helps people move from Arabic-script foundations toward reading the Quran with confidence and understanding. Experienced readers can go directly to the Quran reader. Learning onboarding is optional, skippable and changeable.
 
-The roadmap is learning-first, not a commitment to copy every capability in Quran.com, Tarteel, Tanzil, Alislam or QuranCentral. The product must retain a reliable Quran reader and add a coherent, educator-reviewed beginner pathway.
+The roadmap is learning-first, not a commitment to copy every capability in Quran.com, Tarteel, Tanzil, Alislam or QuranCentral. The product must retain a reliable Quran reader and add a coherent, educator-reviewed beginner pathway. QiraatHub is not a developer-tools product: public APIs/SDKs, developer portals, API marketplaces, developer consoles and developer sample apps are explicitly out of scope. Third-party APIs may be consumed internally when appropriate.
 
 Qira'at is future specialist exploration only. Reciter selection/audio playback is not Qira'at education. Memorization, Hifz/SM-2, AI recitation grading, automated Tajweed assessment, broad LMS/classroom, social networking, prayer times, Qibla, adhkar, hadith, subscriptions and ads are not committed initial scope.
 
@@ -38,9 +38,30 @@ Qira'at is future specialist exploration only. Reciter selection/audio playback 
 
 The README and implementation roadmap describe substantial existing functionality. Do not assume that README statements alone prove implementation or release readiness. Issue #73 is the authoritative capability audit against current main.
 
-## 3. Phases and milestones
+## 3. Release milestone and product phases
 
-The phase epics below are the issue-level milestone structure. GitHub Milestones and GitHub Projects should mirror these phases once configured. Phase numbering is a sequence, not a calendar promise.
+The first actual GitHub release milestone is **MVP**, defined in issue #93. MVP is a release slice drawn from the foundations, reader and beginner-learning workstreams—not a synonym for all of Phase 0 or Phase 1, and not the same thing as a phase epic. The selected child tickets should be associated with the repository's existing MVP milestone while retaining their phase parent links.
+
+The phase epics below are long-term workstreams, not separate release milestones. Phase numbering is a sequence, not a calendar promise. Do not create phase-specific GitHub Milestones unless the product owner later chooses that release model.
+
+## MVP release milestone
+
+The repository's first GitHub release milestone is **MVP**. Its scope and release gate are defined by issue #93. The phase epics (#65–#71) remain the long-term product workstreams; they are not themselves the release milestone structure.
+
+MVP draws a deliberately limited set of deliverables from:
+- Phase 0 foundations (#65): only the trust, security, accessibility and operational controls required for a safe first release.
+- Phase 1 reader (#66): essential guest-first Quran reading, navigation, selected translations, core search/audio and dependable PWA behavior.
+- Phase 3 learning (#68): a small, validated and educator-approved beginner learning slice.
+
+Phase 2 and Phase 4 capabilities enter MVP only when explicitly selected in #93; advanced study, synchronized progress and deeper extensions are not assumed. #73 is the required current-state audit before duplicate implementation tickets are created.
+
+**MVP promise:** a visitor can read the Quran without signing in, and a beginner can start a small educator-reviewed Arabic foundation pathway and progress toward Quran reading. Existing readers can bypass learning onboarding.
+
+**MVP non-goals:** developer-facing tools or products (public APIs/SDKs, developer portal, API marketplace, developer console, sample developer apps), specialist Qira'at education, page-accurate 604-page Mushaf rendering, advanced Hifz/SM-2, AI recitation/Tajweed grading, broad LMS/classroom, social features and unrelated Islamic utilities.
+
+The MVP issue set is listed in #93. Place its selected child issues in the existing GitHub **MVP** milestone while retaining their phase parent links. Do not create a separate milestone for every phase unless the owner later requests that release model.
+
+
 
 ### Phase 0 — Product governance, security, content trust and release readiness
 **Epic:** #65  
@@ -240,16 +261,22 @@ Phases can overlap when dependencies allow, but downstream implementation ticket
 
 ## 8. GitHub organization
 
-Use #64 as the master index and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. Configure actual GitHub Milestones with the same phase names and add the phase epics/child issues to the appropriate milestone. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
+Use #64 as the master index, #93 as the MVP release-scope parent, and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. Configure actual GitHub Milestones with the same phase names and add the phase epics/child issues to the appropriate milestone. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
 
-Actual Milestones and Projects are separate from issue descriptions. The GitHub connector used for this planning pass can create/update issues and files but does not expose milestone/project creation. Do not claim those resources have been created until they are configured in GitHub.
+The MVP GitHub Milestone already exists and is the first release milestone. This planning pass defines its intended scope in #93; issue-to-milestone assignment must be verified in GitHub. The GitHub connector available in this session does not expose milestone listing or assignment, so no assignment is claimed here. GitHub Project views remain a separate planning surface.
 
 ## 9. Planning completion checklist
 
 - [ ] #73 verifies every existing capability on current main.
 - [ ] Every planned capability has a phase and issue.
 - [ ] Every issue has a parent, dependencies, acceptance criteria and test evidence.
-- [ ] Actual GitHub Milestones mirror phases 0–6; future Qira'at remains uncommitted.
+- [ ] Existing GitHub MVP milestone contains the selected child issues from #93.
+- [ ] Future Qira'at remains uncommitted and outside MVP.
 - [ ] GitHub Project views show phase, status, priority, owner and dependencies.
 - [ ] Product scope, architecture, ADR index and README agree with this roadmap.
 - [ ] No implementation begins until the relevant discovery and readiness gates are approved.
+
+
+## 10. Explicit product exclusion: developer tools
+
+QiraatHub is a learner-facing Quran reading and learning product, not a developer platform. Do not create product roadmap tickets for a public Quran API, API key management, SDKs, developer portal, API marketplace, developer console, API documentation site as a product, developer sample applications or third-party developer onboarding. Internal API consumption/integration may be used as an implementation detail, subject to rights, reliability, privacy and cost review. Reconsider this boundary only through an explicit product decision and ADR.
