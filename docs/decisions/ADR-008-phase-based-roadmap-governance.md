@@ -9,7 +9,7 @@ QiraatHub had product direction, individual feature issues and implementation no
 
 ## Decision
 
-Use a single master roadmap issue (#64), phase-level epic issues (#65–#72) and focused child issues to define the complete product roadmap. Maintain docs/PRODUCT_ROADMAP.md as the repository's phase and capability map.
+Use a single master roadmap issue (#64), an MVP release-scope issue (#93), phase-level epic issues (#65–#72) and focused child issues to define the complete product roadmap. Maintain docs/PRODUCT_ROADMAP.md as the release, phase and capability map. The first GitHub release milestone is MVP; phases are workstreams, not automatically separate milestones.
 
 Every capability must be classified using one of these states:
 - Implemented and verified.
