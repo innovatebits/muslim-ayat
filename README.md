@@ -2,7 +2,7 @@
 
 **Read, listen, understand and learn the Quran.**
 
-Qiraat Hub is an offline-capable Quran web app built with Next.js. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
+QiraatHub is a learning-first Quran reading and learning platform. It aims to help learners progress from Arabic-script foundations toward reading the Quran with confidence and understanding, while keeping the Quran reader directly accessible to everyone. It is an offline-capable Quran web app built with Next.js. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
 
 ## Project status
 
@@ -83,7 +83,7 @@ Signed-in users can download their data and permanently delete their account fro
 
 QUL resources are imported as versioned source data; QUL is not a runtime API dependency. Use the repository import scripts and validation command rather than editing generated indexes or canonical Quran text manually. Review each resource's attribution and licence independently before distribution.
 
-See [Architecture](docs/architecture.md), [Product scope](docs/product-scope.md) and [Architecture decisions](docs/decisions/README.md) for implementation details and design constraints.
+See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
 
 ## Licence
 
