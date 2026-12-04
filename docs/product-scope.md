@@ -139,3 +139,8 @@ Unless separately approved, do not add prayer times, Qibla, duas/adhkar, hadith 
 - Canonical Quran text remains unchanged by learning/search transformations.
 - Personal data is never exposed across accounts.
 - Mobile reading and learning remain usable with keyboard and screen-reader navigation.
+
+
+## Roadmap and delivery governance
+
+The complete phase-based product roadmap, capability inventory requirements, existing issue placement, release gates and future exploration boundaries are maintained in [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) and master issue [#64](https://github.com/innovatebits/qiraathub-website/issues/64). Product scope defines what QiraatHub is; the roadmap defines when and under what gates capabilities are delivered.
