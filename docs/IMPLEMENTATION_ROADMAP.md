@@ -2,7 +2,7 @@
 
 **Status:** Historical implementation notes are retained below. The complete product roadmap and current phase/issue mapping are maintained in [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). Do not interpret this document's earlier implementation status as proof of current production readiness; verify against the default branch, CI, rights register and issue #73. Resource-specific legal and subject-matter clearance remains open.
 **Source:** `docs/OPEN_SOURCE_REUSE_AUDIT.md`, `docs/architecture.md`, `docs/product-scope.md`, and `apps/web/PRODUCT.md`.
-**Branch:** `feature/open-source-reuse-audit`
+**Historical audit branch:** `feature/open-source-reuse-audit`. Current product/release status must be verified against the default branch (`main`) through issue #73.
 
 ## Direction
 
