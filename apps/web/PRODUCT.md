@@ -16,11 +16,11 @@ Qiraat Hub is a Quran platform intended to make reading, listening, understandin
 
 ## Positioning
 
-Open: the user marked a proposed summary of the product promise as incomplete but did not provide replacement wording. Confirmed commitments include independently managed Quran content, hosting-independent business logic, and adding paid infrastructure only when actual usage makes it necessary; whether these fully express the intended distinction remains to be confirmed.
+Qiraat Hub's intended distinction is independently versioned Quran content, separate from user accounts, supported by hosting-independent business logic. Paid infrastructure is added only when actual usage makes it necessary.
 
 ## Operating Context
 
-The first platform is an installable PWA for desktop and mobile browsers, with offline use as a goal. The intended jobs are reading, listening, understanding, and learning the Quran; specific moments, routines, and offline usage contexts have not been established.
+The first platform is an installable PWA for desktop and mobile browsers, with offline use as a goal. Users prioritize recurring daily Quran study through reading, listening, and study resources. Offline usage contexts have not been established.
 
 ## Capabilities and Constraints
 
