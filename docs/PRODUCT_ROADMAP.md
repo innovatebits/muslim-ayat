@@ -1,0 +1,254 @@
+# QiraatHub Product Roadmap
+
+**Last reviewed:** 2026-12-05  
+**Primary identity:** Learning-first Quran reading and learning  
+**Qira'at:** Future specialist exploration; not a launch pillar  
+**Roadmap owner:** Product owner
+
+This document is the product-level roadmap source of truth. GitHub issue #64 is the master index; phase epics #65–#72 contain the workstreams and child tickets. Product scope remains in product-scope.md; this roadmap describes sequencing and delivery gates.
+
+## 1. Product direction
+
+QiraatHub helps people move from Arabic-script foundations toward reading the Quran with confidence and understanding. Experienced readers can go directly to the Quran reader. Learning onboarding is optional, skippable and changeable.
+
+The roadmap is learning-first, not a commitment to copy every capability in Quran.com, Tarteel, Tanzil, Alislam or QuranCentral. The product must retain a reliable Quran reader and add a coherent, educator-reviewed beginner pathway.
+
+Qira'at is future specialist exploration only. Reciter selection/audio playback is not Qira'at education. Memorization, Hifz/SM-2, AI recitation grading, automated Tajweed assessment, broad LMS/classroom, social networking, prayer times, Qibla, adhkar, hadith, subscriptions and ads are not committed initial scope.
+
+## 2. Roadmap hierarchy and working rules
+
+- **Master roadmap:** #64
+- **Phase epics:** #65–#72
+- **Existing feature/quality issues:** preserve and place into the phase where they belong; do not create duplicates.
+- **Child issues:** each should represent one reviewable outcome and contain dependencies, acceptance criteria, test evidence and flag behavior.
+- **ADRs:** required for material product, architecture, content, privacy, data, provider or scope decisions.
+- **No implementation before readiness:** requirements, user need, educator/legal review (where applicable), design, rights, architecture and acceptance criteria must be approved first.
+- **Issue completion is evidence-based:** code merged is not sufficient if rights, accessibility, QA, deployment or operational evidence is missing.
+
+### Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| Implemented and verified | Present on current main and supported by relevant tests/release evidence |
+| Implemented; release clearance pending | Technically present, but rights, legal, editorial or operational approval remains unresolved |
+| Needs validation | Existing capability or requirement has not been adequately verified |
+| Planned | Approved direction, not yet implemented |
+| Deferred | Explicitly not part of current release sequence |
+| Future exploration | Discovery only; no delivery commitment |
+
+The README and implementation roadmap describe substantial existing functionality. Do not assume that README statements alone prove implementation or release readiness. Issue #73 is the authoritative capability audit against current main.
+
+## 3. Phases and milestones
+
+The phase epics below are the issue-level milestone structure. GitHub Milestones and GitHub Projects should mirror these phases once configured. Phase numbering is a sequence, not a calendar promise.
+
+### Phase 0 — Product governance, security, content trust and release readiness
+**Epic:** #65  
+**Outcome:** Establish trustworthy content, secure personal data, accessible experiences and operational release controls.
+
+Existing issues:
+- #9 — content licensing and attribution.
+- #10 — authentication, authorization and RLS.
+- #13 — Quran corpus integrity and import validation.
+- #35 — accessibility audit.
+- #36 — monitoring and uptime.
+- #39 — E2E and Lighthouse/performance budgets.
+- #40 — public site essentials.
+
+New issues:
+- #73 — capability inventory and requirement traceability.
+- #74 — production release readiness and go-live checklist.
+- #75 — backup, restore and disaster recovery.
+- #76 — content publishing, editorial review and correction workflow.
+- #77 — child safeguarding, learner privacy and age-appropriate requirements.
+
+**Exit gate:** all production-enabled resources have evidence-backed rights and attribution; canonical corpus checks pass; RLS/account lifecycle is verified; critical accessibility/privacy/security issues are addressed; monitoring, rollback and restore procedures are tested; launch blockers are transparent.
+
+### Phase 1 — Reliable public Quran reader
+**Epic:** #66  
+**Outcome:** A dependable, responsive, accessible reader available without sign-in.
+
+Existing issues:
+- #11 — offline reading, caching and sync validation.
+- #12 — 604-page Mushaf fidelity investigation (deferred; not a release dependency).
+- #14 — search and recitation experience.
+- #17 — locale-aware reader setup.
+- #13 and #35 — Phase 0/cross-cutting gates.
+
+New issues:
+- #78 — reader capability and acceptance audit.
+- #79 — PWA installation, update and offline lifecycle.
+
+**Capability scope:** Surah/ayah/Juz navigation; Arabic rendering and diacritics; supported layouts; essential reader settings; translation/transliteration controls; search/audio behavior; responsive/mobile/desktop use; direct reader entry; guest access.
+
+**Exit gate:** reader journeys pass signed-out and accessibility testing; corpus is validated; offline behavior is predictable and rights-aware; no unsupported claim of page-accurate Mushaf rendering.
+
+### Phase 2 — Language, understanding and reader study capabilities
+**Epic:** #67  
+**Outcome:** A clear and rights-cleared way to read with translation and access focused study/context tools.
+
+Existing issues:
+- #9 — rights and attribution.
+- #14 — search/audio.
+- #17 — translation setup.
+
+New issues:
+- #80 — Study Mode and verse-context requirements.
+- #81 — translation catalogue, language metadata and rights governance.
+- #84 — interface localization and multilingual UX.
+
+**Capability candidates to evaluate:** translation reading mode and comparison; transliteration; word-by-word meanings; vocabulary; tafsir/context; Arabic/translation search; audio alignment; reader-to-study navigation. These are not all automatically approved just because a competitor offers them.
+
+**Exit gate:** each capability has a user need, source, rights status, subject-matter review and explicit guest/account behavior. Quran text, translation, transliteration, gloss and tafsir are clearly distinguished. Language choice is user-controlled.
+
+### Phase 3 — Learning discovery and beginner Arabic foundations
+**Epic:** #68  
+**Outcome:** A research-backed, educator-reviewed beginner path from Arabic foundations toward Quran reading.
+
+Existing issues:
+- #18 — learning-first product discovery.
+- #19 — beginner Arabic-to-Quran pathway.
+- #60 — learner personas and measurable outcomes.
+- #61 — curriculum and terminology map.
+- #62 — practice prototypes and validation.
+- #35/#77 — accessibility, child safety and privacy.
+
+New issues:
+- #82 — lesson content production and educator approval workflow.
+- #83 — beginner learning functional requirements and implementation breakdown.
+
+**Learning progression hypothesis:** letter recognition; letter forms/joining; harakat; additional marks; sounding out; word reading; transition to selected Quranic examples; guided reading. Qualified educators must validate sequence, terminology, pronunciation and examples.
+
+**Exit gate:** research and curriculum are approved; prototypes are tested; lesson schema, rights, reviewer sign-off and correction process are ready; implementation tickets are small and traceable.
+
+### Phase 4 — Guided practice, learning continuity and personalization
+**Epic:** #69  
+**Outcome:** Learners can practice and retain useful progress without requiring an account.
+
+Existing issues:
+- #10 — RLS.
+- #11 — offline/sync.
+- #63 — local versus synchronized learning progress.
+- #18/#19 — learning requirements.
+- #35/#39 — accessibility and test coverage.
+
+New issues:
+- #85 — implement approved beginner practice interactions.
+- #86 — optional guest/local learning progress.
+- #87 — optional account synchronization, only if justified by #63.
+- #88 — verify bookmarks, notes, preferences and personal-data lifecycle.
+
+**Exit gate:** practice reflects approved curriculum and validated prototypes; guest access works; local data behavior is transparent; sync is optional, owner-scoped and tested for account switching, deletion and offline conflicts.
+
+### Phase 5 — Deeper study and validated learning extensions
+**Epic:** #70  
+**Outcome:** Evidence-based decisions about what to add after the beginner pathway is established.
+
+New issues:
+- #89 — research whether memorization/revision is justified.
+- #90 — evaluate advanced study capabilities and prioritize a focused backlog.
+
+**Exit gate:** each extension has a proceed/defer/reject decision, rationale, specialist review, rights/privacy assessment and ADR where needed. No Hifz/SM-2, AI recitation grading, automated Tajweed assessment, LMS or social feature is assumed.
+
+### Phase 6 — Operations, community and sustainability
+**Epic:** #71  
+**Outcome:** Responsible ongoing operation of a free-first initiative.
+
+Existing issues:
+- #40 — public-site essentials.
+- #58 — volunteer programme.
+- #59 — sponsorship, patronage and partnership programme.
+- #36 — monitoring and uptime.
+
+New issue:
+- #91 — support, feedback, incident and content-correction operations.
+
+**Exit gate:** volunteer roles have real coordinators and safeguards; sponsorship has a confirmed receiving entity and legal/accounting review; support and incident processes have accountable owners; public claims reflect actual capacity and legal status.
+
+### Future exploration — Specialist Qira'at
+**Epic:** #72  
+**Outcome:** A specialist discovery report only when the core learning experience is established and there is a demonstrated need and qualified capacity.
+
+No launch date or implementation commitment. Any future scope needs precise terminology, qualified specialist review, content provenance/rights, user research and a separate ADR.
+
+## 4. Cross-cutting quality gates
+
+These apply to every phase and must not be treated as a one-time checklist:
+
+- Quran text integrity, provenance and immutable canonical source.
+- Resource-specific rights for display, redistribution, offline caching and commercial use.
+- Guest-first public reader and public learning.
+- Arabic/RTL, keyboard, screen reader, contrast, zoom, reduced motion and mobile usability.
+- Security, privacy, RLS, secrets handling and data minimization.
+- Feature flags: independently hide optional features and enforce disabled behavior server-side; flags are not authorization.
+- Performance, E2E, browser/device coverage and regression tests.
+- Monitoring, backup, restore, rollback and incident response.
+- Documentation, ADR and changelog updates for material changes.
+- No claims of educational mastery, Tajweed correctness or religious authority without suitable validation.
+
+## 5. Existing issue placement
+
+| Issue | Phase | Treatment |
+|---|---|---|
+| #9 Rights and attribution | 0 / all phases | Release gate for every resource |
+| #10 Auth, authorization and RLS | 0 / 4 | Security baseline and sync gate |
+| #11 Offline and synchronization | 1 / 4 | Verify existing implementation and personal-data isolation |
+| #12 604-page Mushaf | Deferred | Separate fidelity investigation; not MVP dependency |
+| #13 Quran corpus integrity | 0 / 1 | Canonical content release gate |
+| #14 Search and recitation | 1 / 2 | Reader quality, not Qira'at curriculum |
+| #17 Locale-aware setup | 1 / 2 | User choice overrides locale suggestion |
+| #18 Learning experience | 3 / 4 / 5 | Learning-first discovery; memorization deferred |
+| #19 Beginner pathway | 3 / 4 | Curriculum and validated pathway |
+| #20 Phased delivery/configuration | Governance | Links and controls the whole roadmap |
+| #35 Accessibility | All phases | Cross-cutting |
+| #36 Monitoring/uptime | 0 / 6 | Production operations |
+| #39 E2E/performance | All phases | Cross-cutting |
+| #40 Public-site essentials | 0 / 6 | Reconcile checklist with actual child issue states |
+| #58 Volunteer programme | 6 | Governance before opening roles |
+| #59 Sponsorship programme | 6 | Receiving-entity/legal decision before fundraising |
+| #60–#63 Learning discovery/progress | 3 / 4 | Existing learning follow-ups |
+
+## 6. Product capabilities that must not fall through the gaps
+
+Issue #73 must verify each item against current main, then assign a status and issue:
+
+- Reader navigation, reading layouts, display settings and deep links.
+- Translation catalogue, translation reading mode, transliteration and language fallback.
+- Arabic, translation and transliteration search; audio controls and alignment.
+- Study Mode, ayah context, word-level interaction, vocabulary, tafsir and comparison.
+- Beginner learning onboarding, lessons, practice, progression and educator review.
+- Local progress, account sync, bookmarks, notes, preferences, export and deletion.
+- PWA install/update, offline states and resource-specific cache behavior.
+- Feature flag coverage, disabled route/server behavior and protected core reader.
+- Localization, RTL/LTR mixed content and regional terminology.
+- Privacy, safeguarding, accessibility, support, reporting and content correction.
+- CI, performance, monitoring, backups, deployment, rollback and recovery.
+
+## 7. Release sequencing and dependency rules
+
+1. Complete #73 capability audit before creating duplicate implementation tickets or declaring features complete.
+2. Resolve Phase 0 release blockers for any capability intended for production.
+3. Validate reader capabilities in Phase 1; do not wait for the deferred 604-page Mushaf investigation.
+4. Define and clear language/study resources in Phase 2.
+5. Complete learner research, educator-approved curriculum and prototypes in Phase 3.
+6. Only then begin Phase 4 practice and progress implementation.
+7. Evaluate Phase 5 extensions only after learning outcomes are validated.
+8. Run Phase 6 operating processes continuously; do not treat volunteer or sponsorship pages as proof of an operating programme.
+
+Phases can overlap when dependencies allow, but downstream implementation tickets remain blocked until their upstream approval criteria are met.
+
+## 8. GitHub organization
+
+Use #64 as the master index and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. Configure actual GitHub Milestones with the same phase names and add the phase epics/child issues to the appropriate milestone. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
+
+Actual Milestones and Projects are separate from issue descriptions. The GitHub connector used for this planning pass can create/update issues and files but does not expose milestone/project creation. Do not claim those resources have been created until they are configured in GitHub.
+
+## 9. Planning completion checklist
+
+- [ ] #73 verifies every existing capability on current main.
+- [ ] Every planned capability has a phase and issue.
+- [ ] Every issue has a parent, dependencies, acceptance criteria and test evidence.
+- [ ] Actual GitHub Milestones mirror phases 0–6; future Qira'at remains uncommitted.
+- [ ] GitHub Project views show phase, status, priority, owner and dependencies.
+- [ ] Product scope, architecture, ADR index and README agree with this roadmap.
+- [ ] No implementation begins until the relevant discovery and readiness gates are approved.
