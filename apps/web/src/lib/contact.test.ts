@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { hashClient, parseContactForm, verifyTurnstile } from "./contact";
+import { hashClient, parseContactForm, turnstileHostnames, verifyTurnstile } from "./contact";
 
 function form(values: Record<string, string>) {
   const data = new FormData();
@@ -57,6 +57,13 @@ describe("hashClient", () => {
   });
 });
 
+describe("turnstileHostnames", () => {
+  it("allows localhost only outside production", () => {
+    expect(turnstileHostnames("https://qiraathub.app", "production")).toEqual(["qiraathub.app", "www.qiraathub.app"]);
+    expect(turnstileHostnames("https://qiraathub.app", "development")).toContain("localhost");
+  });
+});
+
 describe("verifyTurnstile", () => {
   const ok = (success: boolean) => vi.fn(async () => new Response(JSON.stringify({ success }), { status: 200 }));
 
@@ -71,6 +78,16 @@ describe("verifyTurnstile", () => {
   it("passes only on an explicit success", async () => {
     expect(await verifyTurnstile("token", "secret", "203.0.113.9", ok(true))).toBe("passed");
     expect(await verifyTurnstile("token", "secret", null, ok(false))).toBe("failed");
+  });
+
+  it("rejects tokens issued for another action or hostname", async () => {
+    const reply = (action: string, hostname: string) =>
+      vi.fn(async () => new Response(JSON.stringify({ success: true, action, hostname }), { status: 200 }));
+    const expected = { action: "contact", hostnames: ["qiraathub.app", "www.qiraathub.app"] };
+    expect(await verifyTurnstile("t", "s", null, reply("contact", "qiraathub.app"), expected)).toBe("passed");
+    expect(await verifyTurnstile("t", "s", null, reply("signup", "qiraathub.app"), expected)).toBe("failed");
+    expect(await verifyTurnstile("t", "s", null, reply("contact", "evil.example"), expected)).toBe("failed");
+    expect(await verifyTurnstile("t", "s", null, reply("contact", ""), expected)).toBe("failed");
   });
 
   it("is unavailable on network errors or non-OK responses", async () => {

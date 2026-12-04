@@ -57,7 +57,7 @@ export default function InternshipsPage() {
         <ApplyLink
           applyUrl={programme.applyUrl}
           contactEnabled={isFeatureEnabled("pageContact")}
-          supportEmail={legalConfig.supportEmail}
+          supportEmail={legalConfig.careersEmail}
         />
       </section>
 

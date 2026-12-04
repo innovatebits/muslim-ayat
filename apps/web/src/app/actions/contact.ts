@@ -1,8 +1,16 @@
 "use server";
 
 import { headers } from "next/headers";
-import { hashClient, parseContactForm, verifyTurnstile, type ContactFormState } from "@/lib/contact";
+import {
+  hashClient,
+  parseContactForm,
+  TURNSTILE_ACTION,
+  turnstileHostnames,
+  verifyTurnstile,
+  type ContactFormState,
+} from "@/lib/contact";
 import { isFeatureEnabled } from "@/lib/features";
+import { siteUrl } from "@/lib/site-config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -34,6 +42,8 @@ export async function submitContactAction(_previous: ContactFormState, formData:
     typeof token === "string" ? token : "",
     process.env.TURNSTILE_SECRET_KEY,
     address,
+    fetch,
+    { action: TURNSTILE_ACTION, hostnames: turnstileHostnames(siteUrl, process.env.NODE_ENV) },
   );
   if (verification === "unavailable") return unavailable;
   if (verification === "failed") {

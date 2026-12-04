@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useActionState } from "react";
 import { submitContactAction } from "@/app/actions/contact";
-import { contactCategories, type ContactFormState } from "@/lib/contact";
+import { contactCategories, TURNSTILE_ACTION, type ContactFormState } from "@/lib/contact";
 
 const initialState: ContactFormState = { status: "idle" };
 const fieldClass =
@@ -91,7 +91,7 @@ export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: 
       {turnstileSiteKey ? (
         <>
           <Script async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js" />
-          <div className="cf-turnstile" data-sitekey={turnstileSiteKey} />
+          <div className="cf-turnstile" data-action={TURNSTILE_ACTION} data-sitekey={turnstileSiteKey} />
         </>
       ) : null}
 

@@ -63,7 +63,7 @@ export default function TermsPage() {
 
       <LegalSection title="Governing law and contact">
         <p>
-          Governing jurisdiction: {legalConfig.jurisdiction}. Questions about these terms: {legalConfig.supportEmail}.
+          Governing jurisdiction: {legalConfig.jurisdiction}. Questions about these terms: {legalConfig.generalEmail}.
         </p>
       </LegalSection>
     </LegalPage>
