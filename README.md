@@ -83,7 +83,7 @@ Signed-in users can download their data and permanently delete their account fro
 
 QUL resources are imported as versioned source data; QUL is not a runtime API dependency. Use the repository import scripts and validation command rather than editing generated indexes or canonical Quran text manually. Review each resource's attribution and licence independently before distribution.
 
-See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
+The first release milestone is **MVP**; see [MVP scope and exit criteria](https://github.com/innovatebits/qiraathub-website/issues/93). QiraatHub is not a developer-tools product. See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
 
 ## Licence
 
