@@ -237,3 +237,17 @@ Official product and developer pages are preferred. Feature depth and availabili
 - Quran Foundation developer portal: https://quran.foundation/
 
 External product features change. Re-check the relevant official product page, app listing, API terms and content rights before turning a comparison observation into an implementation requirement.
+
+
+## Integration and source-governance caveats
+
+- **Quran Foundation API migration:** its developer documentation reports that legacy unauthenticated `api.quran.com/api/v4` and `api.qurancdn.com/api/v4` endpoints were deprecated effective 2026-12-01. New Content API integrations use OAuth2 client credentials from a backend; user-specific APIs use Quran ID/OAuth2. Do not assume older tutorials or unauthenticated endpoint examples remain the supported integration path. Evaluate credentials, scopes, hosting, caching, terms, rate limits and migration effort before selecting it.
+- **Content rights remain resource-specific:** the Quran Foundation documentation also notes that translations can be removed at rightsholder request. API availability is not a blanket licence for every resource or use. Keep QiraatHub's rights register as the source of truth for what may be displayed, redistributed, cached or bundled.
+- **Alislam material:** identify the exact edition, author and institutional source. If used, present its interpretive/institutional context transparently and obtain the required rights and qualified review; do not imply that a particular commentary represents universal consensus.
+- **External feature descriptions:** verify web versus mobile availability, locale, account tier and current terms before turning a competitor feature into a requirement.
+
+Additional official references:
+- Quran Foundation API updates: https://api-docs.quran.foundation/docs/updates/
+- Quran Foundation API reference: https://api-docs.quran.foundation/docs/api-reference/
+- Quran Foundation Content API quickstart: https://api-docs.quran.foundation/docs/quickstart/
+- Quran Foundation developer journey: https://api-docs.quran.foundation/docs/developer-journey/
