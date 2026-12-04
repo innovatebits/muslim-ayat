@@ -130,6 +130,14 @@ Feature flags are deployment configuration, not per-user preferences and not a s
 
 To change flags, update the relevant environment variables in local `.env.local` or GitHub Actions repository variables for the Cloudflare deployment, then rebuild/redeploy the application. The deployment workflow passes the public flag variables into the OpenNext build. Do not expose an unauthenticated public admin endpoint for changing global flags. A future remotely managed feature-flag service would require authenticated administrative authorization, audit history, safe defaults and server-side enforcement.
 
+## Security headers and rate limiting
+
+Security headers, including a Content Security Policy, are built in `apps/web/src/lib/security-headers.ts` and applied to every route by `apps/web/next.config.ts`. The policy allows only the origins the app uses: Supabase (derived from `NEXT_PUBLIC_SUPABASE_URL`), Cloudflare Turnstile, optional Cloudflare Web Analytics and the recitation audio CDN. Pages are statically rendered, so a per-request script nonce is not possible and `script-src` allows `'unsafe-inline'` for Next.js hydration; `'unsafe-eval'` and WebSocket connections are allowed in development only. `form-action` is deliberately not set because sign-in forms redirect to social providers and browsers apply it to redirects.
+
+When adding a third-party script, image, frame or API origin, add it to `security-headers.ts` and its test in the same change. To roll back a broken policy without a code change, set `CSP_MODE=report-only` at build time and redeploy.
+
+Rate limiting today: the contact form is limited by Turnstile, a honeypot and database caps (global and per hashed client). There is no application-level limit on sign-in actions; Supabase Auth applies its own limits. Self-service export and deletion do not exist yet; add a per-user limit when they are built. Edge rate limiting (for example Cloudflare rate-limiting rules on `POST /contact` and the sign-in routes) is configured in the Cloudflare dashboard, not in this repository, and has not been set up.
+
 ## Security and privacy
 
 - Validate untrusted form and API input with Zod or equivalent boundary validation.

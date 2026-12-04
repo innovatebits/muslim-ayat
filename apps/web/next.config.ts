@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { buildSecurityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -12,7 +13,13 @@ const nextConfig: NextConfig = {
   ],
   async headers() {
     const publicContent = [{ key: "X-Qiraathub-Cache", value: "public" }];
+    const security = buildSecurityHeaders({
+      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      isDevelopment: process.env.NODE_ENV !== "production",
+      reportOnly: process.env.CSP_MODE === "report-only",
+    });
     return [
+      { source: "/:path*", headers: security },
       { source: "/quran/:path*", headers: publicContent },
       { source: "/surah/:surahId/:path*", headers: publicContent },
     ];
