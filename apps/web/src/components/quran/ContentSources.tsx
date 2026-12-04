@@ -5,7 +5,7 @@ export function ContentSources() {
   const sources = getContentSources();
 
   return (
-    <details className="rounded-2xl border border-[var(--line)] bg-white/70 p-5 text-sm">
+    <details className="source-collection rounded-xl border p-5 text-sm">
       <summary className="cursor-pointer font-semibold text-[var(--green)]">
         Sources and rights information
       </summary>

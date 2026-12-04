@@ -45,12 +45,9 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
   }, [surah]);
 
   return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="surah-reader">
+      <div className="surah-reader__heading">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#72907b]">
-            {surah.ayahCount} ayahs
-          </p>
           {isMushaf && featureFlags.surahHeaders && headerImage ? (
             <Image
               alt=""
@@ -62,21 +59,22 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
               width={455}
             />
           ) : null}
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--green)] sm:text-4xl">
+          <h1 className="surah-reader__title">
             {surah.nameTransliteration}
           </h1>
+          <p className="surah-reader__count">{surah.ayahCount} ayahs</p>
           {surah.nameArabic ? (
             <p className="arabic mt-2 text-2xl text-[var(--muted)]" dir="rtl" lang="ar">
               {surah.nameArabic}
             </p>
           ) : null}
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="surah-reader__actions">
           <label className="sr-only" htmlFor="jump-to-ayah">
             Jump to ayah
           </label>
           <select
-            className="rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm"
+            className="reader-select"
             id="jump-to-ayah"
             onChange={(event) => navigateToAyah(Number(event.currentTarget.value))}
             value={selectedAyah}
@@ -88,29 +86,32 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
             ))}
           </select>
           {featureFlags.readerPreferences ? (
-            <Link className="rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--green)]" href="/settings">Reading settings</Link>
+            <Link className="button-secondary" href="/settings">Reading settings</Link>
           ) : null}
         </div>
       </div>
 
-      <nav aria-label="Surah navigation" className="mb-6 flex items-center justify-between gap-4">
+      <nav aria-label="Surah navigation" className="surah-navigation">
         {previousSurah ? (
-          <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${previousSurah.number}`}>
-            ← {previousSurah.nameTransliteration}
+          <Link aria-label={`Previous surah: ${previousSurah.nameTransliteration}`} className="surah-navigation__link" href={`/surah/${previousSurah.number}`}>
+            <svg aria-hidden="true" className="size-4 shrink-0" fill="none" viewBox="0 0 20 20">
+              <path d="M16 10H5m4-4-4 4 4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+            </svg>
+            {previousSurah.nameTransliteration}
           </Link>
         ) : (
           <span />
         )}
         {nextSurah ? (
-          <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${nextSurah.number}`}>
-            {nextSurah.nameTransliteration} →
+          <Link aria-label={`Next surah: ${nextSurah.nameTransliteration}`} className="surah-navigation__link" href={`/surah/${nextSurah.number}`}>
+            {nextSurah.nameTransliteration}
+            <svg aria-hidden="true" className="size-4 shrink-0" fill="none" viewBox="0 0 20 20">
+              <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+            </svg>
           </Link>
         ) : null}
       </nav>
 
-      {(featureFlags.bookmarks || featureFlags.notes || featureFlags.readingProgress) ? (
-        <PersonalAyahControls ayahNumber={selectedAyah} surahNumber={surah.number} />
-      ) : null}
       {featureFlags.audio ? (
         <AyahAudioPlayer
           ayahCount={surah.ayahCount}
@@ -119,12 +120,13 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
           surahNumber={surah.number}
         />
       ) : null}
+      {(featureFlags.bookmarks || featureFlags.notes || featureFlags.readingProgress) ? (
+        <PersonalAyahControls ayahNumber={selectedAyah} surahNumber={surah.number} />
+      ) : null}
 
       <div
         className={
-          isMushaf
-            ? "mx-auto max-w-3xl rounded-3xl border-4 border-[#e7e3d2] bg-[#fffdf5] px-5 py-7 shadow-sm sm:px-10 sm:py-10"
-            : "space-y-4"
+          isMushaf ? "reader-content mushaf-page" : "reader-content reader-content--continuous"
         }
         data-reading-mode={preferences.readingMode}
       >
@@ -132,15 +134,14 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
           <article
             aria-label={`Ayah ${ayah.number}`}
             className={
-              isMushaf
-                ? "border-b border-dotted border-[#d9d4c3] py-5 last:border-0"
-                : "rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7"
+              isMushaf ? "ayah-card ayah-card--mushaf" : "ayah-card"
             }
+            data-selected={ayah.number === selectedAyah}
             id={`ayah-${ayah.number}`}
             key={ayah.number}
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className="grid size-8 place-items-center rounded-full bg-[#edf0e7] text-xs font-semibold text-[var(--green)]">
+              <span className="ayah-number grid size-8 place-items-center rounded-full text-xs font-semibold">
                 {ayah.number}
               </span>
               <a
@@ -152,19 +153,19 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
               </a>
             </div>
             <p
-              className={`arabic ${arabicSize} text-right leading-[2.1] text-[var(--green)] sm:leading-[2.2]`}
+              className={`arabic ${arabicSize} surah-reader__arabic text-right leading-[2.1] text-[var(--brand)] sm:leading-[2.2]`}
               dir="rtl"
               lang="ar"
             >
               {ayah.textUthmani}
             </p>
             {featureFlags.transliteration && preferences.showTransliteration && ayah.transliteration ? (
-              <p className="mt-4 text-sm leading-6 text-[#49715d]" lang="en-Latn">
+              <p className="surah-reader__transliteration" lang="en-Latn">
                 {ayah.transliteration}
               </p>
             ) : null}
             {featureFlags.translations && preferences.translationId !== "none" && ayah.translation ? (
-              <p className="mt-3 text-sm leading-7 text-[var(--ink)] sm:text-base">
+              <p className="surah-reader__translation">
                 {ayah.translation}
               </p>
             ) : null}
@@ -175,17 +176,23 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
         ))}
       </div>
 
-      <nav aria-label="Surah navigation" className="mt-8 flex items-center justify-between gap-4">
+      <nav aria-label="Surah navigation" className="surah-navigation surah-navigation--bottom">
         {previousSurah ? (
-          <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${previousSurah.number}`}>
-            ← Previous surah
+          <Link className="surah-navigation__link" href={`/surah/${previousSurah.number}`}>
+            <svg aria-hidden="true" className="size-4 shrink-0" fill="none" viewBox="0 0 20 20">
+              <path d="M16 10H5m4-4-4 4 4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+            </svg>
+            Previous surah
           </Link>
         ) : (
           <span />
         )}
         {nextSurah ? (
-          <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${nextSurah.number}`}>
-            Next surah →
+          <Link className="surah-navigation__link" href={`/surah/${nextSurah.number}`}>
+            Next surah
+            <svg aria-hidden="true" className="size-4 shrink-0" fill="none" viewBox="0 0 20 20">
+              <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+            </svg>
           </Link>
         ) : null}
       </nav>

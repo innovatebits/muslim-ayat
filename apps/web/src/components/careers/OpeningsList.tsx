@@ -6,7 +6,7 @@ export function ApplyLink({ applyUrl, contactEnabled, supportEmail }: Readonly<{
   const external = method.kind === "url";
   return (
     <a
-      className="mt-4 inline-block rounded-full bg-[var(--green)] px-5 py-2.5 text-sm font-medium text-white"
+      className="button-primary mt-4"
       href={method.href}
       {...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
     >
@@ -25,7 +25,7 @@ export function OpeningsList({
       {openings.map((opening) => (
         <li className="rounded-2xl border border-[var(--line)] bg-white/80 p-5" key={opening.id}>
           <h3 className="text-lg font-semibold tracking-tight text-[var(--green)]">{opening.title}</h3>
-          <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#72907b]">
+          <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
             {openingTypeLabels[opening.type]} · {opening.location}
           </p>
           <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">{opening.summary}</p>

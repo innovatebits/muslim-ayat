@@ -15,8 +15,7 @@ export default function ChangelogPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Changelog</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">What&apos;s new</h1>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">What&apos;s new</h1>
       <p className="mt-5 text-base leading-7 text-[var(--muted)]">Recent changes to {siteConfig.name}, newest first.</p>
 
       <div className="mt-10 space-y-10">
@@ -37,7 +36,7 @@ export default function ChangelogPage() {
             <ul className="mt-4 space-y-2 text-sm leading-6">
               {entry.changes.map((change, index) => (
                 <li className="flex gap-3" key={`${change.kind}-${index}`}>
-                  <span className="mt-0.5 w-20 shrink-0 text-xs font-semibold uppercase tracking-wide text-[#72907b]">
+                  <span className="mt-0.5 w-20 shrink-0 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
                     {changeKindLabels[change.kind]}
                   </span>
                   <span>{change.text}</span>

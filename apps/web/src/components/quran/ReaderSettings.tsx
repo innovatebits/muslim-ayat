@@ -27,15 +27,15 @@ export function ReaderSettings() {
   }[syncStatus];
 
   return (
-    <section aria-labelledby="preferences-heading" className="mt-8 space-y-6">
+    <section aria-labelledby="preferences-heading" className="reader-settings mt-8 space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]" id="preferences-heading">
         Reading preferences
       </h1>
 
-      <fieldset className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+      <fieldset className="reader-settings__fieldset rounded-xl border bg-[var(--paper)] p-5 sm:p-7">
         <legend className="px-2 text-sm font-semibold text-[var(--green)]">Reading layout</legend>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--line)] p-4">
+          <label className="reader-settings__option flex cursor-pointer items-start gap-3 rounded-lg border p-4">
             <input
               checked={preferences.readingMode === "continuous"}
               name="reading-mode"
@@ -51,7 +51,7 @@ export function ReaderSettings() {
             </span>
           </label>
           {featureFlags.mushafLayout ? (
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--line)] p-4">
+          <label className="reader-settings__option flex cursor-pointer items-start gap-3 rounded-lg border p-4">
             <input
               checked={preferences.readingMode === "mushaf"}
               name="reading-mode"
@@ -137,7 +137,7 @@ export function ReaderSettings() {
         </p>
         {!isAuthenticated ? (
           <button
-            className="mt-3 rounded-full border border-[var(--green)] px-4 py-2 text-sm font-medium text-[var(--green)] disabled:opacity-50"
+            className="button-secondary mt-3 disabled:opacity-50"
             disabled={syncStatus === "checking"}
             onClick={requestPreferenceSync}
             type="button"
@@ -148,7 +148,7 @@ export function ReaderSettings() {
         {showSignInPrompt ? (
           <aside
             aria-labelledby="preference-sign-in-heading"
-            className="mt-4 rounded-xl border border-[#dfe5da] bg-[#edf0e7] p-4"
+            className="preference-prompt mt-4"
             role="status"
           >
             <h2 className="text-sm font-semibold text-[var(--green)]" id="preference-sign-in-heading">
@@ -158,11 +158,11 @@ export function ReaderSettings() {
               Sign in to save your personal features across devices.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Link className="rounded-full bg-[var(--green)] px-4 py-2 text-sm font-medium text-white" href="/sign-in">
+              <Link className="button-primary" href="/sign-in">
                 Sign in
               </Link>
               <button
-                className="rounded-full border border-[var(--green)] px-4 py-2 text-sm font-medium text-[var(--green)]"
+                className="button-secondary"
                 onClick={dismissSignInPrompt}
                 type="button"
               >

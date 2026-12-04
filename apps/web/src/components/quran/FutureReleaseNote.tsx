@@ -13,17 +13,17 @@ export function FutureReleaseNote() {
   return (
     <section
       aria-labelledby="planned-resources-heading"
-      className="rounded-3xl border border-dashed border-[#cbd6c9] bg-[#eef1e8] p-6 sm:p-8"
+      className="future-release-note rounded-2xl border border-dashed p-6 sm:p-8"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#61786a]">
-        Available now · More planned
-      </p>
       <h2
-        className="mt-2 text-xl font-semibold tracking-tight text-[var(--green)]"
+        className="text-xl font-semibold tracking-tight text-[var(--green)]"
         id="planned-resources-heading"
       >
         Study resources and future additions
       </h2>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+        Available now · More planned
+      </p>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
         Some external study resources are available with rights status unknown; this is not a
         statement of licence or redistribution clearance. More resources will follow review, with

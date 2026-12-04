@@ -35,8 +35,7 @@ export default function AboutPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">About</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">About {siteConfig.name}</h1>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">About {siteConfig.name}</h1>
       <p className="mt-5 text-base leading-7 text-[var(--muted)]">
         {siteConfig.name} is a Quran-first space to read, listen to and learn. We aim to make the Quran easy to open
         on any device, with careful sourcing and clear attribution, and to add study tools gradually and only after

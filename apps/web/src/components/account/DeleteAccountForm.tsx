@@ -42,7 +42,7 @@ export function DeleteAccountForm({ ownerId }: Readonly<{ ownerId: string }>) {
         />
       </label>
       <button
-        className="rounded-full bg-red-700 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+        className="button-danger disabled:opacity-60"
         disabled={pending || state.status === "deleted"}
         type="submit"
       >

@@ -39,7 +39,7 @@ export default async function AccountPage() {
               Sign in to manage your private profile and reading data. The Quran reader remains
               available without an account.
             </p>
-            <Link className="mt-4 inline-block rounded-full bg-[var(--green)] px-5 py-2.5 text-sm font-medium text-white" href="/sign-in">
+            <Link className="button-primary mt-4" href="/sign-in">
               Sign in with a provider
             </Link>
           </div>
@@ -53,7 +53,7 @@ export default async function AccountPage() {
                 </span>
               </p>
               <form action={signOutAction}>
-                <button className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)]" type="submit">
+                <button className="button-secondary" type="submit">
                   Sign out
                 </button>
               </form>
@@ -75,7 +75,7 @@ export default async function AccountPage() {
                   required
                 />
               </label>
-              <button className="mt-4 rounded-full bg-[var(--green)] px-5 py-2.5 text-sm font-medium text-white" type="submit">
+              <button className="button-primary mt-4" type="submit">
                 Save profile
               </button>
             </form>
@@ -117,7 +117,7 @@ export default async function AccountPage() {
                   Download a copy of your profile, bookmarks, notes and reading position as a JSON file.
                 </p>
                 <a
-                  className="mt-4 inline-block rounded-full border border-[var(--line)] px-5 py-2.5 text-sm font-medium text-[var(--green)]"
+                  className="button-secondary mt-4"
                   download
                   href="/account/export"
                 >
