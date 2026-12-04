@@ -79,3 +79,11 @@
 - Date: 2026-12-05
 - Decision: The first release milestone is MVP (#93); phases remain long-term workstreams. QiraatHub will not build developer-facing tools or a developer platform. Internal third-party API use remains an implementation detail subject to review.
 - Record: [ADR-009](ADR-009-mvp-first-and-no-developer-tools.md)
+
+
+## ADR-010: Evidence-based feature readiness and milestone-controlled enablement
+
+- Status: Accepted
+- Date: 2026-12-05
+- Decision: Production features are enabled only after evidence-based readiness checks and explicit association with an approved release milestone. Closing an implementation issue alone does not authorize enablement. Incomplete or unverified features remain off. Core guest Quran reading is protected; optional capabilities are independently flag-controlled.
+- Record: [ADR-010](ADR-010-feature-readiness-and-milestone-release-gates.md)
