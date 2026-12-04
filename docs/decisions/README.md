@@ -63,3 +63,11 @@
 - Consequences: Product scope and roadmap prioritize learner research, educator-reviewed curriculum, beginner progression, guided practice and guest access. Memorization is evaluated as a later extension, not assumed to be an MVP commitment. Recitation/audio can support reading practice but must not be described as Qira'at instruction or automated Tajweed assessment. A future Qira'at module requires a separate discovery and decision. Optional features remain independently controllable under ADR-005 and #20.
 - Safeguards: The Quran reader remains guest-accessible; onboarding never blocks reading; Arabic Quran text remains canonical and unmodified; lesson content requires qualified review; content/audio rights remain release gates.
 - Related: #17, #18, #19, #20, #9, #13, #14, #12.
+
+
+## ADR-008: Phase-based product roadmap and issue governance
+
+- Status: Accepted
+- Date: 2026-12-05
+- Decision: Use master roadmap issue #64, phase epics #65–#72, child issues and docs/PRODUCT_ROADMAP.md. Every capability has an explicit status and every implementation ticket has dependencies, acceptance criteria and evidence. Actual GitHub Milestones/Projects must mirror the phase structure; the issue hierarchy does not create those resources.
+- Record: [ADR-008](ADR-008-phase-based-roadmap-governance.md)
