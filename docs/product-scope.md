@@ -144,3 +144,12 @@ Unless separately approved, do not add prayer times, Qibla, duas/adhkar, hadith 
 ## Roadmap and delivery governance
 
 The complete phase-based product roadmap, capability inventory requirements, existing issue placement, release gates and future exploration boundaries are maintained in [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) and master issue [#64](https://github.com/innovatebits/qiraathub-website/issues/64). Product scope defines what QiraatHub is; the roadmap defines when and under what gates capabilities are delivered.
+
+
+## MVP release scope
+
+The first release milestone is **MVP**. Its specific ticket set and exit criteria are maintained in [issue #93](https://github.com/innovatebits/qiraathub-website/issues/93) and summarized in [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). MVP is a deliberately small first usable release: guest-first Quran reading plus a limited, educator-reviewed beginner Arabic learning pathway. It draws only the release-critical parts of the foundation, reader and beginner-learning phases. It is not the full completion of those phases.
+
+## Explicit exclusion: developer tools
+
+QiraatHub is not intended to be a developer-tools or developer-platform product. Do not build or plan public APIs, SDKs, API marketplaces, developer portals, developer consoles, API key management, developer sample applications or third-party developer onboarding. Internal use of third-party APIs may be considered as an implementation detail when it supports the learner-facing product and passes rights, privacy, reliability and cost review.
