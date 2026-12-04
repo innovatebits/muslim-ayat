@@ -87,3 +87,11 @@
 - Date: 2026-12-05
 - Decision: Production features are enabled only after evidence-based readiness checks and explicit association with an approved release milestone. Closing an implementation issue alone does not authorize enablement. Incomplete or unverified features remain off. Core guest Quran reading is protected; optional capabilities are independently flag-controlled.
 - Record: [ADR-010](ADR-010-feature-readiness-and-milestone-release-gates.md)
+
+
+## ADR-011: Central product identity and renameability
+
+- Status: Accepted
+- Date: 2026-12-05
+- Decision: Keep public product identity and canonical domain in one typed configuration source consumed by application UI and generated metadata. Keep legal entity identity separate. Technical package/repository identifiers are not brand strings and are not automatically renamed.
+- Record: [ADR-011](ADR-011-central-product-identity-and-renameability.md)
