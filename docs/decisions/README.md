@@ -51,3 +51,15 @@
 - Consequences: Choice of donation provider, any tax or legal-entity implications and acceptance wording are the owner's decision and need review. Update the Privacy Policy if a provider is linked. Supersede this ADR if in-app payments are ever introduced.
 - Related: #31, #20.
 
+
+## ADR-007: Learning-first product identity; Qira'at as future exploration
+
+- Status: Accepted
+- Date: 2026-12-05
+- Context: The product had overlapping descriptions spanning Quran reading, translation/study, beginner Arabic learning, memorization and Qira'at. Without a primary identity, roadmap priorities and issue scope could expand into a broad Quran utility suite or specialist recitation product before the beginner learner journey is validated.
+- Decision: QiraatHub's primary identity is a **Quran reading and learning platform**. Its central learning direction is to help learners progress from Arabic-script foundations toward reading the Quran with confidence and understanding. The reader remains directly accessible to experienced readers. Learning onboarding is optional and skippable. **Qira'at is an exploratory future specialist module**, not a core launch pillar or dependency for the beginner pathway.
+- Alternatives considered: (1) General all-in-one Quran platform with equal priority for reading, study, memorization and utilities; (2) recitation/Qira'at-first product; (3) learning-first product with specialist Qira'at exploration deferred. Option 3 was selected to establish a clear primary user outcome and protect launch focus.
+- Rationale: The product should address the barrier faced by people who do not yet read Arabic while remaining useful as a Quran reader. A focused learning journey creates a clearer product purpose than attempting to match every capability across established platforms. Specialist Qira'at requires distinct subject-matter expertise, terminology, provenance and review and should not dilute the first learning release.
+- Consequences: Product scope and roadmap prioritize learner research, educator-reviewed curriculum, beginner progression, guided practice and guest access. Memorization is evaluated as a later extension, not assumed to be an MVP commitment. Recitation/audio can support reading practice but must not be described as Qira'at instruction or automated Tajweed assessment. A future Qira'at module requires a separate discovery and decision. Optional features remain independently controllable under ADR-005 and #20.
+- Safeguards: The Quran reader remains guest-accessible; onboarding never blocks reading; Arabic Quran text remains canonical and unmodified; lesson content requires qualified review; content/audio rights remain release gates.
+- Related: #17, #18, #19, #20, #9, #13, #14, #12.
