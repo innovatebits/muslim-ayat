@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-**Status:** The selected implementation scope is complete: rights-evidence tracking, Arabic search, and public offline reliability. Resource-specific legal and subject-matter clearance remains open.
+**Status:** Historical implementation notes are retained below. The complete product roadmap and current phase/issue mapping are maintained in [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). Do not interpret this document's earlier implementation status as proof of current production readiness; verify against the default branch, CI, rights register and issue #73. Resource-specific legal and subject-matter clearance remains open.
 **Source:** `docs/OPEN_SOURCE_REUSE_AUDIT.md`, `docs/architecture.md`, `docs/product-scope.md`, and `apps/web/PRODUCT.md`.
 **Branch:** `feature/open-source-reuse-audit`
 
@@ -167,3 +167,8 @@ The current product scope in [product-scope.md](product-scope.md) is the source 
 - #14 remains a reader search/recitation quality review; it does not authorize Qira'at education or automated recitation grading.
 - #12 remains a separate Mushaf fidelity investigation, not a prerequisite for the learning-first MVP.
 - #9 and #13 remain hard content-rights and corpus-integrity gates for all relevant learning and reader resources.
+
+
+## Complete product roadmap
+
+See [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) and master issue [#64](https://github.com/innovatebits/qiraathub-website/issues/64). This implementation note document records technical decisions and historical implementation details; the product roadmap controls phase sequencing and ticket traceability.
