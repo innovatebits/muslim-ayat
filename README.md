@@ -8,6 +8,8 @@ Qiraat Hub is an offline-capable Quran web app built with Next.js. Quran content
 
 The repository contains the public Quran reader, QUL-based content pipeline, search, recitation player, study resources, PWA/offline support, Supabase authentication and personal-data synchronization.
 
+Around the reader there is a public site shell (header, footer, legal pages, SEO), an optional contact and report-an-error form, About, FAQ, Sponsor, Careers and Internships pages behind flags, cookieless analytics behind a flag, security headers with a content security policy, and self-serve account export and deletion.
+
 > **Content rights:** Rights are tracked per resource. Some selected QUL datasets and the external audio source currently have an unknown rights status. Availability from a catalogue or CDN is not a redistribution licence. Complete a rights review before production distribution.
 
 ## Stack
@@ -50,6 +52,12 @@ bunx supabase db reset
 bunx supabase test db
 ```
 
+## Public pages and flags
+
+Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are build-time flags that **default off** until you enable them: `NEXT_PUBLIC_FEATURE_PAGE_ABOUT`, `_FAQ`, `_CONTACT`, `_SPONSOR`, `_CAREERS`, `_INTERNSHIPS` and `_CHANGELOG`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features.ts`; site identity and navigation are in `apps/web/src/lib/site-config.ts`; legal identity and contact addresses are in `apps/web/src/lib/legal-config.ts`.
+
+The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) and `TURNSTILE_SECRET_KEY` (a server-only Cloudflare Worker secret, never committed). Without the secret the form fails closed. Cloudflare Web Analytics runs only when its flag is on and a token is set.
+
 ## Authentication
 
 Supabase Auth supports configurable Google, Microsoft, Facebook, email/password (including password recovery), email OTP and magic-link sign-in. Configure OAuth credentials, email templates (OTP token and magic-link confirmation URL), SMTP delivery and redirect URLs in Supabase; see [Supabase Auth documentation](https://supabase.com/docs/guides/auth).
@@ -60,8 +68,23 @@ Optional capabilities are controlled by `NEXT_PUBLIC_FEATURE_*` flags in the dep
 
 For example, set `NEXT_PUBLIC_FEATURE_BOOKMARKS=false` to hide bookmarks or `NEXT_PUBLIC_FEATURE_AUTH_MICROSOFT=false` to remove Microsoft sign-in. For Cloudflare deployments, define the same names as GitHub Actions repository variables so the build receives them. Flags control product availability, not authorization. Supabase RLS continues to protect user data.
 
+## Account data
+
+Signed-in users can download their data and permanently delete their account from the Account page. Deletion runs through a `SECURITY DEFINER` database function that removes only the caller, so no service-role key is used. See `supabase/migrations/` and `supabase/tests/`.
+
+## Contributing, security and support
+
+- [Contributing guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
+- Report vulnerabilities privately: see [SECURITY.md](SECURITY.md)
+- [Label guide](docs/labels.md)
+- Questions: `hello@qiraathub.app`. Technical support: `support@qiraathub.app`. Privacy requests: `privacy@qiraathub.app`.
+
 ## Content maintenance
 
 QUL resources are imported as versioned source data; QUL is not a runtime API dependency. Use the repository import scripts and validation command rather than editing generated indexes or canonical Quran text manually. Review each resource's attribution and licence independently before distribution.
 
 See [Architecture](docs/architecture.md), [Product scope](docs/product-scope.md) and [Architecture decisions](docs/decisions/README.md) for implementation details and design constraints.
+
+## Licence
+
+The source code is released under the [MIT licence](LICENSE). Quran content, translations, tafsir and audio are **not** covered by it; each resource has its own source and rights status, tracked in [docs/CONTENT_RIGHTS_REGISTER.md](docs/CONTENT_RIGHTS_REGISTER.md).

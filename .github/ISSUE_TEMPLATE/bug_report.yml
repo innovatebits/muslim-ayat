@@ -1,0 +1,43 @@
+name: Bug report
+description: Something is broken or behaves incorrectly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Please do not include passwords, tokens or other people's personal data.
+        For security problems, use private vulnerability reporting instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or URL
+      placeholder: /surah/2
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Android
+  - type: checkboxes
+    id: context
+    attributes:
+      label: Context
+      options:
+        - label: I was signed in
+        - label: I was offline or on a poor connection
