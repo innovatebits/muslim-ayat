@@ -1,6 +1,7 @@
 import "fake-indexeddb/auto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  clearOwnerOfflineData,
   getOwnerOfflineData,
   getOwnerOutbox,
   getOwnerNotes,
@@ -115,3 +116,27 @@ describe("IndexedDB offline repository", () => {
     expect((await getOwnerOfflineData(ownerId)).progress?.ayahNumber).toBe(2);
   });
 });
+
+describe("clearOwnerOfflineData", () => {
+  it("removes one owner's personal data and queued changes without touching another owner", async () => {
+    const ownerA = "00000000-0000-4000-8000-0000000000a1";
+    const ownerB = "00000000-0000-4000-8000-0000000000b1";
+    await saveLocalBookmark(ownerA, 1, 1);
+    await saveLocalNote(ownerA, 1, 1, "A note");
+    await saveLocalProgress(ownerA, 2, 3);
+    await saveLocalBookmark(ownerB, 1, 2);
+    await saveLocalProgress(ownerB, 2, 4);
+
+    await clearOwnerOfflineData(ownerA);
+
+    const removed = await getOwnerOfflineData(ownerA);
+    expect(removed).toEqual({ bookmarks: [], notes: [], progress: null });
+    expect(await getOwnerOutbox(ownerA)).toEqual([]);
+
+    const kept = await getOwnerOfflineData(ownerB);
+    expect(kept.bookmarks).toHaveLength(1);
+    expect(kept.progress?.ayahNumber).toBe(4);
+    expect((await getOwnerOutbox(ownerB)).length).toBeGreaterThan(0);
+  });
+});
+

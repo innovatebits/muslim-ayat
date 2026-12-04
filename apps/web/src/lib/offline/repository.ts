@@ -329,6 +329,21 @@ export async function getOwnerOfflineData(ownerId: string): Promise<OfflinePerso
   };
 }
 
+/** Removes every locally stored personal record (bookmarks, notes, progress, queued changes) for one owner. */
+export function clearOwnerOfflineData(ownerId: string): Promise<void> {
+  return runTransaction<void>(["bookmarks", "notes", "progress", "outbox"], "readwrite", (transaction, setResult) => {
+    for (const store of ["bookmarks", "notes", "outbox"] as const) {
+      const objectStore = transaction.objectStore(store);
+      const request = objectStore.index("byOwnerId").getAllKeys(ownerId);
+      request.onsuccess = () => {
+        for (const key of request.result) objectStore.delete(key);
+      };
+    }
+    transaction.objectStore("progress").delete(ownerId);
+    setResult(undefined);
+  });
+}
+
 export async function resetOfflineDatabaseForTests() {
   if (databasePromise) {
     const database = await databasePromise;

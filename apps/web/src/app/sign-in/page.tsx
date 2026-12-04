@@ -61,6 +61,7 @@ export default async function SignInPage({
 
       {errorMessage ? <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{errorMessage}</p> : null}
       {params.notice === "signed-out" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">You have been signed out.</p> : null}
+      {params.notice === "account-deleted" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">Your account and personal data have been deleted.</p> : null}
       {params.notice === "check-email" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">Check your email to confirm your account, then return here to sign in.</p> : null}
       {params.notice === "otp-sent" ? (
         <section className="mt-6 rounded-xl border border-[var(--line)] bg-white p-5">

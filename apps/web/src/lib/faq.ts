@@ -78,9 +78,8 @@ export const faqItems: readonly FaqItem[] = [
     id: "delete-account",
     question: "Can I delete my account or export my data?",
     answer:
-      "Self-service export and deletion are not available yet. Contact us and we will handle your request.",
+      "Yes. On the Account page you can download your profile, bookmarks, notes and reading position as a JSON file, and permanently delete your account and that data. Deleting cannot be undone.",
     requires: ["accountProfile"],
-    link: { href: "/contact", label: "Contact us", requires: ["pageContact"] },
   },
   {
     id: "language",

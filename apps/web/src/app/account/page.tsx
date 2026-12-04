@@ -3,6 +3,7 @@ import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { signOutAction } from "@/app/actions/auth";
 import { updateProfileAction } from "@/app/actions/personal-data";
+import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { getAccountIdentityLabel } from "@/lib/account-identity";
@@ -109,6 +110,32 @@ export default async function AccountPage() {
               </article>
               ) : null}
             </section>
+
+            {featureFlags.accountProfile ? (
+              <section aria-labelledby="your-data" className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+                <h2 className="text-lg font-semibold text-[var(--green)]" id="your-data">Your data</h2>
+                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+                  Download a copy of your profile, bookmarks, notes and reading position as a JSON file.
+                </p>
+                <a
+                  className="mt-4 inline-block rounded-full border border-[var(--line)] px-5 py-2.5 text-sm font-medium text-[var(--green)]"
+                  download
+                  href="/account/export"
+                >
+                  Download my data
+                </a>
+                <div className="mt-8 border-t border-[var(--line)] pt-6">
+                  <h3 className="text-base font-semibold text-red-800">Delete account</h3>
+                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                    This permanently deletes your account, profile, bookmarks, notes, reading position and sign-in
+                    record. It cannot be undone, and anything saved only on this device for your account is removed
+                    too. Download your data first if you want to keep it. Messages you sent through the contact form
+                    are not linked to your account and are not removed.
+                  </p>
+                  <DeleteAccountForm ownerId={personalData.user.id} />
+                </div>
+              </section>
+            ) : null}
 
             {featureFlags.notes && personalData.notes.length ? (
               <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">

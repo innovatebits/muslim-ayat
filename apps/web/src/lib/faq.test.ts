@@ -33,9 +33,11 @@ describe("faq", () => {
     expect(getFaqLink(rights, buildFeatureFlags({}))?.href).toBe("/disclaimer");
   });
 
-  it("does not claim rights clearance or self-service deletion", () => {
+  it("does not claim rights clearance, and describes deletion only behind the account flag", () => {
     const text = faqItems.map((item) => item.answer).join(" ");
     expect(text).toContain("no clearance is claimed");
-    expect(text).toContain("not available yet");
+    const deletion = faqItems.find((item) => item.id === "delete-account")!;
+    expect(deletion.requires).toContain("accountProfile");
+    expect(deletion.answer).toContain("cannot be undone");
   });
 });

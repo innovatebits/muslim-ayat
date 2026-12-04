@@ -87,8 +87,10 @@ export default function PrivacyPage() {
 
       <LegalSection title="Retention, access and deletion">
         <p>
-          Account data is kept until you ask us to delete it or the account is removed. Contact messages are kept while needed to handle them. [Retention period to be confirmed.] Self-service export and
-          deletion tools are not available yet. To request a copy of your data or deletion of your account, contact{" "}
+          Account data is kept until you delete your account. Contact messages are kept while needed to handle them.
+          [Retention period to be confirmed.] From the Account page you can download a copy of your profile,
+          bookmarks, notes and reading position, and permanently delete your account and that data. Deleting your
+          account cannot be undone. Contact messages are not linked to your account; to ask about one, contact{" "}
           {legalConfig.supportEmail}.
         </p>
       </LegalSection>
