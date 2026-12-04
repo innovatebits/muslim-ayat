@@ -128,3 +128,42 @@ This is a governance/release gate, not a reason to stop all work on reader usabi
 4. Run relevant unit tests, typecheck, lint, browser tests, production build, Quran-data validation, and database/RLS checks when applicable.
 5. Report actual commands/results. Never describe an unrun check as passing.
 6. Never merge to `main`, change deployment secrets, or alter production configuration without explicit approval.
+
+
+## Product-direction alignment — 2026-12-05
+
+The product owner's confirmed decisions are:
+
+- **Primary identity: learning-first Quran reading and learning platform.** The product should help people move from Arabic-script foundations to confident Quran reading and understanding. It must also remain useful to existing readers who want to go directly to the Quran reader.
+- **Qira'at direction: explore.** Qira'at is a future specialist module for discovery after the core learning experience is established. It is not a launch pillar, not a dependency for beginner learning, and has no committed delivery date.
+
+The current product scope in [product-scope.md](product-scope.md) is the source of truth for learner journeys, boundaries and acceptance principles. This roadmap section resolves earlier ambiguity in which reading, memorization, deep study and Qira'at could appear to have equal priority.
+
+### Revised product sequence
+
+1. **Protect and launch the guest-first Quran reader.** Rights, canonical corpus integrity, accessibility, responsive navigation and reliable deployment remain release gates.
+2. **Complete reader essentials.** Translation choice, optional transliteration, search and rights-cleared recitation are supporting capabilities, not a substitute for the learning pathway.
+3. **Define the learning experience.** Research learner starting points; define measurable learning outcomes; produce an educator-reviewed curriculum/terminology map and validate lesson prototypes.
+4. **Deliver the beginner pathway incrementally.** Start with letters, letter forms/joining and harakat, then sounding out, word reading and transition to Quranic examples. Publish only reviewed content.
+5. **Add guided practice and continuity.** Repeat/listen, practice feedback and optional local progress; add sync only after a clear user need and privacy/RLS review.
+6. **Evaluate deeper study and memorization.** Add only validated, rights-cleared, separately scoped capabilities. Do not assume Hifz/SM-2 is part of the first learning release.
+7. **Explore Qira'at separately.** Require specialist discovery, qualified review, precise terminology and a separate product decision before implementation.
+
+### Learning-specific release gates
+
+- Qualified Arabic/Quran educators review the sequence, terminology, pronunciation examples and Quranic examples.
+- Learner research includes people who cannot yet read Arabic, people who know letters but struggle to join/read, fluent readers and people seeking meaning.
+- Learning entry remains optional and can be skipped or changed.
+- Core reader routes remain directly accessible and guest-first.
+- Learning content is clearly distinguished from canonical Quran text and has recorded provenance/rights.
+- No automated pronunciation, Tajweed or memorization accuracy claim is made without validated capability and specialist review.
+- Optional learning sections and routes follow the central feature-control model in #20.
+
+### Scope reconciliation
+
+- #18 remains the parent discovery issue for the overall learning experience; narrow its first deliverables around the learning-first product outcomes and keep memorization as a later evaluation.
+- #19 remains the focused beginner Arabic-to-Quran pathway under #18.
+- #17 remains supporting reader localization and translation setup; locale suggestions never replace explicit learner choice.
+- #14 remains a reader search/recitation quality review; it does not authorize Qira'at education or automated recitation grading.
+- #12 remains a separate Mushaf fidelity investigation, not a prerequisite for the learning-first MVP.
+- #9 and #13 remain hard content-rights and corpus-integrity gates for all relevant learning and reader resources.
