@@ -261,16 +261,16 @@ Phases can overlap when dependencies allow, but downstream implementation ticket
 
 ## 8. GitHub organization
 
-Use #64 as the master index, #93 as the MVP release-scope parent, and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. Configure actual GitHub Milestones with the same phase names and add the phase epics/child issues to the appropriate milestone. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
+Use #64 as the master index, #93 as the MVP release-scope parent, and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. The existing **MVP** GitHub Milestone is the first release boundary; do not create phase-specific GitHub Milestones unless the product owner later asks for them. Assign only the selected MVP delivery tickets and release gates to MVP; keep long-running phase epics and future-phase work as workstream/parent issues. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
 
-The MVP GitHub Milestone already exists and is the first release milestone. This planning pass defines its intended scope in #93; issue-to-milestone assignment must be verified in GitHub. The GitHub connector available in this session does not expose milestone listing or assignment, so no assignment is claimed here. GitHub Project views remain a separate planning surface.
+The MVP GitHub Milestone is the first release milestone. The exact ticket set is defined in #93, with feature-readiness gates in #94 and the central-branding prerequisite in #95. The current GitHub issue search shows the candidate tickets have no milestone assigned yet; the connected GitHub interface does not expose milestone listing, so the existing MVP milestone's numeric ID must be confirmed before assigning its tickets. Do not create a duplicate milestone or infer its ID. GitHub Project views remain a separate planning surface.
 
 ## 9. Planning completion checklist
 
 - [ ] #73 verifies every existing capability on current main.
 - [ ] Every planned capability has a phase and issue.
 - [ ] Every issue has a parent, dependencies, acceptance criteria and test evidence.
-- [ ] Existing GitHub MVP milestone contains the selected child issues from #93.
+- [ ] Existing GitHub MVP milestone contains every selected MVP delivery ticket and release gate listed in #93, including #94 and #95; no duplicate MVP milestone is created.
 - [ ] Future Qira'at remains uncommitted and outside MVP.
 - [ ] GitHub Project views show phase, status, priority, owner and dependencies.
 - [ ] Product scope, architecture, ADR index and README agree with this roadmap.
