@@ -41,6 +41,10 @@ export default function PrivacyPage() {
           your network address, not the address itself, and we use Cloudflare Turnstile to check that a human is
           sending the form. We use this information only to respond and to correct content.
         </p>
+        <p>
+          If you apply for a role, volunteer position or internship by email or through a form, we use your application
+          only to consider you for it. [Retention period for applications to be confirmed.]
+        </p>
       </LegalSection>
 
       <LegalSection title="How we use it">
