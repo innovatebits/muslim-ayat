@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/analytics/Analytics";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { analyticsToken } from "@/lib/analytics-env";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
@@ -45,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar />
+          {analyticsToken ? <Analytics token={analyticsToken} /> : null}
           <a
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--green)]"
             href="#main-content"
