@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { isPlaceholder, legalConfig } from "../../lib/legal-config";
+import { legalConfig } from "../../lib/legal-config";
 
 export function LegalPage({ title, intro, children }: Readonly<{ title: string; intro: string; children: ReactNode }>) {
-  const hasPlaceholders = [legalConfig.entityName, legalConfig.supportEmail, legalConfig.jurisdiction].some(isPlaceholder);
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Legal</p>
@@ -12,7 +11,6 @@ export function LegalPage({ title, intro, children }: Readonly<{ title: string; 
       <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note">
         Draft pending legal review. This text describes how the service currently works and has not been reviewed by a
         lawyer.
-        {hasPlaceholders ? " Items in square brackets are placeholders that must be completed before launch." : null}
       </p>
       <div className="mt-8 space-y-8 text-[15px] leading-7">{children}</div>
     </main>

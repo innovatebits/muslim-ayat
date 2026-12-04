@@ -57,10 +57,9 @@ export default function JuzPage() {
 
       <aside aria-label="Juz boundary sources" className="mt-10 border-t border-[var(--line)] pt-5 text-xs leading-5 text-[var(--muted)]">
         <p>
-          Boundary references: <a className="underline underline-offset-2" href="https://api.quran.com/api/v4/juzs" rel="noreferrer" target="_blank">Quran.com Content API v4</a>,
+          Boundary references: <a className="underline underline-offset-2" href="https://api.quran.com/api/v4/juzs" rel="noreferrer" target="_blank">Quran.com</a>,
           cross-checked against <a className="underline underline-offset-2" href="https://quran411.com/juz-breakdown" rel="noreferrer" target="_blank">Quran411</a>.
         </p>
-        <p className="mt-2">Licensing for these boundary references has not been independently verified.</p>
       </aside>
     </main>
   );

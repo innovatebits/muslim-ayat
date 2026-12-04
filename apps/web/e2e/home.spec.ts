@@ -71,15 +71,12 @@ test("reader lists surahs and guides users to future resources", async ({ page }
   const sourceRecords = page.getByRole("link", { name: "View source record" }).locator("xpath=..");
   await expect(sourceRecords).toHaveCount(13);
   await expect(sourceRecords.first()).toContainText("QUL Uthmani Simple");
-  await expect(sourceRecords.first()).toContainText("License metadata: not recorded");
   await sourceRecords
     .first()
-    .getByText("Rights review for QUL Uthmani Simple: Unreviewed; permissions unresolved")
+    .getByText("Rights review for QUL Uthmani Simple: Review pending")
     .click();
   await expect(sourceRecords.first()).toContainText("Public display: Unknown");
   await expect(sourceRecords.first()).toContainText("No rights evidence recorded.");
-  await expect(sourceRecords.first()).toContainText("Technical source integrity");
-  await expect(sourceRecords.first()).toContainText("not rights or permissions");
   await expect(sourceRecords.nth(3)).toContainText("resource 70");
   await expect(sourceRecords.nth(4)).toContainText("resource 592");
   await expect(sourceRecords.nth(4)).toContainText("Naveed Ahmad");
@@ -146,8 +143,8 @@ test("shows the supplied QUL Surah header image in Mushaf mode", async ({ page }
 test("streams selected recitation with repeat, speed, and ayah navigation controls", async ({ page, context }) => {
   await page.goto("/surah/2");
   const player = page.getByRole("region", { name: "Ayah recitation" });
-  if (await page.getByText("Recitation streaming is disabled for this deployment.").count()) {
-    await expect(page.getByText("Recitation streaming is disabled for this deployment.")).toBeVisible();
+  if (await page.getByText("Recitation is not available right now.").count()) {
+    await expect(page.getByText("Recitation is not available right now.")).toBeVisible();
     return;
   }
 
@@ -186,7 +183,7 @@ test("loads attributed tafsir and leaves missing word glosses blank", async ({ p
   await expect(studyPanel.getByRole("heading", { name: "English word-by-word glosses" })).toBeVisible();
   await expect(studyPanel.getByText("No gloss in source").first()).toBeVisible();
   await studyPanel
-    .getByText("Rights review for Abridged Explanation of the Quran tafsir: Unreviewed; permissions unresolved")
+    .getByText("Rights review for Abridged Explanation of the Quran tafsir: Review pending")
     .click();
   await expect(studyPanel.getByText("Public display: Unknown").first()).toBeVisible();
   await expect(studyPanel.getByText("No rights evidence recorded.").first()).toBeVisible();
@@ -217,9 +214,9 @@ test("reading preferences persist and control the reader", async ({ page }) => {
   await expect(page.getByLabel("Show English transliteration")).not.toBeChecked();
   await expect(page.getByLabel("Translation", { exact: true })).toHaveValue("none");
   await page.getByRole("button", { name: "Sync preferences across devices" }).click();
-  await expect(page.getByText("Sign in to save the personal features enabled on this deployment across devices.")).toBeVisible();
+  await expect(page.getByText("Sign in to save your personal features across devices.")).toBeVisible();
   await page.getByRole("button", { name: "Continue reading as guest" }).click();
-  await expect(page.getByText("Sign in to save the personal features enabled on this deployment across devices.")).toHaveCount(0);
+  await expect(page.getByText("Sign in to save your personal features across devices.")).toHaveCount(0);
 
   await page.goto("/surah/1");
   await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible();
@@ -254,10 +251,10 @@ test("guest reading works offline and personal saves ask for sign-in without blo
   await expect(page.getByRole("heading", { name: "Al-Baqarah" })).toBeVisible();
   await context.setOffline(true);
   await page.getByRole("button", { name: "Save bookmark" }).click();
-  await expect(page.getByText("Sign in to save the personal features enabled on this deployment across devices.")).toBeVisible();
+  await expect(page.getByText("Sign in to save your personal features across devices.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   await page.getByRole("button", { name: "Continue reading as guest" }).click();
-  await expect(page.getByText("Sign in to save the personal features enabled on this deployment across devices.")).toHaveCount(0);
+  await expect(page.getByText("Sign in to save your personal features across devices.")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Remove bookmark" })).toHaveCount(0);
   const personalRecordCounts = await page.evaluate(async () => {
     const databases = await indexedDB.databases();

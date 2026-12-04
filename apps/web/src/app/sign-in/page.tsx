@@ -21,14 +21,14 @@ export const metadata: Metadata = {
 
 const errorMessages: Record<string, string> = {
   auth: "Your session could not be verified. Please sign in again.",
-  oauth: "Social sign-in could not be completed. Check the provider configuration and try again.",
-  setup: "Authentication is not configured. Add the Supabase URL and publishable key.",
-  "method-disabled": "That sign-in method is disabled for this deployment.",
+  oauth: "Social sign-in could not be completed. Please try again.",
+  setup: "Sign-in is not available right now. Please try again later.",
+  "method-disabled": "That sign-in method is not available.",
   "password-reset": "Your password could not be updated. Request another reset link and try again.",
   "invalid-input": "Check the email address and password or verification code.",
   credentials: "The email address or password is incorrect.",
   signup: "Your account could not be created. Check the details and try again.",
-  email: "The email could not be sent. Check Supabase email/SMTP configuration and try again.",
+  email: "The email could not be sent. Please try again later.",
   otp: "The verification code is invalid or expired. Request a new code and try again.",
 };
 
@@ -77,7 +77,7 @@ export default async function SignInPage({
 
       {!configured ? (
         <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
-          Account features are unavailable until <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> are configured.
+          Sign-in is not available right now. Please try again later.
         </p>
       ) : (
         <div className="mt-8 space-y-6">

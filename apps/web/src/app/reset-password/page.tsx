@@ -22,7 +22,7 @@ export default async function ResetPasswordPage({
   const { data: authData, error: authError } = await client.auth.getUser();
   if (authError || !authData.user) redirect("/sign-in?error=auth");
   if (!featureFlags.authPasswordReset || !featureFlags.authEmailPassword) {
-    return <main className="mx-auto max-w-xl px-5 py-16"><p className="text-sm">Password reset is disabled for this deployment.</p><Link href="/sign-in">Return to sign in</Link></main>;
+    return <main className="mx-auto max-w-xl px-5 py-16"><p className="text-sm">Password reset is not available right now.</p><Link href="/sign-in">Return to sign in</Link></main>;
   }
 
   return (
