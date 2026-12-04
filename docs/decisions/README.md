@@ -41,3 +41,13 @@
 - Consequences: No instant kill-switch; use a redeploy or rollback. Revisit a Cloudflare KV-backed read-only override only if redeploy latency becomes a real operational problem, behind authenticated admin access with audit history.
 - Related: #20, #29.
 
+## ADR-006: Voluntary support via third-party links; no in-app payments
+
+- Status: Proposed (requires the product owner's acceptance before the page is enabled)
+- Context: `docs/product-scope.md` defers subscriptions and ads and requires a near-zero recurring cost at launch. The project still has real costs (domain registration, possible future hosting upgrades, content review) and wants a transparent way to accept voluntary support. Issue #31.
+- Decision: Provide an optional `/sponsor` page (behind `pageSponsor`, off by default) that explains costs without publishing figures the owner has not confirmed, lists voluntary support links to third-party pages from `apps/web/src/lib/support-config.ts` (absolute https only), and names supporters only with their permission. The app does not collect, process or store payment data.
+- Alternatives considered: (1) In-app payments or subscriptions: adds payment-data and compliance burden and conflicts with the deferred scope. (2) Ads or sponsored content: rejected by product scope and unsuitable for Quran reading. (3) No support page: leaves costs unexplained.
+- Rationale: Lowest risk and effort; keeps Quran access independent of support (ADR-001).
+- Consequences: Choice of donation provider, any tax or legal-entity implications and acceptance wording are the owner's decision and need review. Update the Privacy Policy if a provider is linked. Supersede this ADR if in-app payments are ever introduced.
+- Related: #31, #20.
+

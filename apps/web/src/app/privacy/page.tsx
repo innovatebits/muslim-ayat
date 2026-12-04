@@ -55,6 +55,7 @@ export default function PrivacyPage() {
           <li>Hosting and delivery: Cloudflare serves the site and processes technical request data such as IP addresses.</li>
           <li>Accounts and database: Supabase provides authentication and stores account data and contact messages.</li>
           <li>Bot protection: Cloudflare Turnstile is loaded only on the contact form.</li>
+          <li>Support links: if we list donation or sponsorship pages, they are run by third parties under their own terms and privacy policies. We do not receive your payment details.</li>
           <li>Social sign-in: if you choose Google, Microsoft or Facebook, that provider handles your sign-in under its own policy.</li>
           <li>
             Recitation audio: when you play audio, your browser requests files from the audio provider
