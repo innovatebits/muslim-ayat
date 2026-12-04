@@ -280,3 +280,25 @@ The MVP GitHub Milestone already exists and is the first release milestone. This
 ## 10. Explicit product exclusion: developer tools
 
 QiraatHub is a learner-facing Quran reading and learning product, not a developer platform. Do not create product roadmap tickets for a public Quran API, API key management, SDKs, developer portal, API marketplace, developer console, API documentation site as a product, developer sample applications or third-party developer onboarding. Internal API consumption/integration may be used as an implementation detail, subject to rights, reliability, privacy and cost review. Reconsider this boundary only through an explicit product decision and ADR.
+
+
+## 11. Feature readiness and milestone release control
+
+Issue #94 is the mandatory operational gate for feature enablement. A feature is not production-ready merely because its code exists or its implementation issue is closed.
+
+Use this lifecycle for every user-facing capability: **Not started → In progress → Implemented, not verified → Ready for release → Released**, with **Disabled/rolled back** and **Deprecated** as explicit states. Anything before Ready for release remains off in production.
+
+Before a feature is enabled:
+- Its exact scope and supported audience are documented.
+- Its acceptance criteria pass and evidence is linked (PR, CI, E2E, accessibility, security and specialist/content review as applicable).
+- All required dependencies are already released and compatible, or are included in the same release milestone and verified together.
+- Its flag defaults safely and both enabled and disabled behavior are tested at UI, route and server/data boundaries as applicable.
+- Loading, empty, error, offline and unavailable states are handled without misleading users.
+- Rights, educator approval, privacy, child safeguarding and security gates pass wherever relevant.
+- The release record lists enabled features, disabled/deferred features, known limitations and rollback steps.
+
+**Milestone rule:** every production feature must be assigned to the GitHub release milestone that authorizes it, or explicitly identified as a previously released dependency. Phase-epic membership alone does not authorize release. For MVP, #93 is the scope authority and #94 is the readiness authority. Later-phase features remain disabled until their own release milestone and readiness gate are approved.
+
+**Protected capability:** core guest Quran reading is always available and must not be hidden behind sign-in or an optional feature flag. Optional modules must be independently disableable without breaking the reader.
+
+Issue #73 must record each capability's implementation status, target milestone, parent epic, feature flag, dependencies and evidence. Issue #74 must include the final feature enablement review, go/no-go decision and rollback verification.
