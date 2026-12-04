@@ -51,7 +51,7 @@ export function AyahAudioPlayer({
   if (!audioEnabled) {
     return (
       <p className="mt-5 rounded-xl border border-[var(--line)] bg-white/70 p-4 text-sm text-[var(--muted)]" role="status">
-        Recitation streaming is disabled for this deployment.
+        Recitation is not available right now.
       </p>
     );
   }
@@ -143,7 +143,7 @@ export function AyahAudioPlayer({
           ? "Audio streaming needs an internet connection and is not available offline."
           : unavailable
             ? "This stream is unavailable right now. Try another reciter or continue reading."
-            : `${reciter.englishName} streams via AlQuran Cloud CDN. No local audio is bundled; provider terms and recording/performance permissions are shown below.`}
+            : `${reciter.englishName} is streamed from AlQuran Cloud. Provider terms and recording permissions are shown below.`}
       </p>
       <a
         className="mt-2 inline-block text-xs font-medium text-[var(--green)] underline underline-offset-2"
@@ -151,10 +151,10 @@ export function AyahAudioPlayer({
         rel="noreferrer"
         target="_blank"
       >
-        AlQuran Cloud CDN source and format details
+        AlQuran Cloud source details
       </a>
       <RightsReviewDetails
-        label="AlQuran Cloud CDN provider terms"
+        label="AlQuran Cloud provider terms"
         rightsReview={QURAN_AUDIO_SOURCE.providerTermsRightsReview}
       />
       <RightsReviewDetails

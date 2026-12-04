@@ -1,7 +1,7 @@
 const availableResources = [
-  { title: "Ayah recitation", detail: "External AlQuran Cloud streaming; rights status unknown and audio is not bundled." },
-  { title: "Tafsir", detail: "QUL local export; resource ID unverified and rights status unknown." },
-  { title: "English word-by-word", detail: "QUL resource #92; three missing glosses are left blank." },
+  { title: "Ayah recitation", detail: "Streamed from AlQuran Cloud; rights status is shown in the reader." },
+  { title: "Tafsir", detail: "Available in the reader; rights status is shown with each source." },
+  { title: "English word-by-word", detail: "Available in the reader; rights status is shown with each source." },
 ];
 
 const plannedResources = [

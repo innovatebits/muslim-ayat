@@ -28,7 +28,7 @@ describe("RightsReviewDetails", () => {
       }),
     );
 
-    expect(markup).toContain("Unreviewed; permissions unresolved");
+    expect(markup).toContain("Review pending");
     expect(markup).toContain("Public display: Unknown");
     expect(markup).toContain("Redistribution: Unknown");
     expect(markup).toContain("No rights evidence recorded.");

@@ -74,8 +74,8 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-[var(--muted)]">
-              The reader includes the selected QUL Arabic text, Saheeh International translation
-              and English transliteration. Resource-level rights information is unknown and
+              The reader includes the selected Arabic text, Saheeh International translation
+              and English transliteration. Resource-level rights information is
               disclosed in the reader; audio and study aids are separately attributed, with more
               resources planned after review.
             </p>

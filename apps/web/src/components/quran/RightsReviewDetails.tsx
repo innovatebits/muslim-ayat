@@ -22,7 +22,7 @@ export function RightsReviewDetails({ label, rightsReview }: RightsReviewDetails
   const statusLabel =
     rightsReview.reviewStatus === "reviewed"
       ? "Reviewed; permissions are use-specific"
-      : "Unreviewed; permissions unresolved";
+      : "Review pending";
 
   return (
     <details className="mt-3 rounded-lg border border-[var(--line)] p-3 text-xs leading-5 text-[var(--muted)]">
@@ -33,7 +33,7 @@ export function RightsReviewDetails({ label, rightsReview }: RightsReviewDetails
         <p>
           {rightsReview.reviewStatus === "reviewed"
             ? "A recorded review is not blanket permission; check each use below."
-            : "No permission is inferred from availability, a source listing, or technical checksums."}
+            : "No permission is inferred from availability or a source listing."}
         </p>
         <dl className="grid gap-x-3 gap-y-1 sm:grid-cols-[max-content_1fr]">
           <dt className="font-medium text-[var(--ink)]">Rights holder</dt>

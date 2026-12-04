@@ -31,8 +31,7 @@ export default async function AccountPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Your account</h1>
         {!personalData.configured ? (
           <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
-            Account features are not configured. Add the public Supabase URL and publishable key to
-            the web app environment to enable sign-in and synchronization.
+            Account features are not available right now. Please try again later.
           </p>
         ) : !personalData.user ? (
           <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
