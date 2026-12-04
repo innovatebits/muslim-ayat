@@ -1,4 +1,5 @@
 import { QURAN_AUDIO_RECITERS } from "@qiraathub/quran-data/audio";
+import { analyticsEnabled } from "./analytics-env";
 import { featureFlags, type FeatureFlag } from "./features";
 import { siteConfig } from "./site-config";
 
@@ -70,7 +71,7 @@ export const faqItems: readonly FaqItem[] = [
     id: "data",
     question: "What personal data do you collect?",
     answer:
-      "Reading as a guest stores only preferences on your own device. If you sign in we handle your email, profile and the bookmarks, notes and progress you save. We do not use analytics or advertising trackers at present.",
+      `Reading as a guest stores only preferences on your own device. If you sign in we handle your email, profile and the bookmarks, notes and progress you save. ${analyticsEnabled ? "We use cookieless analytics on public pages and no advertising trackers." : "We do not use analytics or advertising trackers at present."}`,
     link: { href: "/privacy", label: "Read the Privacy Policy" },
   },
   {

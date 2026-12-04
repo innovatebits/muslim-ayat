@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
+import { analyticsEnabled } from "../../lib/analytics-env";
 import { siteConfig } from "../../lib/site-config";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <LegalPage
-      intro={`This notice explains what ${siteConfig.name} stores in your browser. We do not currently use advertising or analytics cookies.`}
+      intro={`This notice explains what ${siteConfig.name} stores in your browser. ${analyticsEnabled ? "We do not use advertising cookies, and our analytics do not use cookies." : "We do not currently use advertising or analytics cookies."}`}
       title="Cookies and Storage Notice"
     >
       <LegalSection title="What we store">
@@ -29,11 +30,22 @@ export default function CookiesPage() {
         </ul>
       </LegalSection>
 
+      {analyticsEnabled ? (
+        <LegalSection title="Analytics">
+          <p>
+            We use Cloudflare Web Analytics to count visits and measure performance on public pages. It does not use
+            cookies or other browser storage, and it is not loaded on account, sign-in or other personal pages. We do
+            not load it if your browser sends a Do Not Track or Global Privacy Control signal.
+          </p>
+        </LegalSection>
+      ) : null}
+
       <LegalSection title="Why there is no consent banner">
         <p>
-          The items above are used only to provide features you request. We do not currently set analytics or
-          advertising cookies. If we add any, we will update this page and request consent where required.
-          [Whether a banner is legally required depends on your audience&apos;s location and needs legal review.]
+          The items above are used only to provide features you request{analyticsEnabled ? ", and our analytics are cookieless" : ""}. We do not set
+          advertising cookies{analyticsEnabled ? "" : " or analytics cookies"}. If we add any, we will update this page and request consent
+          where required. [Whether a banner is legally required depends on your audience&apos;s location and needs
+          legal review.]
         </p>
       </LegalSection>
 

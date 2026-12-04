@@ -72,6 +72,9 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     pageCareers: parseFlag(env.pageCareers, false),
     pageInternships: parseFlag(env.pageInternships, false),
     pageChangelog: parseFlag(env.pageChangelog, false),
+
+    // Cookieless analytics. Default OFF; also requires a valid public token.
+    analytics: parseFlag(env.analytics, false),
   } as const;
 }
 
@@ -104,6 +107,7 @@ export const featureFlags = buildFeatureFlags({
   pageCareers: process.env.NEXT_PUBLIC_FEATURE_PAGE_CAREERS,
   pageInternships: process.env.NEXT_PUBLIC_FEATURE_PAGE_INTERNSHIPS,
   pageChangelog: process.env.NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG,
+  analytics: process.env.NEXT_PUBLIC_FEATURE_ANALYTICS,
 });
 
 export type FeatureFlag = keyof typeof featureFlags;

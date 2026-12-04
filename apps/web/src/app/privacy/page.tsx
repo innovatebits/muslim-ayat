@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
+import { analyticsEnabled } from "../../lib/analytics-env";
 import { legalConfig } from "../../lib/legal-config";
 import { siteConfig } from "../../lib/site-config";
 
@@ -66,7 +67,11 @@ export default function PrivacyPage() {
             (cdn.islamic.network), which can see your IP address and the file requested.
           </li>
         </ul>
-        <p>We do not currently use analytics or advertising trackers. If that changes, this page will be updated first.</p>
+        <p>
+          {analyticsEnabled
+            ? "We use Cloudflare Web Analytics, a cookieless service, to count visits and measure performance on public pages. It is not loaded on account or sign-in pages or when your browser sends a Do Not Track or Global Privacy Control signal. We do not use advertising trackers."
+            : "We do not currently use analytics or advertising trackers. If that changes, this page will be updated first."}
+        </p>
       </LegalSection>
 
       <LegalSection title="Storage on your device">
