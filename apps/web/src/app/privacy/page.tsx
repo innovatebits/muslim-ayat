@@ -91,7 +91,7 @@ export default function PrivacyPage() {
           [Retention period to be confirmed.] From the Account page you can download a copy of your profile,
           bookmarks, notes and reading position, and permanently delete your account and that data. Deleting your
           account cannot be undone. Contact messages are not linked to your account; to ask about one, contact{" "}
-          {legalConfig.supportEmail}.
+          {legalConfig.privacyEmail}.
         </p>
       </LegalSection>
 
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Changes and contact">
         <p>
-          We will update this page when our practices change and revise the date above. Questions: {legalConfig.supportEmail}.
+          We will update this page when our practices change and revise the date above. Questions: {legalConfig.privacyEmail}.
         </p>
       </LegalSection>
     </LegalPage>

@@ -17,7 +17,7 @@ export default function CareersPage() {
   const contactEnabled = isFeatureEnabled("pageContact");
   const paid = openings.filter((opening) => opening.type !== "volunteer");
   const volunteer = openings.filter((opening) => opening.type === "volunteer");
-  const common = { contactEnabled, supportEmail: legalConfig.supportEmail };
+  const common = { contactEnabled, supportEmail: legalConfig.careersEmail };
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">

@@ -80,16 +80,34 @@ export async function hashClient(address: string | null, salt: string): Promise<
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+export const TURNSTILE_ACTION = "contact";
+
+/** Hostnames allowed to serve the widget: the site's own host (with and without www); localhost only outside production. */
+export function turnstileHostnames(siteUrl: string, nodeEnv: string | undefined): string[] {
+  const host = new URL(siteUrl).hostname;
+  const names = [host, host.startsWith("www.") ? host.slice(4) : `www.${host}`];
+  if (nodeEnv !== "production") names.push("localhost");
+  return names;
+}
+
 export type TurnstileResult = "passed" | "failed" | "unavailable";
 
 /**
  * Verifies a Turnstile token. Fails closed: a missing secret or network error is "unavailable", never "passed".
  */
+export type TurnstileExpectations = {
+  /** The data-action the widget was rendered with; a mismatch means the token was issued for another form. */
+  action?: string;
+  /** Hostnames allowed to have served the widget. */
+  hostnames?: readonly string[];
+};
+
 export async function verifyTurnstile(
   token: string,
   secret: string | undefined,
   remoteIp: string | null,
   fetchImpl: typeof fetch = fetch,
+  expected: TurnstileExpectations = {},
 ): Promise<TurnstileResult> {
   if (!secret) return "unavailable";
   if (!token) return "failed";
@@ -101,8 +119,11 @@ export async function verifyTurnstile(
       body,
     });
     if (!response.ok) return "unavailable";
-    const result = (await response.json()) as { success?: boolean };
-    return result.success === true ? "passed" : "failed";
+    const result = (await response.json()) as { success?: boolean; action?: string; hostname?: string };
+    if (result.success !== true) return "failed";
+    if (expected.action && result.action !== expected.action) return "failed";
+    if (expected.hostnames?.length && !expected.hostnames.includes(result.hostname ?? "")) return "failed";
+    return "passed";
   } catch {
     return "unavailable";
   }

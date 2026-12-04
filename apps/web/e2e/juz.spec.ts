@@ -7,7 +7,7 @@ test("guest can browse the public Juz index and open a Juz at its first ayah", a
   await expect(page).toHaveURL(/\/juz$/u);
   await expect(page.getByRole("heading", { name: "Browse by Juz" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Juz reading divisions" }).getByRole("listitem")).toHaveCount(30);
-  await expect(page.getByText("Licensing for these boundary references has not been independently verified.")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Juz boundary sources" })).toBeVisible();
 
   await page.getByRole("link", { name: "Read Juz 2, starting at Al-Baqarah 2:142" }).click();
 

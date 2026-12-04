@@ -100,12 +100,12 @@ test("account routes keep signed-out personal data private", async ({ page }) =>
   await page.goto("/account");
 
   await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
-  if (await page.getByText("Account features are not configured.").count()) {
-    await expect(page.getByText("Account features are not configured.")).toBeVisible();
+  if (await page.getByText("Account features are not available right now.").count()) {
+    await expect(page.getByText("Account features are not available right now.")).toBeVisible();
     await page.goto("/bookmarks");
-    await expect(page.getByText("Configure the public Supabase URL and publishable key")).toBeVisible();
+    await expect(page.getByText("Bookmarks and notes are not available right now.")).toBeVisible();
     await page.goto("/sign-in");
-    await expect(page.getByText("Account features are unavailable until")).toBeVisible();
+    await expect(page.getByText("Sign-in is not available right now.")).toBeVisible();
   } else {
     await expect(page.getByText("Sign in to manage your private profile and reading data.")).toBeVisible();
     await page.getByRole("link", { name: "Sign in with a provider" }).click();
