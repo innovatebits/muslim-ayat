@@ -1,4 +1,5 @@
 import { featureFlags, type FeatureFlag } from "./features";
+import { hasInternships, hasOpenings } from "./careers-config";
 import { legalNav } from "./legal-config";
 
 /**
@@ -35,6 +36,8 @@ export type NavLink = {
   href: string;
   /** Link is shown when ANY listed flag is enabled. Omit for always-on core routes. */
   anyOf?: readonly FeatureFlag[];
+  /** When false the link is hidden even if its flag is on, because there is no content to show yet. */
+  hasContent?: boolean;
 };
 
 export const primaryNav: readonly NavLink[] = [
@@ -53,8 +56,8 @@ export const footerNav: readonly NavLink[] = [
   { label: "FAQ", href: "/faq", anyOf: ["pageFaq"] },
   { label: "Contact", href: "/contact", anyOf: ["pageContact"] },
   { label: "Support us", href: "/sponsor", anyOf: ["pageSponsor"] },
-  { label: "Careers", href: "/careers", anyOf: ["pageCareers"] },
-  { label: "Internships", href: "/internships", anyOf: ["pageInternships"] },
+  { label: "Careers", href: "/careers", anyOf: ["pageCareers"], hasContent: hasOpenings },
+  { label: "Internships", href: "/internships", anyOf: ["pageInternships"], hasContent: hasInternships },
   { label: "What's new", href: "/changelog", anyOf: ["pageChangelog"] },
 ];
 
@@ -62,5 +65,7 @@ export function visibleLinks(
   links: readonly NavLink[],
   flags: Record<FeatureFlag, boolean> = featureFlags,
 ): NavLink[] {
-  return links.filter((link) => !link.anyOf || link.anyOf.some((flag) => flags[flag]));
+  return links.filter(
+    (link) => (link.hasContent ?? true) && (!link.anyOf || link.anyOf.some((flag) => flags[flag])),
+  );
 }
