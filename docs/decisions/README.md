@@ -71,3 +71,11 @@
 - Date: 2026-12-05
 - Decision: Use master roadmap issue #64, phase epics #65–#72, child issues and docs/PRODUCT_ROADMAP.md. Every capability has an explicit status and every implementation ticket has dependencies, acceptance criteria and evidence. Actual GitHub Milestones/Projects must mirror the phase structure; the issue hierarchy does not create those resources.
 - Record: [ADR-008](ADR-008-phase-based-roadmap-governance.md)
+
+
+## ADR-009: MVP-first release milestone and no developer-tools product scope
+
+- Status: Accepted
+- Date: 2026-12-05
+- Decision: The first release milestone is MVP (#93); phases remain long-term workstreams. QiraatHub will not build developer-facing tools or a developer platform. Internal third-party API use remains an implementation detail subject to review.
+- Record: [ADR-009](ADR-009-mvp-first-and-no-developer-tools.md)
