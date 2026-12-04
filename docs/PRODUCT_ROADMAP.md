@@ -302,3 +302,9 @@ Before a feature is enabled:
 **Protected capability:** core guest Quran reading is always available and must not be hidden behind sign-in or an optional feature flag. Optional modules must be independently disableable without breaking the reader.
 
 Issue #73 must record each capability's implementation status, target milestone, parent epic, feature flag, dependencies and evidence. Issue #74 must include the final feature enablement review, go/no-go decision and rollback verification.
+
+## 12. Brand identity and future renameability
+
+Issue #20 governs centralized product configuration. Issue #95 is the concrete audit and implementation ticket. The current default branch already has `apps/web/src/lib/site-config.ts`, which supplies the display name, short name, descriptions and default URL to the root layout and PWA manifest. This is a useful foundation, but not proof that every user-facing name/domain occurrence is centralized: project email domains in `legal-config.ts` and domain text in `support-config.ts` remain separate literals and the full source audit is still required.
+
+The target is one typed public brand identity source for display name, short/PWA name, descriptions, canonical origin/domain, metadata and purpose-specific contact addresses. Legal operator/entity identity remains separate. Keep package/workspace names, repository paths, import aliases, environment-variable prefixes and other technical identifiers stable unless a separate migration decision is approved. #95 must add tests/CI protection and a practical rename runbook covering external services (DNS, email, OAuth redirects, Cloudflare, Supabase, assets and legal review).
