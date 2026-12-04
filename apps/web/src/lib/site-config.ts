@@ -1,5 +1,6 @@
 import { featureFlags, type FeatureFlag } from "./features";
 import { hasInternships, hasOpenings } from "./careers-config";
+import { hasChangelog } from "./changelog-config";
 import { legalNav } from "./legal-config";
 
 /**
@@ -58,7 +59,7 @@ export const footerNav: readonly NavLink[] = [
   { label: "Support us", href: "/sponsor", anyOf: ["pageSponsor"] },
   { label: "Careers", href: "/careers", anyOf: ["pageCareers"], hasContent: hasOpenings },
   { label: "Internships", href: "/internships", anyOf: ["pageInternships"], hasContent: hasInternships },
-  { label: "What's new", href: "/changelog", anyOf: ["pageChangelog"] },
+  { label: "What's new", href: "/changelog", anyOf: ["pageChangelog"], hasContent: hasChangelog },
 ];
 
 export function visibleLinks(

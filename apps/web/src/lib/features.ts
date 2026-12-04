@@ -72,6 +72,8 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     pageCareers: parseFlag(env.pageCareers, false),
     pageInternships: parseFlag(env.pageInternships, false),
     pageChangelog: parseFlag(env.pageChangelog, false),
+    // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
+    announcementBanner: parseFlag(env.announcementBanner, false),
 
     // Cookieless analytics. Default OFF; also requires a valid public token.
     analytics: parseFlag(env.analytics, false),
@@ -107,6 +109,7 @@ export const featureFlags = buildFeatureFlags({
   pageCareers: process.env.NEXT_PUBLIC_FEATURE_PAGE_CAREERS,
   pageInternships: process.env.NEXT_PUBLIC_FEATURE_PAGE_INTERNSHIPS,
   pageChangelog: process.env.NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG,
+  announcementBanner: process.env.NEXT_PUBLIC_FEATURE_ANNOUNCEMENT_BANNER,
   analytics: process.env.NEXT_PUBLIC_FEATURE_ANALYTICS,
 });
 

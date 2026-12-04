@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
+import { announcement, getActiveAnnouncement } from "../../lib/announcement-config";
 import { analyticsEnabled } from "../../lib/analytics-env";
+import { featureFlags } from "../../lib/features";
 import { siteConfig } from "../../lib/site-config";
 
 export const metadata: Metadata = {
   title: "Cookies and Storage",
   description: `How ${siteConfig.name} uses cookies and browser storage.`,
 };
+
+const announcementBannerActive = featureFlags.announcementBanner && getActiveAnnouncement(announcement) !== null;
 
 export default function CookiesPage() {
   return (
@@ -23,6 +27,12 @@ export default function CookiesPage() {
           <li>
             <strong>Reader preferences (local storage):</strong> remembers layout, translation and font choices on your device.
           </li>
+          {announcementBannerActive ? (
+            <li>
+              <strong>Announcement dismissal (local storage):</strong> if you close the announcement banner, that
+              choice is saved on your device only, so the same announcement is not shown again.
+            </li>
+          ) : null}
           <li>
             <strong>Offline content (cache and IndexedDB):</strong> saves Quran pages you have viewed so they work
             offline, and, if you are signed in, queues personal changes until they sync.
