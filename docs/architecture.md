@@ -104,6 +104,14 @@ Account identities are not automatically merged based only on matching email add
 
 Personal data currently includes:
 - Profile language and reader preferences.
+
+### Independent language preferences
+
+Language preferences are independent, versioned values rather than one global preferred-language field. The conceptual dimensions are interface locale, exact Quran translation resource and visibility, exact transliteration resource (including target script/convention) and visibility, and learning/explanation language. Canonical Arabic Quran text remains Arabic. See [ADR-016](decisions/ADR-016-independent-language-preferences.md).
+
+Resolve each preference independently: explicit authenticated Profile value → explicit current-session choice → explicit guest-device value only when Profile is unset → best-effort browser/device locale suggestion → documented product default. Guest values merge only into unset Profile fields. Browser/country changes never overwrite an explicit Profile choice; country is not language preference. Exact translation/transliteration resource IDs are governed by the rights/coverage catalogue, and an unavailable or withdrawn edition is never silently substituted.
+
+Signed-in preferences are account-owned data protected by RLS and included in the #88 export/deletion lifecycle. Guest preferences remain device-local. Sign-out/account switching must not leak preferences. Guest Quran reading remains available if Profile, Supabase, locale detection or local storage is unavailable.
 - Bookmarks.
 - Notes.
 - Reading progress.
