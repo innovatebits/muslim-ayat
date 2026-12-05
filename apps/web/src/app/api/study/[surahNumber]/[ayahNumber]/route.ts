@@ -12,7 +12,7 @@ export async function GET(
     return new NextResponse(null, { status: 404 });
   }
 
-  const studyAyah = getStudyAyah(Number(surahValue), Number(ayahValue));
+  const studyAyah = getPublicStudyAyah(Number(surahValue), Number(ayahValue));
   if (!studyAyah) return new NextResponse(null, { status: 404 });
 
   return NextResponse.json(studyAyah, {
