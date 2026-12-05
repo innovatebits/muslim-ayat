@@ -10,7 +10,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 |---|---|---|
 | ADR-001 | Accepted | [Public Quran access and account boundaries](ADR-001-public-quran-access-and-account-boundaries.md) |
 | ADR-002 | Accepted as initial direction | [Versioned canonical content and Supabase personal data](ADR-002-versioned-canonical-content-and-supabase-personal-data.md) |
-| ADR-003 | Proposed | [Cloudflare adapter compatibility](ADR-003-cloudflare-adapter-compatibility.md) |
+| ADR-003 | Accepted — OpenNext for MVP; verification pending | [Cloudflare adapter compatibility](ADR-003-cloudflare-adapter-compatibility.md) |
 | ADR-004 | Accepted | [Record material decisions as ADRs](ADR-004-record-material-decisions-as-adrs.md) |
 | ADR-005 | Proposed; implementation pattern exists and needs formal review | [Build-time central configuration and feature flags](ADR-005-build-time-central-configuration-and-feature-flags.md) |
 | ADR-006 | Proposed; owner acceptance required | [Voluntary support links without in-app payments](ADR-006-voluntary-support-links-without-in-app-payments.md) |
@@ -39,12 +39,12 @@ The following decisions now have individual, version-controlled ADR files. This 
 - Rationale: Keep canonical content reviewable, traceable and independent of account lifecycle; apply database authorization to personal records.
 - Consequences: Every content dataset needs provenance and licensing metadata. User tables require RLS and ownership tests.
 
-## ADR-003: Keep Cloudflare adapter selection behind a compatibility spike
+## ADR-003: Keep OpenNext for the MVP; defer vinext migration
 
-- Status: Proposed
-- Decision: Keep the app close to standard Next.js APIs and isolate platform-specific code. Evaluate vinext and OpenNext against the actual feature set before committing to a production adapter.
-- Rationale: Cloudflare currently recommends vinext for new Next.js-on-Workers apps, but it is beta; OpenNext remains documented for existing applications.
-- Consequences: Do not scatter adapter-specific APIs through domain packages. Record the outcome of the compatibility spike before deployment setup is finalized.
+- Status: Accepted — owner-approved 2026-12-05; compatibility verification pending.
+- Decision: Keep the existing OpenNext adapter for the MVP. Reconsider vinext only if a representative compatibility spike demonstrates a clear material advantage without unacceptable gaps or migration risk.
+- Rationale: This is an existing OpenNext application; Cloudflare's vinext recommendation is for new projects and vinext is beta. Avoid unnecessary migration risk before the MVP.
+- Consequences: Keep adapter-specific code isolated. Complete the compatibility and operational checks in #105 before production go-live; acceptance of the direction is not proof those tests passed.
 
 ## ADR-004: Record material technical and product decisions as ADRs
 
