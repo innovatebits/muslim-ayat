@@ -53,3 +53,19 @@ This decision does **not** authorize hiding, omitting or weakening any legally r
 - Latest CI run for PR #115 is pending; do not treat this implementation as validated or merged until it completes.
 - Remaining: inspect public route/API/page metadata for leakage, verify attribution obligations and required notice placement, perform desktop/mobile and Arabic/RTL accessibility review, and complete resource/use-specific rights clearance under #9.
 - No rights metadata was changed and no resource was legally cleared by these UI changes.
+
+## Dedicated public attribution page — product-owner clarification (2026-12-05)
+
+The public attribution experience will use a **single, dedicated Sources & Attributions page** as the canonical, detailed directory of credits, rather than attempting to fit the full inventory into small reader/selector disclosures.
+
+- Proposed route: `/about/sources-and-attributions` (final route may follow the existing route conventions).
+- Link it from the global footer and provide a quiet, discoverable link from relevant reader/learning surfaces.
+- Organize entries by resource family: Quran text/script, translations, transliteration, word-by-word resources, tafsir/learning content, Surah/Juz metadata and artwork, audio/recitation, fonts/icons/illustrations, and other third-party assets.
+- For each entry, identify the resource/edition, creator/translator/reciter where known, publisher or source project, source link, and the exact required attribution/licence/notice text and links where established.
+- Distinguish creator, publisher, source catalogue and licence; they are not interchangeable.
+- Maintain the detailed, resource-by-resource evidence and unresolved review state in internal governance records. The public page must not expose internal workflow labels or confidential evidence, and must not describe an unverified licence as verified.
+- Do not invent missing authors, credits, licence names or permission claims. A missing credit remains an internal remediation item until verified.
+- A central page does not replace notices that a resource's terms require adjacent to the resource, in a download, in an offline bundle, or in another distribution channel. Place those notices where the applicable condition requires them.
+- The page is a presentation/discovery surface, not a rights approval mechanism. Resource eligibility remains enforced by #9 and release gates #74/#94.
+
+Implementation is pending. Acceptance requires a complete runtime/build resource inventory, accurate per-resource entries, verified required notice placement, responsive and Arabic/RTL accessibility review, and tests that prevent internal rights metadata from leaking into public content.
