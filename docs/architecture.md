@@ -203,3 +203,8 @@ Never link a local workflow to a hosted project by default. Do not use remote da
 - Cloudflare Web Analytics is the current cookieless analytics integration, gated by a build-time flag and token; #106 is a separate GA4 evaluation and does not mean GA4 is configured.
 
 These are source observations only. Production deployment settings, live Cloudflare/Supabase dashboards, rights clearance, and end-to-end browser behavior require separate evidence under #73/#74/#94.
+
+
+## Authentication method decision
+
+The selected account-enabled launch methods are recorded in [ADR-014](decisions/ADR-014-account-enabled-launch-authentication-methods.md): email/password, email OTP and magic link. Social OAuth providers are not selected by default. All methods remain optional and independently gated; public Quran reading must not depend on auth or email delivery. See #10/#93/#94/#102/#112.
