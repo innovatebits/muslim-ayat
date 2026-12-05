@@ -23,15 +23,48 @@ Around the reader there is a public site shell (header, footer, legal pages, SEO
 
 ## Local development
 
-Requirements: Bun 1.4.5, Node.js 20.9+, and Docker Desktop for local Supabase.
+Requirements: Bun 1.4.5, Node.js 20.9+, and Docker Desktop (or a compatible Docker API container runtime) for the local Supabase stack. Docker is not required to run the Next.js app itself.
+
+Install dependencies and start the local Supabase services:
 
 ```bash
 bun install
+bun run supabase:start
+bun run supabase:status
+```
+
+Copy the root example environment file into the Next.js app directory:
+
+```bash
 cp .env.example apps/web/.env.local
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example apps/web/.env.local
+```
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `apps/web/.env.local` using the local API URL and publishable key printed by `bun run supabase:status`. Do not copy a hosted project's credentials into this file. Keep local secrets out of Git.
+
+Rebuild the local database from committed migrations and run the app:
+
+```bash
+bun run db:reset
 bun run dev
 ```
 
-Set the Supabase URL and publishable key in `apps/web/.env.local`. The app is available at `http://localhost:3000`.
+The app is available at `http://localhost:3000`; local Supabase Studio is normally at `http://127.0.0.1:54323`. Treat `supabase status` output as authoritative if ports or service URLs differ.
+
+Stop the local Supabase stack when finished:
+
+```bash
+bun run supabase:stop
+```
+
+The Supabase CLI manages its own Docker containers. Do not add a second Compose-managed copy of Postgres/Auth/Studio. The web app runs on the host with Bun for fast hot reload. The CLI version is temporarily pinned in the root scripts; moving it into root devDependencies and regenerating `bun.lock` is tracked in [#104](https://github.com/innovatebits/qiraathub-website/issues/104).
+
+See [Docker and Supabase local development](docs/development/docker-local-development.md) for Windows/WSL2 setup, local email testing, database tests, troubleshooting and production-isolation safeguards.
 
 ## Quality checks
 
@@ -47,9 +80,9 @@ bun run validate:quran-data
 Run database tests locally with:
 
 ```bash
-bunx supabase start
-bunx supabase db reset
-bunx supabase test db
+bun run supabase:start
+bun run db:reset
+bun run db:test
 ```
 
 ## Public pages and flags
