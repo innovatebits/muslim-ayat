@@ -77,6 +77,33 @@ All four personal tables have RLS enabled in the initial migration, and policies
 - Verify generated database types are reproducibly derived from migrations and are checked in CI.
 - The existing schema is small, but actual row counts, indexes, database size, query latency and egress are unknown until measured in the deployed project.
 
+
+
+### Detailed source audit addendum (2026-12-05)
+
+A follow-up review inspected all eight migrations currently present, all three pgTAP suites, the browser/server Supabase client wrappers, and the IndexedDB repository/sync adapter.
+
+**Authorization and function review**
+
+- `profiles`, `bookmarks`, `reading_progress` and `user_notes` have RLS enabled and owner-scoped policies. Explicit authenticated CRUD grants are present and anon table privileges are revoked.
+- `sync_bookmark`, `sync_note` and `sync_reading_progress` are invoker-rights functions (they do not declare `SECURITY DEFINER`), set an empty search path, reject a null/mismatched `auth.uid()`, revoke execute from PUBLIC/anon and grant execute to authenticated.
+- `delete_my_account` is SECURITY DEFINER with an empty search path, requires a non-null caller and deletes only the row matching `auth.uid()`; the known personal tables cascade through foreign keys. Its execute grant is restricted to authenticated.
+- `submit_contact_report` is SECURITY DEFINER with an empty search path; direct table access is revoked and public execute is limited to the intended RPC. Its supplied client hash and count-then-insert limit are not robust rate-limiting boundaries. See #92.
+- Existing pgTAP source covers RLS owner isolation, anon denial, sync owner mismatch/version ordering, contact input constraints and account deletion. These tests were inspected but not executed during this review.
+
+**Confirmed sync and lifecycle risks**
+
+- `pullRemoteChanges()` caps remote bookmarks and notes at 1,000 rows and does not paginate. This can leave local synchronized state incomplete for larger accounts.
+- Conflict ordering trusts client-provided timestamps; a future-skewed device clock can dominate later updates. A trusted/validated versioning strategy needs design and compatibility tests.
+- Tombstone retention/compaction, stale-device watermarks and rebootstrap/recovery semantics are not defined.
+- The owner outbox is read and processed without an explicit bounded page/batch contract; multi-tab/concurrent sync coordination also needs verification.
+- The merge routine applies remote rows but does not define a full remote-absence reconciliation policy. Do not infer remote absence means deletion without an approved protocol.
+- The profile reader-preferences database CHECK constraint has a strict allowlist. Any newly supported translation/font/layout value must update validation, migrations and generated database types together.
+
+Detailed mechanics and test requirements are tracked in #11. Account export and personal-data completeness implications are tracked in #88. Contact-report rate limiting, trusted identity derivation and retention/operator controls are tracked in #92 and #65/#91.
+
+**Evidence boundary:** this was a source-level review of the default branch. No local database reset, pgTAP/Vitest test run, production dashboard inspection, live Turnstile configuration check, quota measurement, query-plan inspection, backup export or restore drill was performed. Do not mark those criteria complete.
+
 ## 4. Free plan budget and operating constraints
 
 The following is a snapshot of Supabase's published Free plan documentation reviewed on 2026-12-05. Supabase can change plan terms; re-check before launch and quarterly. Quotas may be organization-wide or project-specific—do not multiply organization quotas by project count.
