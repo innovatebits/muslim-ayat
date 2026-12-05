@@ -47,11 +47,14 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md) | Accepted — validation strategy | Adopt strict canonical comparison against an independently pinned authoritative reference; validate Arabic text, structure, metadata and all selected companion resources in deterministic, read-only required CI checks. Exact reference identity and qualified review remain prerequisites. |
-\n\n## 2026-12-05 — ADR-016
+
+## 2026-12-05 — ADR-016
 
 | ADR | Status | Decision summary |
 |---|---|---|
-| [ADR-016](ADR-016-independent-language-preferences.md) | Accepted — product preference contract; implementation pending | Keep interface locale, translation edition, transliteration edition/visibility and learning language independent; persist explicit preferences in Profile and guest storage with deterministic precedence and no country-to-language assumption. |## 2026-12-05 — ADR-017
+| [ADR-016](ADR-016-independent-language-preferences.md) | Accepted — product preference contract; implementation pending | Keep interface locale, translation edition, transliteration edition/visibility and learning language independent; persist explicit preferences in Profile and guest storage with deterministic precedence and no country-to-language assumption. |
+
+## 2026-12-05 — ADR-017
 
 | ADR | Status | Decision summary |
 |---|---|---|
