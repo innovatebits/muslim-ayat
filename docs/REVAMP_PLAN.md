@@ -1,7 +1,7 @@
 # Qiraat Hub Revamp Plan
 
-**Status:** Draft for review  
-**Tracking issue:** [#15 — Plan the Qiraat Hub product and architecture revamp](https://github.com/innovatebits/muslim-ayat/issues/15)  
+**Status:** Historical planning draft; superseded for current product direction and sequencing by [product-scope.md](product-scope.md), [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md), and accepted ADRs. Retained for historical context.  
+**Current tracking:** [#111 — Repository/codebase/documentation alignment](https://github.com/innovatebits/qiraathub-website/issues/111); [#64 — Master product roadmap](https://github.com/innovatebits/qiraathub-website/issues/64). The old #15 link pointed to a different repository and is intentionally retired.  
 **Decision record:** [ADR-004 — Record material technical and product decisions as ADRs](decisions/README.md#adr-004-record-material-technical-and-product-decisions-as-adrs)
 
 ## 1. Purpose
