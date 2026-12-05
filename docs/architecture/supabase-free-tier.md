@@ -1,6 +1,6 @@
 # Supabase Free Tier Architecture and Operating Model
 
-- Status: Proposed architecture baseline; production risk acceptance is pending owner review.
+- Status: Accepted architecture baseline; Free-tier pause/manual-backup/no-SLA risks accepted by the product owner on 2026-12-05. Operational readiness gates remain open.
 - Last reviewed: 2026-12-05
 - Governing issue: [#103 — Supabase Free Tier master architecture](https://github.com/innovatebits/qiraathub-website/issues/103)
 - Related decisions: [ADR-001](../decisions/README.md#adr-001-public-quran-access-accounts-only-for-personalization), [ADR-002](../decisions/README.md#adr-002-version-controlled-canonical-content-supabase-for-personal-data), [ADR-005](../decisions/README.md#adr-005-build-time-central-configuration-runtime-flag-source-deferred), [ADR-012](../decisions/ADR-012-supabase-free-tier-platform-boundary.md)
@@ -221,7 +221,7 @@ Free plan projects do not receive automatic daily database backups. Before publi
 
 Free projects may be paused after a week of low database activity. The owner must understand that a paused project interrupts authentication and private sync until restored. Do not create artificial keep-alive traffic as an availability strategy. Public Quran reading remains independent.
 
-**Risk acceptance:** Free tier has no production uptime SLA and no automatic daily backup. If this is unacceptable for the first public release, the owner must approve a paid plan or a different architecture before launch. This document does not authorize spending.
+**Risk acceptance:** The product owner explicitly accepted on 2026-12-05 that the initial public release may use Supabase Free despite project-pause behavior, no automatic daily backups and no production uptime SLA. This accepts those platform limitations; it does not waive the mandatory backup, restore, monitoring, security, outage-fallback and release-verification gates below. It does not authorize spending or a paid upgrade.
 
 ## 8. Monitoring and operations
 
@@ -270,7 +270,7 @@ No paid upgrade, vendor commitment or migration is authorized by this proposal. 
 
 ## 11. Acceptance checklist
 
-- [ ] Owner accepts or rejects the Free-tier availability/backup risk for the first public release.
+- [x] Owner accepted the Free-tier availability/backup risk for the first public release on 2026-12-05.
 - [ ] Deployed Supabase plan, region, project ownership and actual quota dashboard are recorded.
 - [ ] All Supabase products used are inventoried; Storage, Realtime and Edge Functions remain unused unless approved.
 - [ ] All current migrations, tables, indexes, grants, functions, policies and pgTAP tests have been audited.
