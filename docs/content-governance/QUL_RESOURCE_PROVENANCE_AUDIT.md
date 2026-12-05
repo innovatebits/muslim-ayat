@@ -71,3 +71,19 @@
 ## Evidence limits
 
 This report is based on the checked-in default-branch files and import scripts named above. It did not download QUL source archives, independently verify live catalogue contents, inspect private permissions, perform a legal review, compare the Quran text against an approved independent reference, run import scripts, inspect deployed network traffic or certify recitation/transliteration/tafsir correctness. No source data was modified as part of this audit.
+
+
+## Product-owner source acceptance — 2026-12-05
+
+The product owner explicitly confirmed that the project should **treat every resource in this audit as accepted for QiraatHub MVP project use and proceed on that basis**. The scope includes all audited QUL-derived resources and the separately sourced Quran.com/Quran411 Juz-boundary data: Arabic Quran text, Saheeh International translation, English transliteration, word-by-word content (including the three explicitly missing glosses), tafsir export, Surah metadata, Surah-header SVGs and Juz boundaries.
+
+This is a project-scope and source-selection decision by the product owner. It is **not** independent legal advice, third-party licence verification, confirmation that every intended redistribution/display/cache/commercial use is permitted, scholarly certification, or content-accuracy approval. It does not change the underlying resource metadata: QUL-derived entries with `license: null` and `rightsReview.reviewStatus: "unreviewed"` remain unchanged; the Juz-boundary licence remains unknown.
+
+Operational consequences:
+- The team may continue MVP engineering and integration work using these selected source datasets, while preserving their provenance and source notices.
+- Do not describe any resource as legally cleared or licence-verified solely because of this owner decision.
+- Before public distribution, complete the rights/attribution and intended-use checks in #9, including any required permissions, notices and restrictions. If a permission gap remains, escalate it rather than silently treating this decision as a licence grant.
+- Keep content correctness, canonical comparison, transliteration/translation/tafsir review and structural validation separate from this source acceptance.
+- The approval does not extend to audio providers, fonts, icons, illustrations, runtime-loaded assets or other resources not inventoried in this audit. Those remain outside the confirmed source-acceptance scope until inventoried and decided.
+
+Related decision: ADR-017. Related release and governance issues: #9, #13, #74, #93 and #94.
