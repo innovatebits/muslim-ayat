@@ -477,6 +477,28 @@ export const QuranStudyAyahSchema = z
 
 export type QuranStudyAyah = z.infer<typeof QuranStudyAyahSchema>;
 
+/**
+ * Public study API contract. Deliberately exposes only source links required by the
+ * learner UI; internal rights-review and provenance workflow metadata stays server-side.
+ */
+export const QuranStudyAyahPublicSchema = z
+  .object({
+    surahNumber: z.number().int().min(1).max(EXPECTED_SURAH_COUNT),
+    ayahNumber: z.number().int().positive(),
+    tafsir: z.string().min(1),
+    words: QuranStudyAyahSchema.shape.words,
+    missingGlossNumbers: z.array(z.number().int().positive()),
+    sources: z
+      .object({
+        tafsir: z.object({ url: z.string().url() }).strict(),
+        wordByWord: z.object({ url: z.string().url() }).strict(),
+      })
+      .strict(),
+  })
+  .strict();
+
+export type QuranStudyAyahPublic = z.infer<typeof QuranStudyAyahPublicSchema>;
+
 const QuranSurahMetadataRecordSchema = z
   .object({
     number: z.number().int().min(1).max(EXPECTED_SURAH_COUNT),
