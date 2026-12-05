@@ -1,0 +1,41 @@
+# QiraatHub Decision Log
+
+This file is the chronological index of material product and technical decisions. The individual ADR is authoritative for context, alternatives, rationale and consequences. A proposed decision is not approved implementation direction.
+
+## Date handling
+
+For ADRs whose original decision date was not captured in the repository, the date is recorded as **not recorded (initial repository architecture)** rather than inferred from commit history. Later ADRs use the dates recorded in their files. Corrections to the log do not change the original decision date.
+
+## Initial repository architecture — original date not recorded
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-001](ADR-001-public-quran-access-and-account-boundaries.md) | Accepted | Public Quran reading remains available without sign-in; authentication gates account-backed personalization and sync only. |
+| [ADR-002](ADR-002-versioned-canonical-content-and-supabase-personal-data.md) | Accepted as initial direction | Canonical/public Quran content is version-controlled and validated; Supabase stores identity and private account data. |
+| [ADR-003](ADR-003-cloudflare-adapter-compatibility.md) | Proposed | Keep domain code adapter-neutral and complete an evidence-based Cloudflare Next.js adapter compatibility review. |
+| [ADR-004](ADR-004-record-material-decisions-as-adrs.md) | Accepted | Material product/technical decisions require traceable ADRs; accepted decisions are superseded, not silently rewritten. |
+| [ADR-005](ADR-005-build-time-central-configuration-and-feature-flags.md) | Proposed | Use typed build-time identity/navigation/feature configuration; runtime flag source remains deferred. |
+| [ADR-006](ADR-006-voluntary-support-links-without-in-app-payments.md) | Proposed | Optional third-party support links without in-app payment handling; owner/legal acceptance required. |
+
+## 2026-12-05
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-007](ADR-007-learning-first-product-direction.md) | Accepted | QiraatHub is a learning-first Quran reading and learning platform; Qira'at is future specialist exploration. |
+| [ADR-008](ADR-008-phase-based-roadmap-governance.md) | Accepted | Use master roadmap #64, phase epics #65–#72, child issues and evidence-based status governance. |
+| [ADR-009](ADR-009-mvp-first-and-no-developer-tools.md) | Accepted | MVP is the first release milestone; QiraatHub is not a developer-tools product. |
+| [ADR-010](ADR-010-feature-readiness-and-milestone-release-gates.md) | Accepted | Optional production capabilities require evidence-based readiness and approved milestone selection; core reader stays protected. |
+| [ADR-011](ADR-011-central-product-identity-and-renameability.md) | Accepted | Public identity and canonical domain are centralized; legal entity identity remains separate. |
+| [ADR-012](ADR-012-supabase-free-tier-platform-boundary.md) | Accepted | Supabase Free is the initial identity/private-data target; its pause/manual-backup/no-SLA limits are accepted with mandatory mitigations. |
+| [ADR-013](ADR-013-supabase-cli-local-development.md) | Accepted | Supabase CLI manages local Supabase containers; Bun runs the web app on the host; no duplicate Compose-managed Supabase stack. |
+
+## Pending decisions and review
+
+- ADR-003: reconcile the proposed adapter evaluation with the current OpenNext implementation and obtain explicit owner/technical acceptance.
+- ADR-005: formally review the implemented build-time feature registry and safe-default policy; #112 owns the flag audit.
+- ADR-006: obtain owner/legal acceptance before enabling any public support page or solicitation.
+- #111 coordinates decision-record, README and architecture alignment. Any new material decision must receive a new ADR or explicitly supersede an existing one.
+
+## Decision record requirements
+
+Each new ADR must state status, decision date, owner where known, context, decision/proposal, alternatives, rationale, consequences, safeguards, related issues and implementation/evidence links. Never invent an approval date, reviewer, legal conclusion or production configuration.
