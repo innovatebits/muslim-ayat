@@ -1,0 +1,48 @@
+# ADR-018: User-facing provenance, attribution and rights-status presentation
+
+- **Status:** Accepted
+- **Decision date:** 2026-12-05
+- **Decision owner:** QiraatHub product owner
+- **Related:** #9, #13, #74, #94, #112; [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md); [QUL and companion-resource provenance audit](../content-governance/QUL_RESOURCE_PROVENANCE_AUDIT.md)
+
+## Context
+
+The provenance audit records internal rights-review metadata, including unknown licences and unreviewed status for some selected source resources. The product owner does not want ordinary learners to see alarming or operational labels such as "unknown licence" or "unverified" in the Quran reader or normal resource-selection experience.
+
+That presentation preference must not be confused with legal clearance. ADR-017 accepted the audited sources for MVP engineering use, but expressly did not grant third-party rights or verify intended distribution permissions. Issue #9 remains the rights and attribution release gate.
+
+## Decision
+
+Keep detailed provenance and rights-review state in internal governance records and engineering/admin tooling. Do not automatically expose internal statuses such as `license: null`, `unreviewed`, "unknown" or "unverified" as ordinary user-facing warnings, badges or resource labels.
+
+The normal learner experience should present useful, accurate content information (for example, language, translation/edition name and source/author attribution where appropriate) without exposing internal audit workflow terminology.
+
+This decision does **not** authorize hiding, omitting or weakening any legally required copyright notice, creator credit, licence link, source attribution, change notice or other condition. Required notices must be presented in a readable, accessible and context-appropriate way, including on legal/credits surfaces or adjacent to a resource when the applicable terms require it.
+
+## Safeguards and release rules
+
+1. Internal status is not user-facing copy: do not surface raw rights-review fields directly in the Quran reader, translation selector, transliteration selector or learning UI.
+2. Do not misrepresent a resource as licensed, verified, approved or cleared when the evidence does not support that claim. Avoid both false reassurance and unnecessary internal-status warnings.
+3. Keep the detailed resource-level evidence, unresolved questions, review state, intended-use matrix and decisions in the private/internal governance workflow.
+4. Honour every applicable attribution, notice, link, share-alike, source-offer and change-notice requirement in the actual distribution channel.
+5. A clean UI is not a release-control mechanism. If evidence does not establish permission for the intended public display, hosting, redistribution, streaming, offline/PWA caching or other use, the affected resource/use must remain excluded or disabled until appropriately resolved under #9 and #74/#94.
+6. Do not alter provenance metadata merely to avoid displaying it. Do not convert unknown/unreviewed states to approved or verified without evidence and the required review.
+7. Admin/engineering tooling may show explicit unresolved statuses and actionable remediation details to authorized maintainers.
+8. Verify attribution placement, readability, mobile/desktop behavior and Arabic/RTL compatibility before release. Do not overlay or obscure Quran text.
+
+## Alternatives considered
+
+- **Show every internal licence status to learners:** rejected because internal workflow terminology is confusing and does not help a learner understand or use the content.
+- **Hide all provenance and attribution information:** rejected because required creator credits, copyright notices and licence conditions must be honoured.
+- **Keep internal review state private while presenting purposeful attribution and enforcing rights gates before distribution:** accepted.
+
+## Consequences
+
+- UI work must consume curated display metadata rather than rendering raw rights-review fields.
+- #9 continues to own evidence-based rights review and required notices; #13 owns corpus integrity/provenance validation; #74/#94 own release evidence and enablement.
+- The decision changes presentation policy only. It does not change any resource's licence, rights-review state, legal status, canonical status or release eligibility.
+- No application code, resource metadata or runtime exposure is changed by this ADR.
+
+## Implementation status
+
+Policy decision recorded. UI/data-contract implementation, attribution audit and end-to-end verification remain outstanding and must be tracked against the related issues. No code or rights metadata was changed by this ADR.
