@@ -69,3 +69,22 @@ The official page and its terms/options are documented, but the interactive down
 ## Publisher notice
 
 Retain the complete copyright/terms block supplied with the actual downloaded artifact verbatim. Do not reconstruct or abbreviate the notice from this document. The publisher's current license page is https://tanzil.net/docs/Text_License.
+
+
+## Compatibility check against the current QiraatHub input (2026-12-05)
+
+The current-main import script and corpus metadata were inspected:
+
+- `scripts/import-qul-quran-data.ts` reads `packages/quran-data/src/data/source/uthmani-simple.json`.
+- The importer records the QUL edition as **“Uthmani Simple (Ayah by Ayah, Hafs, Me-Quran), resource 82”**, with source URL https://qul.tarteel.ai/resources/quran-script/82.
+- `packages/quran-data/src/data/quran.json` carries the same edition label and the QUL source checksum.
+- The checked-in source export contains Arabic text examples without full Uthmani vowel/recitation marks (for example its first ayah is stored as `بسم الله الرحمن الرحيم`). This is an observed sample, not a complete scholarly characterization of the export.
+
+**Implication:** QiraatHub's present imported text is explicitly labelled *Uthmani Simple*, while the proposed Tanzil candidate is the separate *Uthmani* text type. These are not interchangeable labels. A direct code-point comparison may report representation differences even when the underlying reading is related. Do not strip marks from Tanzil or transform the QUL corpus to force a pass.
+
+Before implementing the comparison, a qualified reviewer must determine whether:
+1. the current QUL resource 82 is the intended reading/transmission scope for the product;
+2. Tanzil Uthmani 1.1 is suitable as the independent reference for that scope; and
+3. a publisher-documented or reviewer-approved exact representation mapping exists, or whether a different independent reference in a matching representation is needed.
+
+If a mapping is approved, it must be narrow, explicit, versioned, independently testable and must not modify either source artifact. If no safe mapping is approved, do not run a misleading equality test; keep canonical equivalence unverified and select a compatible reference with qualified review.
