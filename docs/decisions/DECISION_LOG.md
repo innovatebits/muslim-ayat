@@ -59,3 +59,10 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) | Accepted — owner source acceptance; legal/content verification remains separate | Product owner accepts all sources in the provenance audit for MVP project use, including QUL resources and non-QUL Juz boundaries; third-party rights, scholarly correctness and release readiness remain separate gates. |
+
+
+## 2026-12-05 — ADR-018
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-018](ADR-018-user-facing-provenance-and-attribution-presentation.md) | Accepted — presentation policy; implementation pending | Keep internal unknown/unreviewed rights statuses out of ordinary learner UI; provide purposeful attribution and required notices; unresolved rights remain a release gate for affected uses. |
