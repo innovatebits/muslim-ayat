@@ -6,7 +6,7 @@ QiraatHub is a learning-first Quran reading and learning platform. It aims to he
 
 ## Project status
 
-The repository contains the public Quran reader, QUL-based content pipeline, search, recitation player, study resources, PWA/offline support, Supabase authentication and personal-data synchronization.
+The current default branch includes a public Quran reader, QUL-based content/import pipeline, search and recitation components, study-resource packages, PWA/offline code, Supabase authentication flows and personal-data synchronization code. This is a source-presence summary, not a claim that every capability is fully tested, rights-cleared, provider-configured or enabled in production. The evidence-backed implementation inventory is tracked by [#73](https://github.com/innovatebits/qiraathub-website/issues/73); production readiness and enablement are governed by [#74](https://github.com/innovatebits/qiraathub-website/issues/74) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94).
 
 Around the reader there is a public site shell (header, footer, legal pages, SEO), an optional contact and report-an-error form, About, FAQ, Sponsor, Careers and Internships pages behind flags, cookieless analytics behind a flag, security headers with a content security policy, and self-serve account export and deletion.
 
@@ -93,7 +93,7 @@ The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) 
 
 ## Authentication
 
-Supabase Auth supports configurable Google, Microsoft, Facebook, email/password (including password recovery), email OTP and magic-link sign-in. Configure OAuth credentials, email templates (OTP token and magic-link confirmation URL), SMTP delivery and redirect URLs in Supabase; see [Supabase Auth documentation](https://supabase.com/docs/guides/auth).
+The codebase contains configurable flows for email/password (including password recovery), email OTP, magic links and Google/Microsoft/Facebook OAuth. Source wiring does not mean that providers, SMTP delivery, templates, redirect allowlists or production credentials are configured or release-ready. The currently requested account-enabled launch methods are email/password, email OTP and magic link; social OAuth providers require separate approval. Each method is independently gated by [#10](https://github.com/innovatebits/qiraathub-website/issues/10), [#93](https://github.com/innovatebits/qiraathub-website/issues/93) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94). Configure providers and email delivery in Supabase only after owner approval; see [Supabase Auth documentation](https://supabase.com/docs/guides/auth).
 
 ## Feature configuration
 
@@ -116,7 +116,7 @@ Signed-in users can download their data and permanently delete their account fro
 
 QUL resources are imported as versioned source data; QUL is not a runtime API dependency. Use the repository import scripts and validation command rather than editing generated indexes or canonical Quran text manually. Review each resource's attribution and licence independently before distribution.
 
-The first release milestone is **MVP**; see [MVP scope and exit criteria](https://github.com/innovatebits/qiraathub-website/issues/93). QiraatHub is not a developer-tools product. See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
+The first release target is **MVP**; its scope and exit criteria are in [#93](https://github.com/innovatebits/qiraathub-website/issues/93). The repository issue audit found no open issues assigned to a GitHub MVP milestone; verify the existing milestone and explicitly assign the approved ticket set before treating milestone tracking as configured. QiraatHub is not a developer-tools product. See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
 
 ## Licence
 
@@ -126,3 +126,10 @@ The source code is released under the [MIT licence](LICENSE). Quran content, tra
 ## Supabase architecture and Free Tier
 
 Supabase is used for authentication and minimal private account data—not as the Quran content CDN. Public Quran reading and content delivery remain independent of Supabase; IndexedDB supports local-first/offline behavior. See the [Supabase Free Tier architecture](docs/architecture/supabase-free-tier.md), [ADR-012](docs/decisions/ADR-012-supabase-free-tier-platform-boundary.md) and [master architecture issue #103](https://github.com/innovatebits/qiraathub-website/issues/103). The product owner has accepted the Free plan's inactive-project pause behavior, manual-backup responsibility and lack of a production uptime SLA for the initial release. This does not waive the required independent encrypted backup/restore drill or other release-readiness gates.
+
+
+## Project status and decision records
+
+Code present, automated tests passing, content rights cleared, provider configured, owner-approved, and production-enabled are separate states. Some imported QUL resources and external audio have unresolved rights; do not assume every resource is distributable or cacheable. See [capability inventory #73](https://github.com/innovatebits/qiraathub-website/issues/73), [content rights register](docs/CONTENT_RIGHTS_REGISTER.md), [release readiness #74](https://github.com/innovatebits/qiraathub-website/issues/74), and [feature readiness #94](https://github.com/innovatebits/qiraathub-website/issues/94).
+
+The ADR index and individual decision records are in [docs/decisions](docs/decisions/README.md). Proposed ADRs remain proposals until explicitly accepted. The repository-wide documentation/issue alignment is tracked in [#111](https://github.com/innovatebits/qiraathub-website/issues/111); feature-flag defaults and rights gating are audited in [#112](https://github.com/innovatebits/qiraathub-website/issues/112).
