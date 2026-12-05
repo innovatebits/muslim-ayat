@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getStudyAyah } from "@qiraathub/quran-data/study";
+import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import { featureFlags } from "@/lib/features";
 
 export async function GET(
