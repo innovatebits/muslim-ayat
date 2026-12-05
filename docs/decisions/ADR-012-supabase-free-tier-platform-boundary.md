@@ -1,8 +1,8 @@
 # ADR-012: Supabase Free Tier platform boundary and operating model
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-05
-- Owner decision required: Accept or reject Free-tier availability and backup limitations before public production launch.
+- Owner decision: Accepted by the product owner on 2026-12-05. The owner accepts Free-tier project-pause, manual-backup and no-SLA limitations for the initial public release, with the operational mitigations and launch gates in this ADR remaining mandatory.
 - Governing issue: [#103 — Supabase Free Tier master architecture](https://github.com/innovatebits/qiraathub-website/issues/103)
 
 ## Context
@@ -17,7 +17,7 @@ The repository already has Supabase migrations for profiles, bookmarks, reading 
 
 Adopt the following proposed baseline:
 
-1. Supabase Free is the initial target for identity and small private account-data synchronization, subject to explicit owner acceptance of its operational limitations.
+1. Supabase Free is the initial target for identity and small private account-data synchronization, with the owner-accepted operational limitations and mandatory mitigations documented here.
 2. Supabase Auth is the identity/token authority. QiraatHub does not store passwords, OTPs or custom auth tokens.
 3. PostgreSQL stores only minimal owner-scoped data needed for approved account features (profile/preferences, bookmarks, notes, reading progress and narrowly scoped operational submissions).
 4. Quran text, translations, public study content, public search indexes and audio binaries are not served from Supabase. They remain in versioned content packages and approved static/CDN delivery.
