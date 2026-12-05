@@ -1,5 +1,5 @@
----
-sessionId: session-261125-113830-1r6z
+> **Historical / superseded plan — do not execute as current launch requirements.** This document records an earlier social-only authentication proposal. The product owner's current requested account-enabled launch methods are email/password, email OTP and magic link, as recorded in GitHub issues [#10](https://github.com/innovatebits/qiraathub-website/issues/10) and [#93](https://github.com/innovatebits/qiraathub-website/issues/93). Google, Microsoft and Facebook OAuth are not selected by default for MVP and require separate approval/configuration. The current feature-default discrepancy is tracked in [#112](https://github.com/innovatebits/qiraathub-website/issues/112). This file is retained as historical context; current scope and readiness are governed by #93/#94.
+
 ---
 
 # Requirements
