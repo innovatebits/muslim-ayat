@@ -134,7 +134,7 @@ Build on existing app-local components and `packages/ui`. Promote a component in
 2. **Quran index:** scan-friendly surah list, useful navigation and clear entry into reading.
 3. **Search:** query focus, accessible filters/results, verse context and predictable result hierarchy.
 4. **Settings:** compact, grouped preferences with clear device-local vs account-synced behavior.
-5. **Homepage:** concise product promise and immediate “Read the Quran” entry point; no sign-in conversion hero or unnecessary feature-card grid.
+5. **Homepage:** concise learning-first product promise and immediate “Read the Quran” entry point; include a clear optional learning discovery path only when the destination is approved and available. Avoid a sign-in conversion hero and generic decorative feature-card grids.
 6. **Account/auth:** clear explanation that accounts save personal data; do not imply an account is needed to access Quran content.
 
 ## Definition of done for a visual change
