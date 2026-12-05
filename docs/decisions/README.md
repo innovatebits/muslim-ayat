@@ -1,5 +1,27 @@
 # Architecture Decision Records
 
+## Individual ADR records
+
+The following decisions now have individual, version-controlled ADR files. This index preserves the original register and summarizes current status.
+
+| ADR | Status | Record |
+|---|---|---|
+| ADR-001 | Accepted | [Public Quran access and account boundaries](ADR-001-public-quran-access-and-account-boundaries.md) |
+| ADR-002 | Accepted as initial direction | [Versioned canonical content and Supabase personal data](ADR-002-versioned-canonical-content-and-supabase-personal-data.md) |
+| ADR-003 | Proposed | [Cloudflare adapter compatibility](ADR-003-cloudflare-adapter-compatibility.md) |
+| ADR-004 | Accepted | [Record material decisions as ADRs](ADR-004-record-material-decisions-as-adrs.md) |
+| ADR-005 | Proposed; implementation pattern exists and needs formal review | [Build-time central configuration and feature flags](ADR-005-build-time-central-configuration-and-feature-flags.md) |
+| ADR-006 | Proposed; owner acceptance required | [Voluntary support links without in-app payments](ADR-006-voluntary-support-links-without-in-app-payments.md) |
+| ADR-007 | Accepted | [Learning-first product direction](ADR-007-learning-first-product-direction.md) |
+| ADR-008 | Accepted | [Phase-based roadmap governance](ADR-008-phase-based-roadmap-governance.md) |
+| ADR-009 | Accepted | [MVP-first and no developer-tools scope](ADR-009-mvp-first-and-no-developer-tools.md) |
+| ADR-010 | Accepted | [Feature readiness and milestone release gates](ADR-010-feature-readiness-and-milestone-release-gates.md) |
+| ADR-011 | Accepted | [Central product identity and renameability](ADR-011-central-product-identity-and-renameability.md) |
+| ADR-012 | Accepted | [Supabase Free Tier platform boundary](ADR-012-supabase-free-tier-platform-boundary.md) |
+| ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
+
+## Original decision register (historical summaries)
+
 ## ADR-001: Public Quran access; accounts only for personalization
 
 - Status: Accepted
