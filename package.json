@@ -29,7 +29,13 @@
     "cf:build": "bun run --cwd apps/web cf:build",
     "cf:preview": "bun run --cwd apps/web cf:preview",
     "cf:deploy": "bun run --cwd apps/web cf:deploy",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "supabase:start": "bunx supabase@3.4.0 start",
+    "supabase:stop": "bunx supabase@3.4.0 stop",
+    "supabase:status": "bunx supabase@3.4.0 status",
+    "supabase:version": "bunx supabase@3.4.0 --version",
+    "db:reset": "bunx supabase@3.4.0 db reset --local",
+    "db:test": "bunx supabase@3.4.0 test db"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
