@@ -39,3 +39,19 @@ Do not scatter adapter-specific imports into domain packages. Do not migrate fra
 ## Status rule
 
 Keep this ADR Proposed until the compatibility review is complete and the product owner accepts the resulting decision. If OpenNext is accepted, record the evidence and consequences in a new accepted/superseding record or update this proposal through the repository's ADR process.
+
+
+## Current-main implementation and Cloudflare guidance review (2026-12-05)
+
+The current web app declares Next.js `^16.4.0` and `@opennextjs/cloudflare ^1.17.1`; `open-next.config.ts` uses `defineCloudflareConfig({})`, and Wrangler targets `.open-next/worker.js` with `nodejs_compat`, assets, self-reference and observability. This is an existing OpenNext implementation, not a completed compatibility test.
+
+Cloudflare's current guidance recommends vinext for new Next.js-on-Workers applications, describes vinext as beta and requires a compatibility check before migrating an existing app. Cloudflare documents OpenNext as the maintenance path for existing OpenNext deployments where compatibility gaps remain. The OpenNext guide documents support for App Router, Route Handlers, RSC, SSG, SSR, ISR, Server Actions, streaming and Middleware, with Node.js Middleware not yet supported and image optimization via Cloudflare Images.
+
+**Provisional recommendation:** retain OpenNext for the MVP unless a representative QiraatHub compatibility spike demonstrates that vinext is materially better without unacceptable compatibility, stability, operational or migration risk. Do not migrate solely because Cloudflare's recommendation for new projects has changed.
+
+Before accepting this ADR, issue #105 must record reproducible tests for clean build/preview, App Router, RSC/streaming, Server Actions, route handlers, Supabase SSR cookies/auth callbacks, public/private cache isolation, PWA/service worker, security headers, error boundaries, Worker bindings/secrets, quotas, rollback and a comparative vinext check. Record exact versions, commands, outcomes and limitations. This ADR remains **Proposed** pending technical evidence and explicit owner acceptance.
+
+Official references reviewed 2026-12-05:
+- https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/
+- https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/
+- https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/nextjs/
