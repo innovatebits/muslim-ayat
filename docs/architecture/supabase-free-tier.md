@@ -112,6 +112,7 @@ The following is a snapshot of Supabase's published Free plan documentation revi
 |---|---:|---|
 | Monthly active users | 50,000 | Do not create anonymous Auth users for public reading. Track Auth MAU separately from public traffic. |
 | PostgreSQL database size | 500 MB per project | Keep only compact private data; inspect table/index growth and reserve headroom. |
+| Provisioned database disk | 2 GB on Free; fixed size, no autoscaling | Track disk usage separately from the 500 MB database-size quota; include WAL and system usage in monitoring. Treat 85% as an internal action threshold and investigate before the platform's 95% read-only safeguard. |
 | Uncached egress | 5 GB per organization/month | Do not send Quran content or large payloads through Supabase. Paginate and select only required columns. |
 | Cached egress | 5 GB per organization/month | Do not depend on Supabase Storage/CDN for public corpus delivery. |
 | File storage | 1 GB | Default to zero use; no Quran/audio uploads. |
@@ -127,6 +128,19 @@ Official references:
 - [Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing)
 - [Database backups](https://supabase.com/docs/guides/platform/backups)
 - [Cloudflare Workers + Supabase integration](https://developers.cloudflare.com/workers/databases/third-party-integrations/supabase/)
+
+### Free disk/WAL safeguard (separate from the database-size quota)
+
+Supabase's current database-size documentation states that Free projects have a fixed 2 GB disk that does not autoscale. At 95% disk utilization, Supabase may put the database into read-only mode; if the disk becomes full, Postgres can shut down. The 500 MB database-size quota is a separate billing/fair-use measurement and does not itself trigger the disk read-only safeguard. WAL and system usage consume provisioned disk in addition to table/index data, so a small logical database can still face disk pressure during large writes, deletes, index builds or retained WAL.
+
+Operational requirements:
+- Monitor provisioned disk usage and WAL separately from the 500 MB database-size quota.
+- Keep an internal warning/action threshold materially below 95%; the proposed 70% warning / 85% action thresholds should apply to disk too, subject to measured baseline.
+- Avoid large one-shot deletes/imports/index builds; batch write-heavy maintenance and inspect replication slots/WAL retention where relevant.
+- Define a recovery procedure for read-only mode/disk exhaustion and test it only in non-production.
+- Do not describe 500 MB as the total disk capacity or assume the 95% safeguard is a guaranteed protection.
+
+Source: [Supabase — Understanding Database and Disk Size](https://supabase.com/docs/guides/platform/database-size) (reviewed 2026-12-05).
 
 ### Internal alert thresholds
 
