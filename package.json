@@ -34,7 +34,7 @@
     "supabase:stop": "bunx supabase@3.4.0 stop",
     "supabase:status": "bunx supabase@3.4.0 status",
     "supabase:version": "bunx supabase@3.4.0 --version",
-    "db:reset": "bunx supabase@3.4.0 db reset --local",
+    "db:reset": "bunx supabase@3.4.0 db reset",
     "db:test": "bunx supabase@3.4.0 test db"
   },
   "devDependencies": {
