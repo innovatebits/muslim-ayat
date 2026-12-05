@@ -364,3 +364,8 @@ The following cross-cutting work was added after the initial phase inventory. Gi
 - Browser permission and custom error requirements are tracked by #108/#109; issue creation is not proof of implementation.
 - The individual ADR files and status index are maintained under docs/decisions/. ADR-003, ADR-005 and ADR-006 remain Proposed pending their respective review/owner decisions.
 - No open issue was found assigned to a GitHub MVP milestone during the 2026-12-05 audit. Verify the existing milestone resource/ID and explicitly approve the selected ticket set before assigning; do not infer milestone associations from phase labels.
+
+
+## Authentication decision record (2026-12-05)
+
+[ADR-014](decisions/ADR-014-account-enabled-launch-authentication-methods.md) records the selected account-enabled launch methods: email/password, email OTP and magic link. Authentication remains optional and never gates public Quran reading or approved guest learning. Google, Microsoft and Facebook OAuth are not selected by default and require separate approval/configuration and #94 readiness evidence. The earlier social-only Junie plan is historical and superseded.
