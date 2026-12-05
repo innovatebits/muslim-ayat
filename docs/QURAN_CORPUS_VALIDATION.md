@@ -81,3 +81,17 @@ Use synthetic/minimal fixtures rather than altering real Quran text. Include val
 - No inferred license or legal clearance.
 - No claim of page-accurate 604-page Mushaf mapping without separate edition evidence.
 - No requirement to block unrelated code changes on future, non-MVP datasets that are not shipped; all resources selected for a release must pass their applicable checks.
+
+
+## Proposed reference candidate under review (2026-12-05)
+
+The product owner authorized evaluation of **Tanzil Quran Text (Uthmani, Version 1.1)** as the independent reference candidate. This is not final canonical-source or scholarly approval.
+
+Publisher documentation:
+- Download/terms: https://tanzil.net/pub/download/index.php
+- Version history: https://tanzil.net/docs/text_updates
+- Download format guidance: https://tanzil.net/docs/download
+
+Tanzil identifies Version 1.1 as released 2021-02-12. Its terms permit verbatim copying/distribution and use in websites/apps with clear Tanzil attribution and a link to tanzil.net; changing the text is prohibited and the copyright notice must be retained in copies/substantial derived files. The selected exact output options and downloaded bytes must be pinned; a version label alone is not a reproducible reference.
+
+Before treating this as authoritative, record the exact artifact and SHA-256, retrieval date, output options, script/transmission/riwayah scope, reviewer identity/approval, and permitted validation use. In particular, do not infer the riwayah solely from “Uthmani”. Do not strip diacritics, pause marks or otherwise normalize the candidate to manufacture a match. Keep rights review under #9 separate from technical and scholarly approval. Until then, canonical equivalence remains unverified.
