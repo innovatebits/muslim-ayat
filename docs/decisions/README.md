@@ -21,6 +21,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-011 | Accepted | [Central product identity and renameability](ADR-011-central-product-identity-and-renameability.md) |
 | ADR-012 | Accepted | [Supabase Free Tier platform boundary](ADR-012-supabase-free-tier-platform-boundary.md) |
 | ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
+| ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |
 
 ## Original decision register (historical summaries)
 
