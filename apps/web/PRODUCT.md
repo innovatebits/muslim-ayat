@@ -8,11 +8,11 @@ web
 
 ## Users
 
-Muslim readers across familiarity levels, for a global audience. The product is intended to support reading, listening, understanding, and learning the Quran; no single experience level is prioritized.
+Adults and children across different Quran-reading starting points, for a global audience. The primary learning journey serves people who do not yet recognize Arabic letters, people who know letters but struggle with connected text, developing readers, and people seeking meaning support. Experienced readers can bypass learning and open the Quran reader directly. Do not assume every beginner is a child.
 
 ## Product Purpose
 
-Qiraat Hub is a Quran platform intended to make reading, listening, understanding, and learning the Quran reliable and available offline. The guiding principle is to build a reliable, beautiful, offline-capable Quran platform first.
+QiraatHub is a learning-first Quran reading and learning platform. It helps people progress from Arabic-script foundations toward reading the Quran with confidence and understanding, while keeping the public Quran reader directly accessible to everyone. Learning is optional, progressive, skippable and changeable; the product is not a general Islamic utility bundle, a broad LMS, or an AI recitation-grading product.
 
 ## Positioning
 
