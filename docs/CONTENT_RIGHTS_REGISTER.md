@@ -2,7 +2,7 @@
 
 **Status:** Working evidence tracker; this document does not establish or grant any rights.
 
-**Last checked against repository records:** 2026-11-25
+**Last checked against repository records:** 2026-12-05 (this check reviewed repository metadata only; no new primary rights evidence was obtained)
 
 Use this register to record evidence and decisions for each content edition or provider. Repository metadata, public availability, checksums, attribution embedded in an asset, and another project's license are not permission. `Unknown` and `review pending` mean **not cleared**. Do not infer permission for display, redistribution, offline storage, or commercial use from one another.
 
@@ -24,6 +24,10 @@ Every permission below remains unverified unless primary evidence and the requir
 | Audio — Mohamed Siddiq al-Minshawi (`ar.minshawi`) | AlQuran Cloud CDN; external streaming, 128 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
 | Audio — Abdul Rahman Al-Sudais (`ar.sudais`) | AlQuran Cloud CDN; external streaming, 192 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
 | Audio — Abdul Basit Abdul Samad (`ar.abdulbasit`) | AlQuran Cloud CDN; external streaming, 192 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
+
+## Current release-blocking observation (2026-12-05)
+
+The resources listed above still have unknown/unverified rights in the repository register. This audit did not obtain new primary-source permissions or legal/subject-matter clearance. Do not interpret the fact that resource files or UI components exist as permission to display, redistribute, bundle, stream, or cache them. The current UI and feature-flag defaults must be reconciled with these statuses under #9 and #112. Keep the resource unavailable or restricted for any use that is not supported by recorded evidence and required review.
 
 ## Evidence and decision workflow
 
