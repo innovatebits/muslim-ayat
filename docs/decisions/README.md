@@ -99,9 +99,10 @@
 
 ## ADR-012: Supabase Free Tier platform boundary and operating model
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-05
-- Decision: Use Supabase Free as the initial target for identity and minimal private account-data synchronization, subject to explicit owner acceptance of project-pausing, backup and availability limitations. Keep Quran content and guest reading outside Supabase runtime dependencies. Use IndexedDB for local-first state and bounded authenticated sync. Do not enable Storage, Realtime, Edge Functions or direct Postgres connectivity by default.
+- Owner decision: Accepted on 2026-12-05. The owner accepts Free-tier project pausing, manual backups and no-SLA availability limitations for the initial public release; operational mitigations and launch gates remain mandatory.
+- Decision: Use Supabase Free as the initial target for identity and minimal private account-data synchronization. Keep Quran content and guest reading outside Supabase runtime dependencies. Use IndexedDB for local-first state and bounded authenticated sync. Do not enable Storage, Realtime, Edge Functions or direct Postgres connectivity by default.
 - Record: [ADR-012](ADR-012-supabase-free-tier-platform-boundary.md)
 - Architecture: [Supabase Free Tier architecture](../architecture/supabase-free-tier.md)
 - Tracking: #103 (master), #64, #65, #73, #93 and #94.
