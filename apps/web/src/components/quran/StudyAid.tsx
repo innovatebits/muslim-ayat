@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { QuranStudyAyahSchema, type QuranStudyAyah } from "@qiraathub/quran-data";
+import { QuranStudyAyahPublicSchema, type QuranStudyAyahPublic } from "@qiraathub/quran-data";
 import { featureFlags } from "@/lib/features";
 
 type StudyAidProps = {
@@ -13,7 +13,7 @@ type LoadStatus = "idle" | "loading" | "ready" | "error";
 
 export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [studyAyah, setStudyAyah] = useState<QuranStudyAyah | null>(null);
+  const [studyAyah, setStudyAyah] = useState<QuranStudyAyahPublic | null>(null);
   const [status, setStatus] = useState<LoadStatus>("idle");
   const panelId = `study-${surahNumber}-${ayahNumber}`;
 
@@ -25,7 +25,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
     void fetch(`/api/study/${surahNumber}/${ayahNumber}`, { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Study content is unavailable.");
-        const result = QuranStudyAyahSchema.safeParse((await response.json()) as unknown);
+        const result = QuranStudyAyahPublicSchema.safeParse((await response.json()) as unknown);
         if (!result.success) throw new Error("Study content did not pass validation.");
         return result.data;
       })
