@@ -41,3 +41,10 @@ For ADRs whose original decision date was not captured in the repository, the da
 ## Decision record requirements
 
 Each new ADR must state status, decision date, owner where known, context, decision/proposal, alternatives, rationale, consequences, safeguards, related issues and implementation/evidence links. Never invent an approval date, reviewer, legal conclusion or production configuration.
+
+
+## 2026-12-05 — ADR-015
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md) | Accepted — validation strategy | Adopt strict canonical comparison against an independently pinned authoritative reference; validate Arabic text, structure, metadata and all selected companion resources in deterministic, read-only required CI checks. Exact reference identity and qualified review remain prerequisites. |
