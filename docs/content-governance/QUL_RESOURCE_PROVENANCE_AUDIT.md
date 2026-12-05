@@ -87,3 +87,10 @@ Operational consequences:
 - The approval does not extend to audio providers, fonts, icons, illustrations, runtime-loaded assets or other resources not inventoried in this audit. Those remain outside the confirmed source-acceptance scope until inventoried and decided.
 
 Related decision: ADR-017. Related release and governance issues: #9, #13, #74, #93 and #94.
+
+
+## User-facing provenance and attribution presentation policy — 2026-12-05
+
+Per [ADR-018](../decisions/ADR-018-user-facing-provenance-and-attribution-presentation.md), internal values such as `license: null`, `rightsReview.reviewStatus: "unreviewed"`, "unknown" and "unverified" are governance metadata, not ordinary learner-facing labels. Do not automatically render these values as warnings, badges or selector copy in the Quran reader, translation/transliteration selectors or learning UI.
+
+This is a presentation decision only. It does not change any source's licence or rights status, grant permission, or make an unresolved resource eligible for public distribution. Keep the detailed evidence and review state in this internal audit. Provide accurate, readable attribution and every required copyright notice, creator credit, licence link and change notice in the appropriate user-facing location. If the intended public display, hosting, redistribution, streaming or offline/PWA caching permission is unresolved, keep the affected resource/use out of production until the #9 rights gate is satisfied. No resource metadata or application code was changed by this policy update.
