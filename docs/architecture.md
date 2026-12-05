@@ -180,3 +180,14 @@ The intended platform boundary is documented in [Supabase Free Tier architecture
 Supabase is limited to Auth and minimal private account-owned data unless a separately reviewed decision approves another product. Quran text, translations, public study content, public search indexes and audio binaries remain outside Supabase and are delivered through versioned content packages and approved static/CDN paths. IndexedDB remains the local-first/offline layer; authenticated synchronization sends bounded deltas only.
 
 The current migrations define `profiles`, `bookmarks`, `reading_progress`, `user_notes` and `contact_reports`. The live project plan, region, usage, quotas, provider configuration, backup state and restore readiness are not verified by repository source alone. Supabase Storage, Realtime and Edge Functions are not part of the default design. The Free-tier limitations (including possible inactivity pausing and no automatic daily backups) require explicit owner acceptance before public production launch. Do not assume an uptime SLA or authorize paid upgrades from this document.
+
+
+## Local development environment
+
+Local development uses Docker Desktop (Windows with WSL2 is supported) as the container runtime and the Supabase CLI to manage the local Supabase services. The existing `supabase/config.toml`, migrations and pgTAP tests are the source of truth. Do not create a parallel Compose stack for Postgres, Auth, REST or Studio.
+
+The Next.js app runs on the host through Bun during normal development. This keeps hot reload straightforward and allows the browser and server-side Supabase clients to use the same host-reachable local API URL. A dedicated web Dockerfile/Compose service is deferred until it provides a demonstrated CI-parity or onboarding benefit.
+
+Root scripts expose the local lifecycle: `supabase:start`, `supabase:stop`, `supabase:status`, `db:reset` (explicitly local) and `db:test`. The CLI version is currently pinned in these scripts while the repository lockfile is prepared for a project-scoped CLI dependency. Follow [Docker and Supabase local development](development/docker-local-development.md) and issue [#104](https://github.com/innovatebits/qiraathub-website/issues/104).
+
+Never link a local workflow to a hosted project by default. Do not use remote database commands from local scripts. Local environment values belong in `apps/web/.env.local`, populated from the local CLI status output; hosted credentials and service-role keys must never be copied there or committed. The public Quran reader and versioned Quran content must continue to work without local Supabase running.
