@@ -83,6 +83,7 @@ New issues:
 - #76 — content publishing, editorial review and correction workflow.
 - #77 — child safeguarding, learner privacy and age-appropriate requirements.
 - #92 — production edge security controls and rate limiting.
+- #95 — central product identity, canonical domain and renameability.
 
 **Exit gate:** all production-enabled resources have evidence-backed rights and attribution; canonical corpus checks pass; RLS/account lifecycle is verified; critical accessibility/privacy/security issues are addressed; monitoring, rollback and restore procedures are tested; launch blockers are transparent.
 
@@ -100,6 +101,7 @@ Existing issues:
 New issues:
 - #78 — reader capability and acceptance audit.
 - #79 — PWA installation, update and offline lifecycle.
+- #96 — reading preferences and Quran page appearance (Phase 1 enhancement; MVP inclusion only for the minimum subset explicitly selected in #93).
 
 **Capability scope:** Surah/ayah/Juz navigation; Arabic rendering and diacritics; supported layouts; essential reader settings; translation/transliteration controls; search/audio behavior; responsive/mobile/desktop use; direct reader entry; guest access.
 
@@ -138,6 +140,7 @@ Existing issues:
 New issues:
 - #82 — lesson content production and educator approval workflow.
 - #83 — beginner learning functional requirements and implementation breakdown.
+- #85 — implement the approved beginner lesson and practice interactions (Phase 3 implementation; explicitly selected for MVP by #93).
 
 **Learning progression hypothesis:** letter recognition; letter forms/joining; harakat; additional marks; sounding out; word reading; transition to selected Quranic examples; guided reading. Qualified educators must validate sequence, terminology, pronunciation and examples.
 
@@ -155,7 +158,7 @@ Existing issues:
 - #35/#39 — accessibility and test coverage.
 
 New issues:
-- #85 — implement approved beginner practice interactions.
+- #85 belongs to Phase 3 (#68), not Phase 4; it is the MVP beginner-learning implementation selected in #93.
 - #86 — optional guest/local learning progress.
 - #87 — optional account synchronization, only if justified by #63.
 - #88 — verify bookmarks, notes, preferences and personal-data lifecycle.
@@ -308,3 +311,31 @@ Issue #73 must record each capability's implementation status, target milestone,
 Issue #20 governs centralized product configuration. Issue #95 is the concrete audit and implementation ticket. The current default branch already has `apps/web/src/lib/site-config.ts`, which supplies the display name, short name, descriptions and default URL to the root layout and PWA manifest. This is a useful foundation, but not proof that every user-facing name/domain occurrence is centralized: project email domains in `legal-config.ts` and domain text in `support-config.ts` remain separate literals and the full source audit is still required.
 
 The target is one typed public brand identity source for display name, short/PWA name, descriptions, canonical origin/domain, metadata and purpose-specific contact addresses. Legal operator/entity identity remains separate. Keep package/workspace names, repository paths, import aliases, environment-variable prefixes and other technical identifiers stable unless a separate migration decision is approved. #95 must add tests/CI protection and a practical rename runbook covering external services (DNS, email, OAuth redirects, Cloudflare, Supabase, assets and legal review).
+
+
+## 13. Reconciled issue inventory and post-MVP candidates (2026-12-05)
+
+The master issue #64 is the top-level index. The following corrections are deliberate and must remain consistent across GitHub issues, this document and the phase epics:
+
+- **#85 belongs to Phase 3 (#68)** because it implements the approved beginner lesson/practice slice. It is explicitly selected for MVP by #93. It is not a Phase 4 child.
+- **#95 belongs to Phase 0 (#65)** and is an MVP foundation prerequisite for central public identity and domain renameability.
+- **#96 belongs to Phase 1 (#66)** as the reader appearance/preferences enhancement. It is not automatically an MVP deliverable; only the minimum reader settings required by the MVP scope may be included if explicitly selected in #93.
+- **#97 (guest-accessible prayer times)** and **#98 (Islamic calendar, occasions and Ramadan)** are post-MVP candidates. They are not assigned to Phases 0–6 and are excluded from MVP. Any future phase placement requires an explicit product decision, parent relationship, scope review and #94 release-readiness approval.
+- **#12 (604-page Mushaf fidelity)** remains deferred and is not a dependency for the MVP reader.
+- **#86/#87** remain Phase 4 optional local/synchronized learning progress, outside MVP by default.
+- **#89/#90** remain Phase 5 discovery/evaluation only; no implementation is authorized without a proceed decision.
+
+### Post-MVP candidate register
+
+| Issue | Candidate | Current boundary |
+|---|---|---|
+| #97 | Guest-accessible prayer times | Post-MVP; no sign-in; independent flag; ₹0 mandatory incremental launch cost; no precise location persistence/server dependency |
+| #98 | Islamic calendar, occasions and Ramadan | Post-MVP; guest-accessible; regional/date-convention distinctions and qualified content review required |
+| #12 | Page-accurate 604-page Mushaf fidelity | Deferred investigation; not an MVP prerequisite |
+| #86 | Guest/local learning progress | Phase 4; optional; not MVP by default |
+| #87 | Synchronized learning progress | Phase 4; optional; not MVP |
+| #89 | Memorization/revision research | Phase 5 discovery only |
+| #90 | Advanced study evaluation | Phase 5 discovery only |
+| #72 | Specialist Qira'at | Future exploration only |
+
+Do not place prayer times or calendar into an existing phase merely because they are Islamic utilities. Keep their independent post-MVP decisions visible until the product owner explicitly approves a phase and release boundary.
