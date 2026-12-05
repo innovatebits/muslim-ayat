@@ -1,0 +1,83 @@
+# Quran corpus validation standard
+
+**Status:** Approved validation direction; reference-edition selection remains a required implementation prerequisite.
+**Decision basis:** Product-owner confirmation on 2026-12-05; ADR-015.
+**Owner:** Product owner / repository maintainers.
+**Related:** #13 (corpus integrity and CI), #9 (content rights), #76 (editorial review), #73 (capability inventory), #93 (MVP scope), #94 (release gates).
+
+## Purpose
+
+QiraatHub uses strict, independent validation of Quran data against a pinned canonical reference dataset. Files must not validate themselves, and a structurally valid dataset is not automatically scholarly-approved or rights-cleared.
+
+## Reference dataset requirements
+
+Before implementing canonical comparison, record the exact reference edition, script/transmission scope, publisher or authoritative custodian, source URL, immutable release/version, retrieval date, checksum algorithm and checksum, permitted validation use, and qualified reviewer approval. Store a reproducible reference manifest in version control or another immutable, reviewable location. Do not infer the reference from the candidate corpus or select an edition merely because it is already imported.
+
+The product owner and qualified Quran-text reviewer must approve the exact reference identity and scope before the comparison is treated as authoritative. Until then, structural checks may run, but canonical-equivalence status must remain explicitly unverified.
+
+## Validation coverage
+
+### Canonical Arabic text and structure
+- All 114 Surahs are present exactly once and in canonical order.
+- The reference corpus contains the expected 6,236 Ayahs for the selected canonical edition; per-Surah Ayah counts are compared to a pinned reference manifest, not inferred from the candidate files.
+- Every Ayah has a stable, unique canonical identifier and correct Surah/Ayah address.
+- No missing, duplicate, orphaned, reordered or empty Ayah records.
+- Arabic text is compared exactly under the selected edition's documented representation rules. Do not normalize, strip diacritics, rewrite glyphs, alter pause marks or auto-correct content to make a comparison pass.
+- Any known representation differences must be explicit, versioned and approved; no broad normalization is permitted.
+
+### Quran metadata
+- Validate Surah names/numbers, Ayah counts and available revelation metadata.
+- Validate Juz boundaries and coverage, page mappings where present, Hizb/quarter markers, rub/el hizb, sajdah markers and other supplied structural metadata.
+- Validate ordering, range bounds, referential integrity and coverage against the pinned reference manifest.
+- Do not claim 604-page Mushaf fidelity or page-accurate pagination unless the exact edition and page mapping are separately verified (see #12).
+
+### Companion resources
+Validate each translation, transliteration, word-by-word gloss, tafsir record and audio reference independently:
+- Stable source/resource identity, edition/version, language, provider/reciter metadata and provenance.
+- Valid Surah/Ayah/word references; no orphaned or duplicate identifiers.
+- Expected coverage and ordering against that resource's own pinned manifest.
+- Required fields, non-empty content where expected, schema validity and deterministic import/output.
+- Translation/transliteration alignment to canonical Ayah IDs; word-level alignment to canonical word IDs where available.
+- Tafsir references preserve their intended verse/context linkage.
+- Audio references have valid identifiers, provider/reciter metadata and well-formed locations; existence/availability checks must be deterministic and must not silently substitute another recording.
+- Missing companion resources are reported explicitly; do not invent content or fill gaps automatically.
+
+## Rights and scholarly review are separate gates
+
+Structural and canonical validation does not grant permission to display, redistribute, stream, bundle or cache content. #9 owns resource-specific rights evidence and release eligibility. Qualified Quran-text, translation, transliteration, tafsir and gloss review remains a separate human approval where applicable. Rights-pending resources must remain unavailable for the unapproved use even when their data passes validation.
+
+## CI contract
+
+Required CI checks must:
+1. Run the canonical corpus validator on every pull request to main and every push to main.
+2. Run companion-resource and metadata validators for all checked-in supported categories, including the categories selected in #13.
+3. Validate source manifests and generated artifacts deterministically; fail on drift where generated outputs are committed.
+4. Run positive tests against the approved pinned reference and negative fixtures for missing/duplicate/reordered Surahs or Ayahs, altered Arabic text, invalid metadata boundaries, orphaned references, misaligned translation/transliteration, invalid word references, malformed tafsir references and malformed audio metadata.
+5. Prove validators are read-only with respect to canonical source data; validation must never rewrite or auto-correct source content.
+6. Emit actionable diagnostics identifying resource, stable identifier and invariant without dumping unnecessary protected content.
+7. Be a required branch-protection check and a release-gate prerequisite; a skipped, cancelled or absent validator is not a pass.
+8. Run independently of Supabase, Cloudflare credentials, network availability and production services. Any remote availability probe must be a separate non-blocking diagnostic unless explicitly approved.
+9. Keep content-rights validation distinct from structural validation. Release eligibility must also satisfy #9 and #94.
+10. Pin validator/runtime dependencies sufficiently for reproducible results.
+
+## Required test fixtures
+
+Use synthetic/minimal fixtures rather than altering real Quran text. Include valid baseline fixtures and negative cases for each invariant. Tests must demonstrate that a one-character Arabic text change, diacritic/pause-mark change where significant to the chosen representation, missing/duplicate/reordered Ayah, wrong Surah count, invalid Juz/page range, orphaned translation/transliteration/word/tafsir/audio reference and malformed resource manifest all fail as expected.
+
+## Completion evidence
+
+- Approved reference manifest with exact edition/version/checksum and qualified review record.
+- Documented invariant matrix for all selected resource categories.
+- Unit/fixture tests including negative cases.
+- CI workflow showing validator execution on PR and main push.
+- Required-check/branch-protection evidence.
+- Sample failure output and successful run tied to a commit SHA.
+- Evidence that source data is unchanged by validation.
+- Rights and scholarly-review status reported separately, with unresolved items still release-blocking as applicable.
+
+## Explicit non-goals
+
+- No automatic correction or normalization of Quran text.
+- No inferred license or legal clearance.
+- No claim of page-accurate 604-page Mushaf mapping without separate edition evidence.
+- No requirement to block unrelated code changes on future, non-MVP datasets that are not shipped; all resources selected for a release must pass their applicable checks.
