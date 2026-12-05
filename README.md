@@ -88,3 +88,8 @@ The first release milestone is **MVP**; see [MVP scope and exit criteria](https:
 ## Licence
 
 The source code is released under the [MIT licence](LICENSE). Quran content, translations, tafsir and audio are **not** covered by it; each resource has its own source and rights status, tracked in [docs/CONTENT_RIGHTS_REGISTER.md](docs/CONTENT_RIGHTS_REGISTER.md).
+
+
+## Supabase architecture and Free Tier
+
+Supabase is used for authentication and minimal private account data—not as the Quran content CDN. Public Quran reading and content delivery remain independent of Supabase; IndexedDB supports local-first/offline behavior. See the [Supabase Free Tier architecture](docs/architecture/supabase-free-tier.md), [ADR-012](docs/decisions/ADR-012-supabase-free-tier-platform-boundary.md) and [master architecture issue #103](https://github.com/innovatebits/qiraathub-website/issues/103). The Free plan can pause inactive projects and does not include automatic daily backups; production use requires an owner-approved risk decision and a tested independent backup/restore process.
