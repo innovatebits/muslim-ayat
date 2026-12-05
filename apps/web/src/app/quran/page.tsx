@@ -21,7 +21,7 @@ export default function QuranPage() {
           The Quran
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
-          Browse the Quran in its original Arabic script{featureFlags.translations ? ", with translation" : ""}{featureFlags.transliteration ? " and transliteration" : ""}. Source and rights information is shown with each edition.
+          Browse the Quran in its original Arabic script{featureFlags.translations ? ", with translation" : ""}{featureFlags.transliteration ? " and transliteration" : ""}. Edition details and source catalogue links are available below.
         </p>
         {featureFlags.search ? (
           <form action="/search" className="reader-search" method="get" role="search">

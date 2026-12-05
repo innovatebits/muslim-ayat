@@ -7,6 +7,7 @@ import {
   QuranTafsirExportSchema,
   QuranTafsirMetadataSchema,
   QuranStudyAyahSchema,
+  QuranStudyAyahPublicSchema,
   QuranWordByWordExportSchema,
   QuranWordByWordMetadataSchema,
   QuranWordByWordValidationSchema,
@@ -55,6 +56,29 @@ export function getStudyAyah(surahNumber: number, ayahNumber: number): QuranStud
     sources: {
       tafsir: tafsirMetadata.source,
       wordByWord: wordByWordMetadata.source,
+    },
+  });
+}
+
+/**
+ * Build the learner-facing response without exposing internal source-rights workflow metadata.
+ */
+export function getPublicStudyAyah(
+  surahNumber: number,
+  ayahNumber: number,
+) {
+  const studyAyah = getStudyAyah(surahNumber, ayahNumber);
+  if (!studyAyah) return undefined;
+
+  return QuranStudyAyahPublicSchema.parse({
+    surahNumber: studyAyah.surahNumber,
+    ayahNumber: studyAyah.ayahNumber,
+    tafsir: studyAyah.tafsir,
+    words: studyAyah.words,
+    missingGlossNumbers: studyAyah.missingGlossNumbers,
+    sources: {
+      tafsir: { url: studyAyah.sources.tafsir.url },
+      wordByWord: { url: studyAyah.sources.wordByWord.url },
     },
   });
 }

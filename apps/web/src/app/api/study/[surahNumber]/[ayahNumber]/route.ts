@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getStudyAyah } from "@qiraathub/quran-data/study";
+import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import { featureFlags } from "@/lib/features";
 
 export async function GET(
@@ -12,7 +12,7 @@ export async function GET(
     return new NextResponse(null, { status: 404 });
   }
 
-  const studyAyah = getStudyAyah(Number(surahValue), Number(ayahValue));
+  const studyAyah = getPublicStudyAyah(Number(surahValue), Number(ayahValue));
   if (!studyAyah) return new NextResponse(null, { status: 404 });
 
   return NextResponse.json(studyAyah, {

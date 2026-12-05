@@ -7,7 +7,6 @@ import {
   QURAN_AUDIO_RECITERS,
   QURAN_AUDIO_SOURCE,
 } from "@qiraathub/quran-data/audio";
-import { RightsReviewDetails } from "@/components/quran/RightsReviewDetails";
 
 type AyahAudioPlayerProps = {
   surahNumber: number;
@@ -152,7 +151,7 @@ export function AyahAudioPlayer({
           ? "Audio streaming needs an internet connection and is not available offline."
           : unavailable
             ? "This stream is unavailable right now. Try another reciter or continue reading."
-            : `${reciter.englishName} is streamed from AlQuran Cloud. Provider terms and recording permissions are shown below.`}
+            : `${reciter.englishName} recitation is streamed from AlQuran Cloud.`}
       </p>
       <a
         className="mt-2 inline-block text-xs font-medium text-[var(--green)] underline underline-offset-2"
@@ -162,14 +161,6 @@ export function AyahAudioPlayer({
       >
         AlQuran Cloud source details
       </a>
-      <RightsReviewDetails
-        label="AlQuran Cloud provider terms"
-        rightsReview={QURAN_AUDIO_SOURCE.providerTermsRightsReview}
-      />
-      <RightsReviewDetails
-        label={`${reciter.englishName} recording and performance rights`}
-        rightsReview={reciter.recordingPerformanceRights}
-      />
     </section>
   );
 }

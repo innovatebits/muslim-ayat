@@ -47,4 +47,22 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md) | Accepted — validation strategy | Adopt strict canonical comparison against an independently pinned authoritative reference; validate Arabic text, structure, metadata and all selected companion resources in deterministic, read-only required CI checks. Exact reference identity and qualified review remain prerequisites. |
-\n\n## 2026-12-05 — ADR-016\n\n| ADR | Status | Decision summary |\n|---|---|---|\n| [ADR-016](ADR-016-independent-language-preferences.md) | Accepted — product preference contract; implementation pending | Keep interface locale, translation edition, transliteration edition/visibility and learning language independent; persist explicit preferences in Profile and guest storage with deterministic precedence and no country-to-language assumption. |\n
+
+## 2026-12-05 — ADR-016
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-016](ADR-016-independent-language-preferences.md) | Accepted — product preference contract; implementation pending | Keep interface locale, translation edition, transliteration edition/visibility and learning language independent; persist explicit preferences in Profile and guest storage with deterministic precedence and no country-to-language assumption. |
+
+## 2026-12-05 — ADR-017
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) | Accepted — owner source acceptance; legal/content verification remains separate | Product owner accepts all sources in the provenance audit for MVP project use, including QUL resources and non-QUL Juz boundaries; third-party rights, scholarly correctness and release readiness remain separate gates. |
+
+
+## 2026-12-05 — ADR-018
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-018](ADR-018-user-facing-provenance-and-attribution-presentation.md) | Accepted — presentation policy; implementation pending | Keep internal unknown/unreviewed rights statuses out of ordinary learner UI; provide purposeful attribution and required notices; unresolved rights remain a release gate for affected uses. |
