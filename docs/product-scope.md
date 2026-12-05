@@ -77,9 +77,13 @@ The following must work for signed-out visitors:
 - Access published public learning lessons and practice content without mandatory sign-in once those resources are approved for publication.
 - Use the reader on mobile and desktop, with progressive offline support only for resources whose rights permit caching.
 
-## Account-backed personalization
+## Account-backed personalization and authentication
 
-Require sign-in only for features that are saved to a user's account or synchronized across devices:
+Require sign-in only for features that are saved to a user's account or synchronized across devices. Authentication remains optional and must never gate the public Quran reader or approved guest learning.
+
+If account authentication is enabled for a launch release, the selected methods are email/password, email OTP and magic link, as recorded in [ADR-014](decisions/ADR-014-account-enabled-launch-authentication-methods.md). Google, Microsoft and Facebook OAuth are not selected by default and require separate owner approval, provider configuration and release-readiness evidence. Each method is independently gated under #10/#93/#94.
+
+
 
 - Bookmarks and saved ayahs.
 - Personal notes.
