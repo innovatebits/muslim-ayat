@@ -23,7 +23,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
 | ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |
 | ADR-015 | Accepted — validation strategy | [Strict canonical Quran corpus validation](ADR-015-strict-canonical-quran-corpus-validation.md) |
-| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |
+| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |\n| ADR-017 | Accepted — owner source acceptance; rights review separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |\n| ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
 | ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |
 
 ## Original decision register (historical summaries)
@@ -155,3 +155,18 @@ The following decisions now have individual, version-controlled ADR files. This 
 - Specification: [Quran corpus validation standard](../QURAN_CORPUS_VALIDATION.md)
 - Tracking: #13, #9 and #94.
 \n\n## ADR-016: Independent language preferences and Profile persistence\n\n- Status: Accepted — product preference contract; implementation and schema verification remain pending.\n- Date: 2026-12-05\n- Decision: Interface locale, exact Quran translation resource, exact transliteration resource/visibility, and learning language are independent preferences. Authenticated Profile values persist across devices and override locale suggestions; guest preferences persist locally and merge only into unset Profile fields. Country is never a language preference.\n- Record: [ADR-016](ADR-016-independent-language-preferences.md)\n
+
+
+## ADR-017: Product-owner acceptance of audited MVP content sources
+
+- Status: Accepted — owner source acceptance; legal/content verification remains separate.
+- Date: 2026-12-05
+- Decision: Proceed with all resources in the provenance audit for MVP engineering, including QUL resources and non-QUL Juz boundaries. This is not third-party rights clearance, scholarly approval or release readiness.
+- Record: [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md)
+
+## ADR-018: User-facing provenance, attribution and rights-status presentation
+
+- Status: Accepted — presentation policy; UI implementation and verification pending.
+- Date: 2026-12-05
+- Decision: Keep internal unknown/unreviewed rights states out of ordinary learner UI. Present purposeful, accurate attribution and all legally required notices; unresolved intended-use permissions remain a release blocker for the affected resource/use.
+- Record: [ADR-018](ADR-018-user-facing-provenance-and-attribution-presentation.md)
