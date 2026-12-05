@@ -171,3 +171,12 @@ Optional capability flags are documented in `.env.example`. OAuth client credent
 - Administrative remote feature-flag management with auditability.
 - Additional web/native clients reusing the content and shared-schema packages.
 - Account linking only after a secure identity-verification design.
+
+
+## Supabase Free Tier architecture and operations
+
+The intended platform boundary is documented in [Supabase Free Tier architecture](architecture/supabase-free-tier.md), governed by [ADR-012](decisions/ADR-012-supabase-free-tier-platform-boundary.md) and GitHub issue [#103](https://github.com/innovatebits/qiraathub-website/issues/103).
+
+Supabase is limited to Auth and minimal private account-owned data unless a separately reviewed decision approves another product. Quran text, translations, public study content, public search indexes and audio binaries remain outside Supabase and are delivered through versioned content packages and approved static/CDN paths. IndexedDB remains the local-first/offline layer; authenticated synchronization sends bounded deltas only.
+
+The current migrations define `profiles`, `bookmarks`, `reading_progress`, `user_notes` and `contact_reports`. The live project plan, region, usage, quotas, provider configuration, backup state and restore readiness are not verified by repository source alone. Supabase Storage, Realtime and Edge Functions are not part of the default design. The Free-tier limitations (including possible inactivity pausing and no automatic daily backups) require explicit owner acceptance before public production launch. Do not assume an uptime SLA or authorize paid upgrades from this document.
