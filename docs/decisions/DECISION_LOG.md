@@ -29,6 +29,8 @@ For ADRs whose original decision date was not captured in the repository, the da
 | [ADR-012](ADR-012-supabase-free-tier-platform-boundary.md) | Accepted | Supabase Free is the initial identity/private-data target; its pause/manual-backup/no-SLA limits are accepted with mandatory mitigations. |
 | [ADR-013](ADR-013-supabase-cli-local-development.md) | Accepted | Supabase CLI manages local Supabase containers; Bun runs the web app on the host; no duplicate Compose-managed Supabase stack. |
 
+| [ADR-014](ADR-014-account-enabled-launch-authentication-methods.md) | Accepted | Account-enabled launch methods are email/password, email OTP and magic link; social OAuth providers require separate approval and are not selected by default. |
+
 ## Pending decisions and review
 
 - ADR-003: reconcile the proposed adapter evaluation with the current OpenNext implementation and obtain explicit owner/technical acceptance.
