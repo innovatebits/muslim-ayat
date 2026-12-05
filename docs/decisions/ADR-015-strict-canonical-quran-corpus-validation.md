@@ -76,3 +76,6 @@ Publisher documentation identifies Version 1.1 as released 2021-02-12. Tanzil pe
 - Complete the separate rights/use review in #9; publisher terms are evidence to review, not a legal clearance decision.
 
 Until all approvals and the immutable manifest are recorded, Tanzil Uthmani 1.1 remains a **candidate under review**. Canonical-equivalence verification remains unverified. The candidate must not be used to silently rewrite or normalize current Quran data.
+
+
+The review-only candidate acquisition record is maintained in [the Tanzil Uthmani 1.1 candidate manifest](../references/tanzil-uthmani-1.1-candidate-manifest.md). It records the publisher's selectable download controls and leaves exact artifact identity, byte checksum, qualified scope approval and rights review explicitly pending. The manifest is not an approved canonical reference.
