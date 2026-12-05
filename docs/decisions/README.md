@@ -106,3 +106,13 @@
 - Record: [ADR-012](ADR-012-supabase-free-tier-platform-boundary.md)
 - Architecture: [Supabase Free Tier architecture](../architecture/supabase-free-tier.md)
 - Tracking: #103 (master), #64, #65, #73, #93 and #94.
+
+
+## ADR-013: Supabase CLI-managed local development containers
+
+- Status: Accepted
+- Date: 2026-12-05
+- Decision: Use Docker Desktop (or a Docker API-compatible runtime) with the project-scoped Supabase CLI to manage local Supabase containers. Run the Next.js app on the host with Bun during normal development. Do not maintain a parallel Compose definition for Supabase services; defer a custom web Dockerfile/Compose service until a concrete need is demonstrated.
+- Rationale: Reuse the committed Supabase configuration, migrations and pgTAP suites; reduce duplicated service configuration; preserve fast hot reload and host-reachable local API URLs; keep local development independent of hosted projects.
+- Consequences: Developers need Docker running to start local Supabase, but can run the public Quran reader without Supabase. Local credentials come only from CLI status output and stay in `apps/web/.env.local`. Local reset/test scripts explicitly target the local stack. CLI upgrades require a deliberate version and lockfile update.
+- Related: #104, #65, #64, #103.
