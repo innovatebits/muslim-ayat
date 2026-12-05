@@ -55,3 +55,24 @@ Independent comparison detects both structural defects and divergence from an ap
 ## Implementation status
 
 This ADR records the approved direction only. It does not assert that the validator, CI workflow, branch protection or reference manifest has been implemented or verified. Track implementation and evidence in #13 and release readiness in #94.
+
+
+## Proposed reference candidate — owner authorized for review (2026-12-05)
+
+The product owner approved taking **Tanzil Quran Text (Uthmani, Version 1.1)** forward as the proposed independent reference candidate for technical and qualified scholarly review. This is permission to evaluate the candidate, **not final approval that it is the authoritative reference for QiraatHub**.
+
+Primary publisher sources:
+- Download and terms: https://tanzil.net/pub/download/index.php
+- Version 1.1 change log: https://tanzil.net/docs/text_updates
+- Download documentation: https://tanzil.net/docs/download
+
+Publisher documentation identifies Version 1.1 as released 2021-02-12. Tanzil permits verbatim copying/distribution and use in websites/apps with clear source attribution and a link to tanzil.net; it prohibits changing the text and requires the copyright notice to be retained in copies/substantial derived files. The exact downloaded file, selected Uthmani output options, byte-level SHA-256, notice retention and intended validation use must be captured before implementation. The publisher's change log documents edition-specific character/mark changes; therefore comparison must not strip diacritics, pause marks or normalize Unicode to force equivalence.
+
+### Approval still required
+- Confirm the precise Tanzil Uthmani output variant/options and exact downloaded artifact, not merely the product name/version.
+- Confirm the reference's script and riwayah/transmission scope against QiraatHub's intended canonical reading scope; do not infer a Hafs designation solely from the word “Uthmani”.
+- Obtain qualified Quran-text reviewer approval for suitability as a comparison baseline and for any explicitly documented representation rules.
+- Record retrieval date, source URL, SHA-256, retained publisher notice and attribution/link requirements in a versioned reference manifest.
+- Complete the separate rights/use review in #9; publisher terms are evidence to review, not a legal clearance decision.
+
+Until all approvals and the immutable manifest are recorded, Tanzil Uthmani 1.1 remains a **candidate under review**. Canonical-equivalence verification remains unverified. The candidate must not be used to silently rewrite or normalize current Quran data.
