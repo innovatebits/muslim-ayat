@@ -339,3 +339,28 @@ The master issue #64 is the top-level index. The following corrections are delib
 | #72 | Specialist Qira'at | Future exploration only |
 
 Do not place prayer times or calendar into an existing phase merely because they are Islamic utilities. Keep their independent post-MVP decisions visible until the product owner explicitly approves a phase and release boundary.
+
+
+## Repository-wide alignment and current follow-ups (2026-12-05)
+
+The following cross-cutting work was added after the initial phase inventory. GitHub issue #64 remains the master traceability index; #111 coordinates the repository-wide consistency audit.
+
+- #103 — Supabase Free Tier master architecture and operating model (Phase 0 / #65).
+- #104 — Docker-based local development with Supabase CLI (Phase 0 / #65).
+- #105 — Cloudflare Free Tier architecture and operational verification (Phase 0 / #65).
+- #106 — GA4 privacy/consent review; optional, not an MVP dependency.
+- #107 — AdSense assessment; Phase 6/post-MVP only and excluded from MVP.
+- #108 — Just-in-time browser permissions and privacy controls (Phase 0 cross-cutting; #74 release gate).
+- #109 — Branded error pages and graceful recovery (public-site shell #40; quality #35/#39).
+- #110 — Guest-first homepage redesign and learning discovery presentation (#40; coordinate #18/#19; no implied MVP scope expansion).
+- #111 — Repository-wide code, issue, documentation, ADR and decision-log reconciliation.
+- #112 — Safe defaults for optional feature flags and rights-gated capabilities (#20/#73/#94).
+
+### Current source-audit caveats
+
+- The homepage still needs the learning-path, visitor-state and resource-discovery work tracked by #110; its current quick-recitation panel needs to honor audio availability/flag state.
+- The current feature registry defaults several optional content, personalization and authentication flags to true. #112 owns the full default/rights/provider audit; do not equate a default flag with release readiness.
+- Owner-selected account-enabled launch methods are email/password, email OTP and magic link. Social OAuth providers require separate approval/configuration and are not implicitly part of MVP.
+- Browser permission and custom error requirements are tracked by #108/#109; issue creation is not proof of implementation.
+- The individual ADR files and status index are maintained under docs/decisions/. ADR-003, ADR-005 and ADR-006 remain Proposed pending their respective review/owner decisions.
+- No open issue was found assigned to a GitHub MVP milestone during the 2026-12-05 audit. Verify the existing milestone resource/ID and explicitly approve the selected ticket set before assigning; do not infer milestone associations from phase labels.
