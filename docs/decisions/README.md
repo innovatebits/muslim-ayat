@@ -141,3 +141,13 @@ The following decisions now have individual, version-controlled ADR files. This 
 - Rationale: Reuse the committed Supabase configuration, migrations and pgTAP suites; reduce duplicated service configuration; preserve fast hot reload and host-reachable local API URLs; keep local development independent of hosted projects.
 - Consequences: Developers need Docker running to start local Supabase, but can run the public Quran reader without Supabase. Local credentials come only from CLI status output and stay in `apps/web/.env.local`. Local reset/test scripts explicitly target the local stack. CLI upgrades require a deliberate version and lockfile update.
 - Related: #104, #65, #64, #103.
+
+
+## ADR-015: Strict canonical Quran corpus validation
+
+- Status: Accepted — validation strategy; exact reference identity remains a prerequisite.
+- Date: 2026-12-05
+- Decision: Validate canonical Arabic Quran text and all selected companion resources against independently pinned reference manifests; make deterministic, read-only validation a required CI and release gate. Rights and scholarly review remain separate.
+- Record: [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md)
+- Specification: [Quran corpus validation standard](../QURAN_CORPUS_VALIDATION.md)
+- Tracking: #13, #9 and #94.
