@@ -62,7 +62,7 @@ Stop the local Supabase stack when finished:
 bun run supabase:stop
 ```
 
-The Supabase CLI manages its own Docker containers. Do not add a second Compose-managed copy of Postgres/Auth/Studio. The web app runs on the host with Bun for fast hot reload. The CLI version is temporarily pinned in the root scripts; moving it into root devDependencies and regenerating `bun.lock` is tracked in [#104](https://github.com/innovatebits/qiraathub-website/issues/104).
+The Supabase CLI manages its own Docker containers. Do not add a second Compose-managed copy of Postgres/Auth/Studio. The web app runs on the host with Bun for fast hot reload. The local CLI npm wrapper is temporarily pinned in the root scripts; CI currently installs a separately versioned CLI through its setup action. Verify local/CI binary parity and move to a reproducible root devDependency/lockfile as tracked in [#104](https://github.com/innovatebits/qiraathub-website/issues/104).
 
 See [Docker and Supabase local development](docs/development/docker-local-development.md) for Windows/WSL2 setup, local email testing, database tests, troubleshooting and production-isolation safeguards.
 
