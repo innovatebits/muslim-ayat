@@ -1,5 +1,8 @@
 # Open-Source Reuse and Architecture Audit
 
+> **Historical research artifact:** This audit records the repository and reference-project state as of 2026-11-25. It is not the current product scope or implementation-status source. Verify current main through #73 and use docs/PRODUCT_ROADMAP.md, docs/product-scope.md and ADRs for current direction. Do not treat this report's historical capability statements as evidence of current release readiness or content rights.
+
+
 - **Audit date:** 2026-11-25
 - **Qiraat Hub:** branch `main`, commit `7c2c61e` (worktree was clean before this document was added)
 - **Ummah Library:** [`2e0250d136553d0363fc00b6ef247c3cfa7e2f1a`](https://github.com/UmmahLibrary/ummah-library/tree/2e0250d136553d0363fc00b6ef247c3cfa7e2f1a)
