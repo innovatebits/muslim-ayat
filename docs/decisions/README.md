@@ -1,5 +1,7 @@
 # Architecture Decision Records
 
+**Chronological decision log:** [DECISION_LOG.md](DECISION_LOG.md). This index links individual ADRs and preserves historical decision summaries and status.
+
 ## Individual ADR records
 
 The following decisions now have individual, version-controlled ADR files. This index preserves the original register and summarizes current status.
