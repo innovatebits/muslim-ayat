@@ -1,41 +1,41 @@
 import { getContentSources } from "@qiraathub/quran-data/reader";
-import { RightsReviewDetails } from "./RightsReviewDetails";
+
+const learnerVisibleSourceIds = new Set([
+  "quran-uthmani",
+  "saheeh-international",
+  "english-transliteration-tajweed",
+]);
 
 export function ContentSources() {
-  const sources = getContentSources();
+  const sources = getContentSources().filter((source) => learnerVisibleSourceIds.has(source.id));
 
   return (
     <details className="source-collection rounded-xl border p-5 text-sm">
       <summary className="cursor-pointer font-semibold text-[var(--green)]">
-        Sources and rights information
+        Content editions and sources
       </summary>
-      <ul className="mt-4 space-y-5 text-[var(--muted)]">
+      <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+        These are the editions currently used in the Quran reader. Select a source to view its
+        catalogue record.
+      </p>
+      <ul className="mt-4 space-y-4 text-[var(--muted)]">
         {sources.map((item) => (
           <li key={item.id}>
             <p>
-              <span className="font-medium text-[var(--ink)]">{item.name}</span> — {item.source};{" "}
-              {item.edition}.
+              <span className="font-medium text-[var(--ink)]">{item.name}</span> — {item.edition}.
             </p>
-            {item.attributionNote ? (
-              <p className="mt-1">Source attribution note: {item.attributionNote}</p>
-            ) : null}
-            {item.license ? <p className="mt-1">Licence: {item.license}.</p> : null}
-            <RightsReviewDetails label={item.name} rightsReview={item.rightsReview} />
+            <p className="mt-1 text-xs">{item.source}</p>
             <a
               className="mt-2 inline-block font-medium text-[var(--green)] underline underline-offset-2"
               href={item.url}
               rel="noreferrer"
               target="_blank"
             >
-              View source record
+              View source catalogue
             </a>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs leading-5 text-[var(--muted)]">
-        This disclosure is not a legal determination. Unknown permissions are not a grant of
-        redistribution permission.
-      </p>
     </details>
   );
 }
