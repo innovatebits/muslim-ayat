@@ -48,6 +48,7 @@ This decision does **not** authorize hiding, omitting or weakening any legally r
 - Policy decision recorded and accepted.
 - Initial learner UI implementation is present on branch `docs/qul-resource-provenance-audit`: the Quran index source disclosure now lists only the three reader editions; the audio player and study panels no longer render raw rights-review details or unverified attribution notes.
 - A server-rendered component test covers the allowlisted source set, source links and absence of internal rights-status terminology.
+- The study API now has a strict public response schema that exposes only the source URLs needed by the learner UI; internal rights-review/provenance fields remain in the internal data model. A package test asserts that the serialized public payload contains no rights-review, licence or unresolved-status metadata.
 - The former `RightsReviewDetails` learner-facing component and its tests were removed to prevent accidental reuse.
 - Latest CI run for PR #115 is pending; do not treat this implementation as validated or merged until it completes.
 - Remaining: inspect public route/API/page metadata for leakage, verify attribution obligations and required notice placement, perform desktop/mobile and Arabic/RTL accessibility review, and complete resource/use-specific rights clearance under #9.
