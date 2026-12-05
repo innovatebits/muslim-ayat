@@ -79,3 +79,12 @@ Rejected. It couples local iteration and test data to a hosted project, increase
 ## Verification required
 
 Implementation and verification evidence is tracked by #104. Acceptance requires a clean-clone setup, local service startup, migration reset, pgTAP execution, app smoke tests, local auth-email inspection and a guest-reader check with Supabase stopped. This ADR records the architecture decision; it does not claim those tests have already passed.
+
+
+## Supabase CLI version policy (2026-12-05)
+
+The project pins Supabase CLI **3.4.0** as the common local-development and CI target. The root scripts already invoke this exact version; issue #104 owns adding it as a project-scoped root development dependency, updating the Bun lockfile, and aligning `supabase/setup-cli@v3` in CI. Do not let local and CI versions drift.
+
+The repository retains `supabase/config.toml`. Supabase CLI 3.4.0 continues to support TOML, so converting the configuration format is not part of this decision. Before accepting the alignment, test the v3 major-version changes against the existing commands/config: local-vs-remote command targeting, confirmation requirements for hosted changes, environment/config precedence, pg-delta behavior for any schema diff commands, removed flags/config keys, and local SMTP config compatibility. The current config has no legacy `[inbucket]` section. CI must use only local services and must not receive hosted credentials.
+
+This version policy is a documented selection, not evidence that dependency/CI alignment or v3 migration tests have been implemented. See #104 for acceptance evidence.
