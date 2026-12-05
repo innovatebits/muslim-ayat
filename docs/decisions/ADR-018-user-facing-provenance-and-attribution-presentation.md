@@ -41,8 +41,14 @@ This decision does **not** authorize hiding, omitting or weakening any legally r
 - UI work must consume curated display metadata rather than rendering raw rights-review fields.
 - #9 continues to own evidence-based rights review and required notices; #13 owns corpus integrity/provenance validation; #74/#94 own release evidence and enablement.
 - The decision changes presentation policy only. It does not change any resource's licence, rights-review state, legal status, canonical status or release eligibility.
-- No application code, resource metadata or runtime exposure is changed by this ADR.
+- The decision itself does not change resource licences, rights-review metadata or release eligibility. Application changes implementing the presentation policy are tracked in PR #115.
 
 ## Implementation status
 
-Policy decision recorded. UI/data-contract implementation, attribution audit and end-to-end verification remain outstanding and must be tracked against the related issues. No code or rights metadata was changed by this ADR.
+- Policy decision recorded and accepted.
+- Initial learner UI implementation is present on branch `docs/qul-resource-provenance-audit`: the Quran index source disclosure now lists only the three reader editions and omits raw internal rights-review fields and unverified attribution notes.
+- A server-rendered component test covers the allowlisted source set, source links and absence of internal rights-status terminology.
+- The former `RightsReviewDetails` learner-facing component and its tests were removed to prevent accidental reuse.
+- Latest CI run for PR #115 is pending; do not treat this implementation as validated or merged until it completes.
+- Remaining: inspect public route/API/page metadata for leakage, verify attribution obligations and required notice placement, perform desktop/mobile and Arabic/RTL accessibility review, and complete resource/use-specific rights clearance under #9.
+- No rights metadata was changed and no resource was legally cleared by these UI changes.
