@@ -1,15 +1,15 @@
 # ADR-003: Keep the Cloudflare Next.js adapter decision explicit
 
-- Status: Proposed — requires technical compatibility review and owner acceptance
+- Status: Accepted — owner-approved MVP adapter direction; compatibility verification remains a release gate
 - Related: #64, #65, #73, #74, #105
 
 ## Context
 
 QiraatHub uses Next.js App Router and targets Cloudflare Workers. Platform-specific APIs should not leak into shared domain/data packages. The original decision index proposed a compatibility evaluation between OpenNext and vinext before committing to a long-term adapter.
 
-## Proposal
+## Decision (owner-approved 2026-12-05)
 
-Keep the application close to standard Next.js APIs and isolate Cloudflare-specific behavior behind the deployment adapter. Compare OpenNext and vinext against the actual QiraatHub feature set, including App Router behavior, server actions, Supabase SSR/cookies, middleware/proxy behavior, caching, image handling, PWA/service worker, build reproducibility, local development and deployment constraints.
+Keep **OpenNext for the MVP**. Defer migration to vinext unless a representative QiraatHub compatibility spike demonstrates a clear, material advantage without unacceptable compatibility, stability, operational or migration risk. Keep application/domain code close to standard Next.js APIs and isolate Cloudflare-specific behavior behind the deployment adapter. Do not migrate solely because Cloudflare recommends vinext for new projects.
 
 ## Current implementation observation
 
@@ -36,9 +36,9 @@ The current main branch already declares OpenNext for Cloudflare in the web pack
 
 Do not scatter adapter-specific imports into domain packages. Do not migrate frameworks/adapters merely because a newer option exists. Do not claim production compatibility based on package manifests alone.
 
-## Status rule
+## Status and verification rule
 
-Keep this ADR Proposed until the compatibility review is complete and the product owner accepts the resulting decision. If OpenNext is accepted, record the evidence and consequences in a new accepted/superseding record or update this proposal through the repository's ADR process.
+The owner has accepted OpenNext as the MVP adapter direction. This acceptance records the product/architecture choice; it does **not** certify that the current build, preview, authentication, caching, PWA, security headers, quotas or production deployment have passed. Issue #105 owns the compatibility spike and live Cloudflare verification. Those tests remain mandatory release evidence. Reopen/supersede this ADR only if the spike demonstrates a clear vinext advantage or OpenNext proves unsuitable.
 
 
 ## Current-main implementation and Cloudflare guidance review (2026-12-05)
@@ -49,7 +49,7 @@ Cloudflare's current guidance recommends vinext for new Next.js-on-Workers appli
 
 **Provisional recommendation:** retain OpenNext for the MVP unless a representative QiraatHub compatibility spike demonstrates that vinext is materially better without unacceptable compatibility, stability, operational or migration risk. Do not migrate solely because Cloudflare's recommendation for new projects has changed.
 
-Before accepting this ADR, issue #105 must record reproducible tests for clean build/preview, App Router, RSC/streaming, Server Actions, route handlers, Supabase SSR cookies/auth callbacks, public/private cache isolation, PWA/service worker, security headers, error boundaries, Worker bindings/secrets, quotas, rollback and a comparative vinext check. Record exact versions, commands, outcomes and limitations. This ADR remains **Proposed** pending technical evidence and explicit owner acceptance.
+Issue #105 must still record reproducible tests for clean build/preview, App Router, RSC/streaming, Server Actions, route handlers, Supabase SSR cookies/auth callbacks, public/private cache isolation, PWA/service worker, security headers, error boundaries, Worker bindings/secrets, quotas, rollback and a comparative vinext check. Record exact versions, commands, outcomes and limitations before production go-live. The owner-approved OpenNext MVP choice does not waive these verification gates.
 
 Official references reviewed 2026-12-05:
 - https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/
