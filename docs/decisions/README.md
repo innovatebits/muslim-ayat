@@ -95,3 +95,13 @@
 - Date: 2026-12-05
 - Decision: Keep public product identity and canonical domain in one typed configuration source consumed by application UI and generated metadata. Keep legal entity identity separate. Technical package/repository identifiers are not brand strings and are not automatically renamed.
 - Record: [ADR-011](ADR-011-central-product-identity-and-renameability.md)
+
+
+## ADR-012: Supabase Free Tier platform boundary and operating model
+
+- Status: Proposed
+- Date: 2026-12-05
+- Decision: Use Supabase Free as the initial target for identity and minimal private account-data synchronization, subject to explicit owner acceptance of project-pausing, backup and availability limitations. Keep Quran content and guest reading outside Supabase runtime dependencies. Use IndexedDB for local-first state and bounded authenticated sync. Do not enable Storage, Realtime, Edge Functions or direct Postgres connectivity by default.
+- Record: [ADR-012](ADR-012-supabase-free-tier-platform-boundary.md)
+- Architecture: [Supabase Free Tier architecture](../architecture/supabase-free-tier.md)
+- Tracking: #103 (master), #64, #65, #73, #93 and #94.
