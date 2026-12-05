@@ -191,3 +191,15 @@ The Next.js app runs on the host through Bun during normal development. This kee
 Root scripts expose the local lifecycle: `supabase:start`, `supabase:stop`, `supabase:status`, `db:reset` (explicitly local) and `db:test`. The CLI version is currently pinned in these scripts while the repository lockfile is prepared for a project-scoped CLI dependency. Follow [Docker and Supabase local development](development/docker-local-development.md) and issue [#104](https://github.com/innovatebits/qiraathub-website/issues/104).
 
 Never link a local workflow to a hosted project by default. Do not use remote database commands from local scripts. Local environment values belong in `apps/web/.env.local`, populated from the local CLI status output; hosted credentials and service-role keys must never be copied there or committed. The public Quran reader and versioned Quran content must continue to work without local Supabase running.
+
+
+## Current-main alignment notes (2026-12-05)
+
+- The current web package declares OpenNext for Cloudflare Workers and exposes build/preview/deploy scripts. ADR-003 remains Proposed pending a documented compatibility review and explicit acceptance; do not treat package presence as proof that the adapter decision is fully validated in production.
+- The central feature registry is implemented in apps/web/src/lib/features.ts. Its current default-true optional flags require a capability-by-capability review against rights and #94 readiness; #112 owns that work. Feature flags are availability controls, not authorization.
+- The current root layout mounts ReaderPreferencesProvider globally. It performs an asynchronous Supabase auth/profile check when Supabase is configured; guest reading is not gated on the result, but the request footprint and account-switch isolation are tracked under #17/#88/#103.
+- The homepage currently has no learning-path discovery or homepage section flags. #110 owns the redesign; do not infer planned sections are implemented.
+- Current App Router error files include error.tsx and not-found.tsx. A separate global-error.tsx was not found in the inspected tree. #109 owns a current-state audit and any required recovery UX; existing files should be preserved and regression-tested rather than duplicated.
+- Cloudflare Web Analytics is the current cookieless analytics integration, gated by a build-time flag and token; #106 is a separate GA4 evaluation and does not mean GA4 is configured.
+
+These are source observations only. Production deployment settings, live Cloudflare/Supabase dashboards, rights clearance, and end-to-end browser behavior require separate evidence under #73/#74/#94.
