@@ -208,3 +208,8 @@ These are source observations only. Production deployment settings, live Cloudfl
 ## Authentication method decision
 
 The selected account-enabled launch methods are recorded in [ADR-014](decisions/ADR-014-account-enabled-launch-authentication-methods.md): email/password, email OTP and magic link. Social OAuth providers are not selected by default. All methods remain optional and independently gated; public Quran reading must not depend on auth or email delivery. See #10/#93/#94/#102/#112.
+
+
+## Local Supabase CLI version consistency
+
+The local root scripts currently invoke the npm package wrapper `supabase@3.4.0`, while CI installs the CLI version `2.108.0`. Verify actual binary versions and ensure local and CI migrations/pgTAP behavior are reproducible; #104 owns this reconciliation. Do not assume the package version string and CLI binary version are interchangeable.
