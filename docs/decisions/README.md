@@ -21,7 +21,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-011 | Accepted | [Central product identity and renameability](ADR-011-central-product-identity-and-renameability.md) |
 | ADR-012 | Accepted | [Supabase Free Tier platform boundary](ADR-012-supabase-free-tier-platform-boundary.md) |
 | ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
-| ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |
+| ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |\n| ADR-015 | Accepted — validation strategy | [Strict canonical Quran corpus validation](ADR-015-strict-canonical-quran-corpus-validation.md) |\n| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |
 
 ## Original decision register (historical summaries)
 
@@ -151,3 +151,4 @@ The following decisions now have individual, version-controlled ADR files. This 
 - Record: [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md)
 - Specification: [Quran corpus validation standard](../QURAN_CORPUS_VALIDATION.md)
 - Tracking: #13, #9 and #94.
+\n\n## ADR-016: Independent language preferences and Profile persistence\n\n- Status: Accepted — product preference contract; implementation and schema verification remain pending.\n- Date: 2026-12-05\n- Decision: Interface locale, exact Quran translation resource, exact transliteration resource/visibility, and learning language are independent preferences. Authenticated Profile values persist across devices and override locale suggestions; guest preferences persist locally and merge only into unset Profile fields. Country is never a language preference.\n- Record: [ADR-016](ADR-016-independent-language-preferences.md)\n
