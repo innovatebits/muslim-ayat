@@ -44,7 +44,7 @@ For every release that includes Quran resources:
 5. Decide whether the candidate release is acceptable for its actual uses. Any unresolved permission or applicable restriction requires an explicit human decision; this report cannot determine that decision. Do not approve release use that lacks required permission or attribution.
 6. Record the human release decision, reviewers, date, and reviewed report/commit in the release PR or ticket. This is the signoff record, not a second independently maintained rights register; Quran-data metadata remains the source of truth for resource decisions.
 
-There is deliberately no CI rights-status or deployment blocker. A successful report command means only that the metadata is structurally valid and the inventory can be reported; it does not mean the resources are cleared or the release is ready. Public reading, search, study, and listening availability is not automatically changed by this report.
+There is currently no automated CI rights-status or deployment blocker. A successful report command means only that the metadata is structurally valid and the inventory can be reported; it does not mean the resources are cleared or the release is ready. This is a known enforcement gap, not permission to distribute unknown resources. Until automated release enforcement is implemented, #9/#94 require a human release decision that excludes any resource/use without recorded primary permission and required review. #112 must ensure broad feature flags cannot expose or cache rights-unknown resources by themselves. Public reading/search/study/listening availability in source code is not evidence of clearance.
 
 ## Current review status
 
