@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Decision date:** 2026-12-05
 - **Decision owner:** QiraatHub product owner
-- **Related:** #9, #13, #74, #94, #112; [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md); [QUL and companion-resource provenance audit](../content-governance/QUL_RESOURCE_PROVENANCE_AUDIT.md)
+- **Related:** #9, #13, #74, #94, #112, #116; [ADR-017](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md); [QUL and companion-resource provenance audit](../content-governance/QUL_RESOURCE_PROVENANCE_AUDIT.md)
 
 ## Context
 
@@ -68,4 +68,4 @@ The public attribution experience will use a **single, dedicated Sources & Attri
 - A central page does not replace notices that a resource's terms require adjacent to the resource, in a download, in an offline bundle, or in another distribution channel. Place those notices where the applicable condition requires them.
 - The page is a presentation/discovery surface, not a rights approval mechanism. Resource eligibility remains enforced by #9 and release gates #74/#94.
 
-Implementation is pending. Acceptance requires a complete runtime/build resource inventory, accurate per-resource entries, verified required notice placement, responsive and Arabic/RTL accessibility review, and tests that prevent internal rights metadata from leaking into public content.
+Implementation is tracked in [#116 — Build a dedicated Sources & Attributions page](https://github.com/innovatebits/qiraathub-website/issues/116). Implementation is pending. Acceptance requires a complete runtime/build resource inventory, accurate per-resource entries, verified required notice placement, responsive and Arabic/RTL accessibility review, and tests that prevent internal rights metadata from leaking into public content.
