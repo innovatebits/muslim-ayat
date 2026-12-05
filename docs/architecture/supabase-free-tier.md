@@ -3,7 +3,7 @@
 - Status: Accepted architecture baseline; Free-tier pause/manual-backup/no-SLA risks accepted by the product owner on 2026-12-05. Operational readiness gates remain open.
 - Last reviewed: 2026-12-05
 - Governing issue: [#103 — Supabase Free Tier master architecture](https://github.com/innovatebits/qiraathub-website/issues/103)
-- Related decisions: [ADR-001](../decisions/README.md#adr-001-public-quran-access-accounts-only-for-personalization), [ADR-002](../decisions/README.md#adr-002-version-controlled-canonical-content-supabase-for-personal-data), [ADR-005](../decisions/README.md#adr-005-build-time-central-configuration-runtime-flag-source-deferred), [ADR-012](../decisions/ADR-012-supabase-free-tier-platform-boundary.md)
+- Related decisions: [ADR-001](../decisions/ADR-001-public-quran-access-and-account-boundaries.md), [ADR-002](../decisions/ADR-002-versioned-canonical-content-and-supabase-personal-data.md), [ADR-005](../decisions/ADR-005-build-time-central-configuration-and-feature-flags.md), [ADR-012](../decisions/ADR-012-supabase-free-tier-platform-boundary.md)
 
 > This document describes the intended platform boundary and an initial code audit. It does not prove the deployed Supabase project is configured identically, that production quotas are unused, or that backup/restore and recovery have been exercised. Verify dashboard configuration and operational evidence before launch.
 
