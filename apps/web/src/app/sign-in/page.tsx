@@ -33,7 +33,7 @@ const errorMessages: Record<string, string> = {
 };
 
 const fieldClass = "mt-1 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm";
-const buttonClass = "rounded-full bg-[var(--green)] px-5 py-2.5 text-sm font-medium text-white";
+const buttonClass = "button-primary";
 
 export default async function SignInPage({
   searchParams,
@@ -89,7 +89,7 @@ export default async function SignInPage({
                 {providers.map(({ id, name }) => (
                   <form action={signInWithProviderAction} key={id}>
                     <input name="provider" type="hidden" value={id} />
-                    <button className="w-full rounded-full border border-[var(--green)] px-5 py-2.5 text-sm font-medium text-[var(--green)] hover:bg-[#edf0e7]" type="submit">Continue with {name}</button>
+                    <button className="button-secondary w-full" type="submit">Continue with {name}</button>
                   </form>
                 ))}
               </div>
@@ -107,7 +107,7 @@ export default async function SignInPage({
               {passwordResetEnabled ? (
                 <form action={sendPasswordResetAction} className="mt-3 flex flex-wrap items-end gap-3">
                   <label className="min-w-0 flex-1 text-xs font-medium">Forgot password? Enter your email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                  <button className="rounded-full border border-[var(--green)] px-4 py-2.5 text-sm font-medium text-[var(--green)]" type="submit">Send reset link</button>
+                  <button className="button-secondary" type="submit">Send reset link</button>
                 </form>
               ) : null}
               <div className="my-5 border-t border-[var(--line)]" />

@@ -25,7 +25,7 @@ export function RightsReviewDetails({ label, rightsReview }: RightsReviewDetails
       : "Review pending";
 
   return (
-    <details className="mt-3 rounded-lg border border-[var(--line)] p-3 text-xs leading-5 text-[var(--muted)]">
+    <details className="rights-disclosure mt-3 rounded-lg border p-3 text-xs leading-5 text-[var(--muted)]">
       <summary className="cursor-pointer font-medium text-[var(--green)]">
         Rights review for {label}: {statusLabel}
       </summary>

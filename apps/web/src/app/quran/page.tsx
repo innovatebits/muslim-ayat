@@ -16,73 +16,63 @@ export default function QuranPage() {
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
 
-      <section className="py-12 sm:py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">
-          Read · Reflect · Return
-        </p>
-        <h1 className="mt-4 text-4xl font-medium tracking-tight text-[var(--green)] sm:text-6xl">
+      <section className="quran-index__intro">
+        <h1 className="text-[var(--green)]">
           The Quran
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
           Browse the Quran in its original Arabic script{featureFlags.translations ? ", with translation" : ""}{featureFlags.transliteration ? " and transliteration" : ""}. Source and rights information is shown with each edition.
         </p>
         {featureFlags.search ? (
-        <form action="/search" className="mt-7 flex max-w-xl gap-3" method="get" role="search">
-          <label className="sr-only" htmlFor="quran-search">
-            Search Arabic, translation, or transliteration
-          </label>
-          <input
-            className="min-w-0 flex-1 rounded-full border border-[var(--line)] bg-white px-5 py-3 text-sm outline-none focus:border-[#72907b]"
-            id="quran-search"
-            name="q"
-            placeholder="Search Arabic or English text"
-            type="search"
-          />
-          <button
-            className="rounded-full bg-[var(--green)] px-6 py-3 text-sm font-medium text-white hover:bg-[#1c5547]"
-            type="submit"
-          >
-            Search
-          </button>
-        </form>
+          <form action="/search" className="reader-search" method="get" role="search">
+            <label className="sr-only" htmlFor="quran-search">
+              Search Arabic, translation, or transliteration
+            </label>
+            <input
+              className="reader-search__input"
+              id="quran-search"
+              name="q"
+              placeholder="Search Arabic or English text"
+              type="search"
+            />
+            <button
+              className="button-primary reader-search__submit"
+              type="submit"
+            >
+              Search
+            </button>
+          </form>
         ) : null}
       </section>
 
-      <section aria-labelledby="surah-index-heading" className="border-t border-[var(--line)] py-10">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#72907b]">
-              114 surahs
-            </p>
-            <h2
-              className="mt-2 text-2xl font-semibold tracking-tight text-[var(--green)]"
-              id="surah-index-heading"
-            >
-              Choose a surah
-            </h2>
-          </div>
-          {featureFlags.readerPreferences ? <Link className="text-sm font-medium text-[var(--green)] hover:underline" href="/settings">Reading preferences</Link> : null}
+      <section aria-labelledby="surah-index-heading" className="surah-index">
+        <div className="surah-index__heading">
+          <h2 className="text-[var(--green)]" id="surah-index-heading">
+            Choose a surah
+          </h2>
+          <span className="surah-index__count">114 surahs</span>
+          {featureFlags.readerPreferences ? <Link className="button-secondary" href="/settings">Reading preferences</Link> : null}
         </div>
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="surah-grid">
           {surahs.map((surah) => (
             <li key={surah.number}>
               <Link
-                className="flex min-h-20 items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/80 p-4 transition hover:border-[#9aaf9f] hover:bg-white"
+                className="surah-link"
                 href={`/surah/${surah.number}`}
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#edf0e7] text-sm font-semibold text-[var(--green)]">
+                <span className="surah-link__number">
                   {surah.number}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-[var(--green)]">
+                  <span className="surah-link__name">
                     {surah.nameTransliteration}
                   </span>
-                  <span className="mt-1 block text-xs text-[var(--muted)]">
+                  <span className="surah-link__count">
                     {surah.ayahCount} ayahs
                   </span>
                 </span>
                 {surah.nameArabic ? (
-                  <span className="arabic text-lg text-[var(--green)]" dir="rtl" lang="ar">
+                  <span className="arabic surah-link__arabic" dir="rtl" lang="ar">
                     {surah.nameArabic}
                   </span>
                 ) : null}

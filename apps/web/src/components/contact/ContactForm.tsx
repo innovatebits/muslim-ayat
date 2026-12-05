@@ -96,7 +96,7 @@ export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: 
       ) : null}
 
       <button
-        className="rounded-full bg-[var(--green)] px-6 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+        className="button-primary disabled:opacity-60"
         disabled={pending}
         type="submit"
       >

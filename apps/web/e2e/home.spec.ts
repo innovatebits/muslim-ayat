@@ -5,11 +5,29 @@ test("home page presents the Qiraat Hub foundation", async ({ page }) => {
 
   await expect(page).toHaveTitle(/Qiraat Hub/);
   await expect(page.getByRole("heading", { name: "Welcome to your Quran experience" })).toBeVisible();
+  await expect(page.getByText("Read · Listen · Understand · Learn the Quran")).toBeVisible();
   await expect(page.getByText("No account required. Start reading immediately.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read the Quran" })).toHaveAttribute("href", "/quran");
   await expect(page.getByText("Want to personalize your experience?")).toBeVisible();
   await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   await expect(page.getByRole("link", { name: "Continue reading as guest" })).toHaveAttribute("href", "/quran");
+});
+
+test("home page offers a truthful first-ayah recitation starting point", async ({ page }) => {
+  await page.goto("/");
+  const unavailable = page.getByText("Recitation is not available right now.");
+
+  if (await unavailable.count()) {
+    await expect(unavailable).toBeVisible();
+    return;
+  }
+
+  const player = page.getByRole("region", { name: "Ayah recitation" });
+  await expect(player.getByRole("heading", { name: "Start with Al-Fātiĥah" })).toBeVisible();
+  const selectedAyah = player.getByRole("progressbar", { name: "Selected ayah position" });
+  await expect(selectedAyah).toHaveAttribute("value", "1");
+  await expect(selectedAyah).toHaveAttribute("max", "7");
+  expect(await player.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
 });
 
 test("PWA manifest exposes the required install icons", async ({ page }) => {
@@ -149,6 +167,9 @@ test("streams selected recitation with repeat, speed, and ayah navigation contro
   }
 
   await expect(player.getByLabel("Reciter")).toHaveValue("ar.alafasy");
+  const selectedAyahPosition = player.getByRole("progressbar", { name: "Selected ayah position" });
+  await expect(selectedAyahPosition).toHaveAttribute("value", "1");
+  await expect(selectedAyahPosition).toHaveAttribute("max", "286");
   const audio = player.locator("audio");
   await expect(audio).toHaveAttribute(
     "src",
@@ -162,6 +183,7 @@ test("streams selected recitation with repeat, speed, and ayah navigation contro
   await player.getByLabel("Playback speed").selectOption("1.5");
   await player.getByLabel("Repeat ayah").check();
   await player.getByRole("button", { name: "Next ayah" }).click();
+  await expect(selectedAyahPosition).toHaveAttribute("value", "2");
   await expect(audio).toHaveAttribute(
     "src",
     "https://cdn.islamic.network/quran/audio/128/ar.husary/9.mp3",

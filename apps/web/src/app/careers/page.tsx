@@ -21,8 +21,7 @@ export default function CareersPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Join us</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">Careers and volunteering</h1>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">Careers and volunteering</h1>
       <p className="mt-5 text-base leading-7 text-[var(--muted)]">
         Help us build a careful, trustworthy Quran experience. These are the opportunities open right now.
       </p>

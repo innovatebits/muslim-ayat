@@ -16,8 +16,7 @@ export default function FaqPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Help</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">Frequently asked questions</h1>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">Frequently asked questions</h1>
       <div className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
         {items.map((item) => {
           const link = getFaqLink(item);

@@ -175,25 +175,25 @@ export function PersonalAyahControls({
   }[status];
 
   return (
-    <section aria-label={`Personal actions for ayah ${ayahNumber}`} className="mt-5 rounded-xl border border-[var(--line)] bg-white/70 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+    <section aria-label={`Personal actions for ayah ${ayahNumber}`} className="personal-actions">
+      <p className="personal-actions__label">
         Personal actions · Ayah {ayahNumber}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {featureFlags.bookmarks ? (
-          <button className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)] disabled:opacity-50" disabled={status === "loading"} onClick={() => {
+          <button className="personal-actions__button disabled:opacity-50" disabled={status === "loading"} onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             void saveAndSync((activeOwnerId) => saveLocalBookmark(activeOwnerId, surahNumber, ayahNumber, Boolean(bookmark)));
           }} type="button">{bookmark ? "Remove bookmark" : "Save bookmark"}</button>
         ) : null}
         {featureFlags.readingProgress ? (
-          <button className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)] disabled:opacity-50" disabled={status === "loading"} onClick={() => {
+          <button className="personal-actions__button disabled:opacity-50" disabled={status === "loading"} onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             void saveAndSync((activeOwnerId) => saveLocalProgress(activeOwnerId, surahNumber, ayahNumber));
           }} type="button">Save reading position</button>
         ) : null}
         {featureFlags.notes ? (
-          <button aria-expanded={isAuthenticated && notesOpen} className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)]" onClick={() => {
+          <button aria-expanded={isAuthenticated && notesOpen} className="personal-actions__button" onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             setNotesOpen((open) => !open);
           }} type="button">Notes ({ayahNotes.length})</button>
@@ -201,7 +201,7 @@ export function PersonalAyahControls({
         {featureFlags.notes && isAuthenticated && notesOpen ? (
           <div className="mt-3 w-full min-w-64 space-y-3">
             {ayahNotes.map((note) => (
-              <div key={note.clientId} className="rounded-lg bg-[#f7f6ef] p-3">
+              <div key={note.clientId} className="rounded-lg bg-[var(--paper)] p-3">
                 <p className="whitespace-pre-wrap text-sm text-[var(--ink)]">{note.content}</p>
                 <button className="mt-2 text-xs font-medium text-[var(--muted)] hover:text-rose-700" onClick={() => void saveAndSync(() => deleteLocalNote(note))} type="button">Delete note</button>
               </div>
@@ -211,7 +211,7 @@ export function PersonalAyahControls({
                 Add a private note
                 <textarea className="mt-1 block w-full rounded-lg border border-[var(--line)] bg-white p-2 text-sm" id={`note-${surahNumber}-${ayahNumber}`} maxLength={10_000} onChange={(event) => setNoteDraft(event.currentTarget.value)} required rows={3} value={noteDraft} />
               </label>
-              <button className="rounded-full bg-[var(--green)] px-4 py-2 text-xs font-medium text-white disabled:opacity-50" disabled={status === "loading"} type="submit">Save note</button>
+              <button className="button-primary disabled:opacity-50" disabled={status === "loading"} type="submit">Save note</button>
             </form>
           </div>
         ) : null}
@@ -224,7 +224,7 @@ export function PersonalAyahControls({
       {showAccountPrompt ? (
         <aside
           aria-labelledby="personalization-prompt-heading"
-          className="mt-4 rounded-xl border border-[#dfe5da] bg-[#edf0e7] p-4"
+          className="personal-actions__prompt mt-4"
           role="status"
         >
           <h2 className="text-sm font-semibold text-[var(--green)]" id="personalization-prompt-heading">
@@ -234,11 +234,11 @@ export function PersonalAyahControls({
             Sign in to save your personal features across devices.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <Link className="rounded-full bg-[var(--green)] px-4 py-2 text-sm font-medium text-white" href="/sign-in">
+            <Link className="button-primary" href="/sign-in">
               Sign in
             </Link>
             <button
-              className="rounded-full border border-[var(--green)] px-4 py-2 text-sm font-medium text-[var(--green)]"
+              className="personal-actions__button"
               onClick={() => setShowAccountPrompt(false)}
               type="button"
             >

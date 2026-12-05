@@ -49,11 +49,11 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
   if (!featureFlags.tafsir && !featureFlags.wordByWord) return null;
 
   return (
-    <section className="mt-5 border-t border-[var(--line)] pt-4">
+    <section className="study-aid">
       <button
         aria-controls={panelId}
         aria-expanded={isOpen}
-        className="text-sm font-semibold text-[var(--green)] hover:underline"
+        className="study-aid__toggle"
         onClick={() => {
           if (!isOpen && !studyAyah) setStatus("loading");
           setIsOpen((open) => !open);
@@ -63,7 +63,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
         {featureFlags.tafsir && featureFlags.wordByWord ? "Tafsir and word-by-word study" : featureFlags.tafsir ? "Tafsir" : "Word-by-word study"} {isOpen ? "−" : "+"}
       </button>
       {isOpen ? (
-        <div className="mt-4 space-y-5" id={panelId}>
+        <div className="study-aid__content space-y-5" id={panelId}>
           {status === "loading" || status === "idle" ? (
             <p className="text-sm text-[var(--muted)]" role="status">Loading study resources…</p>
           ) : status === "error" ? (
@@ -119,7 +119,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
                 />
                 <ol className="mt-3 flex flex-wrap gap-2">
                   {studyAyah.words.map((word) => (
-                    <li key={word.number} className="rounded-lg bg-[#f7f6ef] px-3 py-2 text-sm">
+                    <li key={word.number} className="rounded-lg bg-[var(--paper)] px-3 py-2 text-sm">
                       <span className="mr-2 text-xs text-[var(--muted)]">{word.number}</span>
                       {word.gloss ?? <span className="text-[var(--muted)]">No gloss in source</span>}
                     </li>

@@ -6,7 +6,7 @@ export function SiteFooter({
   year = new Date().getFullYear(),
 }: Readonly<{ links?: readonly NavLink[]; year?: number }>) {
   return (
-    <footer className="mt-8 border-t border-[var(--line)] text-xs text-[var(--muted)]">
+    <footer className="site-footer mt-8 border-t text-xs">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>
           © {year} {siteConfig.name} · Built with care. Rooted in reliable sources.

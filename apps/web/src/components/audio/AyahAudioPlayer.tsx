@@ -14,6 +14,7 @@ type AyahAudioPlayerProps = {
   ayahNumber: number;
   ayahCount: number;
   onAyahChange: (ayahNumber: number) => void;
+  title?: string;
 };
 
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2];
@@ -23,6 +24,7 @@ export function AyahAudioPlayer({
   ayahNumber,
   ayahCount,
   onAyahChange,
+  title = "Ayah recitation",
 }: AyahAudioPlayerProps) {
   const [reciterId, setReciterId] = useState(QURAN_AUDIO_RECITERS[0]!.identifier);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -50,14 +52,21 @@ export function AyahAudioPlayer({
 
   if (!audioEnabled) {
     return (
-      <p className="mt-5 rounded-xl border border-[var(--line)] bg-white/70 p-4 text-sm text-[var(--muted)]" role="status">
+      <p className="audio-unavailable mt-5" role="status">
         Recitation is not available right now.
       </p>
     );
   }
 
   return (
-    <section aria-label="Ayah recitation" className="mt-5 rounded-xl border border-[var(--line)] bg-white/70 p-4">
+    <section aria-label="Ayah recitation" className="audio-player mt-5">
+      <div className="audio-player__heading">
+        <h2>{title}</h2>
+        <span className="audio-player__position-label">Ayah {ayahNumber} of {ayahCount}</span>
+      </div>
+      <div className="audio-player__position">
+        <progress aria-label="Selected ayah position" max={ayahCount} value={ayahNumber} />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium text-[var(--ink)]" htmlFor={`reciter-${surahNumber}`}>
           Reciter
@@ -97,7 +106,7 @@ export function AyahAudioPlayer({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <button
-          className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)] disabled:opacity-50"
+          className="personal-actions__button disabled:opacity-50"
           disabled={ayahNumber <= 1}
           onClick={() => onAyahChange(ayahNumber - 1)}
           type="button"
@@ -109,7 +118,7 @@ export function AyahAudioPlayer({
           Repeat ayah
         </label>
         <button
-          className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--green)] disabled:opacity-50"
+          className="personal-actions__button disabled:opacity-50"
           disabled={ayahNumber >= ayahCount}
           onClick={() => onAyahChange(ayahNumber + 1)}
           type="button"

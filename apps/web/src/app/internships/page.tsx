@@ -18,9 +18,8 @@ export default function InternshipsPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Learn with us</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">Internships</h1>
-      <p className="mt-5 text-base leading-7 text-[var(--muted)]">{programme.summary}</p>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">Internships</h1>
+      <p className="mt-5 text-base leading-7 text-[var(--muted)]">Learn with us. {programme.summary}</p>
 
       <section className="mt-10">
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">Areas</h2>

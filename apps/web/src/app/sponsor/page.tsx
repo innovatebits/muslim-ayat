@@ -17,8 +17,7 @@ export default function SponsorPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">Support</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight text-[var(--green)]">Support {siteConfig.name}</h1>
+      <h1 className="mt-0 text-4xl font-medium tracking-tight text-[var(--green)]">Support {siteConfig.name}</h1>
       <p className="mt-5 text-base leading-7 text-[var(--muted)]">
         Reading the Quran here does not require an account or any payment. Support is entirely voluntary and does not
         change what you can read.

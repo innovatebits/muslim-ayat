@@ -17,19 +17,17 @@ export default function JuzPage() {
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
 
-      <section className="py-12 sm:py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72907b]">
-          30 reading divisions
-        </p>
-        <h1 className="mt-4 text-4xl font-medium tracking-tight text-[var(--green)] sm:text-6xl">
-          Browse by Juz
-        </h1>
+      <section className="quran-index__intro juz-index__intro">
+        <div className="juz-index__heading">
+          <h1>Browse by Juz</h1>
+          <span>30 reading divisions</span>
+        </div>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
           Choose a Juz to open the existing reader at its first ayah. You can continue reading without signing in.
         </p>
       </section>
 
-      <ol aria-label="Juz reading divisions" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ol aria-label="Juz reading divisions" className="juz-grid">
         {juzs.map((juz) => {
           const startSurah = surahs[juz.start.surah - 1];
           const endSurah = surahs[juz.end.surah - 1];
@@ -40,11 +38,11 @@ export default function JuzPage() {
             <li key={juz.number}>
               <Link
                 aria-label={`Read Juz ${juz.number}, starting at ${startName} ${juz.start.surah}:${juz.start.ayah}`}
-                className="flex min-h-28 flex-col justify-between gap-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5 transition hover:border-[#9aaf9f] hover:bg-white"
+                className="juz-link"
                 href={`/surah/${juz.start.surah}#ayah-${juz.start.ayah}`}
               >
-                <span className="text-lg font-semibold text-[var(--green)]">Juz {juz.number}</span>
-                <span className="text-sm leading-6 text-[var(--muted)]">
+                <span className="juz-link__title">Juz {juz.number}</span>
+                <span className="juz-link__range">
                   Starts: {startName} {juz.start.surah}:{juz.start.ayah}
                   <br />
                   Ends: {endName} {juz.end.surah}:{juz.end.ayah}
@@ -55,7 +53,7 @@ export default function JuzPage() {
         })}
       </ol>
 
-      <aside aria-label="Juz boundary sources" className="mt-10 border-t border-[var(--line)] pt-5 text-xs leading-5 text-[var(--muted)]">
+      <aside aria-label="Juz boundary sources" className="source-note mt-10 border-t pt-5 text-xs leading-5">
         <p>
           Boundary references: <a className="underline underline-offset-2" href="https://api.quran.com/api/v4/juzs" rel="noreferrer" target="_blank">Quran.com</a>,
           cross-checked against <a className="underline underline-offset-2" href="https://quran411.com/juz-breakdown" rel="noreferrer" target="_blank">Quran411</a>.
