@@ -209,3 +209,8 @@ References:
 - [Supabase CLI v3 migration guide](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3)
 - [Docker Desktop](https://docs.docker.com/desktop/)
 - [WSL 2](https://learn.microsoft.com/windows/wsl/)
+
+
+## CLI version consistency note (2026-12-05)
+
+The current root scripts invoke the npm package wrapper `supabase@3.4.0`, while the GitHub Actions workflow currently installs Supabase CLI `2.108.0` through `supabase/setup-cli@v3`. These version strings may represent different packaging/release conventions; do not assume they are equivalent. Issue #104 owns verification of the actual binary versions and alignment of local/CI tooling. Until that is resolved, report the exact version printed by `bun run supabase:version` and the CI setup version separately. Do not hand-edit bun.lock.
